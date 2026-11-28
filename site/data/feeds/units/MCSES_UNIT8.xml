@@ -3,7 +3,14 @@
   <title>MCSES_UNIT8: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8</id>
-  <updated>2026-11-17T00:00:00Z</updated>
+  <updated>2026-11-28T00:00:00Z</updated>
+  <entry>
+    <title>MCSES_UNIT8: Shut down after a long run (2026-09-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8#MCSES_UNIT8/2026-09-29/shutdown_new</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Shut down for 14 h after 54 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>MCSES_UNIT8: Outage ended (2026-09-18)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8"/>
