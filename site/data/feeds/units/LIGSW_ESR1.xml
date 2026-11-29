@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>LIGSW_ESR1: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIGSW_ESR1"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=LIGSW_ESR1</id>
+  <updated>2026-11-29T00:00:00Z</updated>
+  <entry>
+    <title>LIGSW_ESR1: Decision maker or QSE changed (2026-09-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIGSW_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LIGSW_ESR1#LIGSW_ESR1/2026-09-30/control</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Scheduled by GRIDMATIC EQUISETUM LLC (SQ2), was PROLOGIS ENERGY LLC</summary>
+  </entry>
+  <entry>
+    <title>LIGSW_ESR1: Decision maker or QSE changed (2026-09-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIGSW_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LIGSW_ESR1#LIGSW_ESR1/2026-09-30/control</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Scheduled by GRIDMATIC EQUISETUM LLC (SQ2), was PROLOGIS ENERGY LLC</summary>
+  </entry>
+</feed>

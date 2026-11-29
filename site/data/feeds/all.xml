@@ -3,7 +3,14 @@
   <title>ERCOT bid explorer: unit changes</title>
   <link href="https://ercotbids.currenttech.energy/"/>
   <id>https://ercotbids.currenttech.energy/</id>
-  <updated>2026-11-28T00:00:00Z</updated>
+  <updated>2026-11-29T00:00:00Z</updated>
+  <entry>
+    <title>MDANP_CT4: Shut down after a long run (2026-09-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT4"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT4#MDANP_CT4/2026-09-30/shutdown_new</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Shut down for 13 h after 31 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>OECCS_CC2: Shut down despite a day-ahead award (2026-09-29)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC2"/>
@@ -16,7 +23,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8#MCSES_UNIT8/2026-09-29/shutdown_new</id>
     <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Shut down for 14 h after 54 days without a shutdown</summary>
+    <summary>Shut down for 38 h after 54 days without a shutdown</summary>
   </entry>
   <entry>
     <title>FRNYPP_CC2: Shut down after a long run (2026-09-29)</title>
@@ -152,6 +159,13 @@
     <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
+    <title>SJS_SJS_G2: Bidding approach shifted (2026-09-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G2#SJS_SJS_G2/2026-09-24/bidding</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Running without an offer curve: 100% to 0% of the day</summary>
+  </entry>
+  <entry>
     <title>REDGATE_AGR_D: Shut down despite a day-ahead award (2026-09-24)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D#REDGATE_AGR_D/2026-09-24/shutdown_award</id>
@@ -187,13 +201,6 @@
     <summary>Back from a 199-day outage</summary>
   </entry>
   <entry>
-    <title>SJS_SJS_G2: Bidding approach shifted (2026-09-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G2#SJS_SJS_G2/2026-09-23/bidding</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Running without an offer curve: 100% to 0% of the day</summary>
-  </entry>
-  <entry>
     <title>REDGATE_AGR_D: Shut down despite a day-ahead award (2026-09-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D#REDGATE_AGR_D/2026-09-23/shutdown_award</id>
@@ -215,6 +222,13 @@
     <summary>Shut down for 4 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
+    <title>PRO_UNIT7: Bidding approach shifted (2026-09-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PRO_UNIT7"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=PRO_UNIT7#PRO_UNIT7/2026-09-23/bidding</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Offer price vs peer median: $0 to $491/MWh</summary>
+  </entry>
+  <entry>
     <title>SKY1_SKY1B: Shut down despite a day-ahead award (2026-09-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1B"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1B#SKY1_SKY1B/2026-09-22/shutdown_award</id>
@@ -234,13 +248,6 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-09-22/bidding</id>
     <updated>2026-11-27T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$5 to $48/MWh</summary>
-  </entry>
-  <entry>
-    <title>PRO_UNIT7: Bidding approach shifted (2026-09-22)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PRO_UNIT7"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=PRO_UNIT7#PRO_UNIT7/2026-09-22/bidding</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Offer price vs peer median: $0 to $491/MWh</summary>
   </entry>
   <entry>
     <title>PEARSAL2_AGR_D: Shut down despite a day-ahead award (2026-09-22)</title>
@@ -667,7 +674,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB3#BRAUNIG_VHB3/2026-09-11/shutdown_new</id>
     <updated>2026-11-10T00:00:00Z</updated>
-    <summary>Shut down for 453 h after 40 days without a shutdown</summary>
+    <summary>Shut down for 477 h after 40 days without a shutdown</summary>
   </entry>
   <entry>
     <title>AEEC_ELK_3: Shut down despite a day-ahead award (2026-09-11)</title>
@@ -919,14 +926,14 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1#WCPP_CC1/2026-09-01/group</id>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Cycles daily, 1 to 2 times a week (August 2026) to Always on when available (September 2026)</summary>
+    <summary>Cycles daily, 1 to 2 times a week (August 2026) to Off for days at a time (September 2026)</summary>
   </entry>
   <entry>
     <title>WAP_WAP_G2: Turn-off point moved (2026-09-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WAP_WAP_G2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WAP_WAP_G2#WAP_WAP_G2/2026-09-01/turnoff/0</id>
     <updated>2026-11-04T00:00:00Z</updated>
-    <summary>Turn-off point (no award) in September: $93 to $249 per MW of minimum output</summary>
+    <summary>Turn-off point (no award) in September: $93 to $250 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>WAP_WAP_G2: How often it turns off changed (2026-09-01)</title>
@@ -975,7 +982,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1#QALSW_CC1/2026-09-01/turnoff/2</id>
     <updated>2026-11-04T00:00:00Z</updated>
-    <summary>Turn-off point (award every hour) in September: from never turning off to $6,478 per MW of minimum output</summary>
+    <summary>Turn-off point (award every hour) in September: from never turning off to $6,488 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>QALSW_CC1: How often it turns off changed (2026-09-01)</title>
@@ -1003,21 +1010,21 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=PANDA_T2_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PANDA_T2_CC1#PANDA_T2_CC1/2026-09-01/turnoff/0</id>
     <updated>2026-11-04T00:00:00Z</updated>
-    <summary>Turn-off point (no award) in September: $540 to $1,179 per MW of minimum output</summary>
+    <summary>Turn-off point (no award) in September: $540 to $1,194 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>PANDA_T1_CC1: Turn-off point moved (2026-09-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=PANDA_T1_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PANDA_T1_CC1#PANDA_T1_CC1/2026-09-01/turnoff/0</id>
     <updated>2026-11-04T00:00:00Z</updated>
-    <summary>Turn-off point (no award) in September: $540 to $1,402 per MW of minimum output</summary>
+    <summary>Turn-off point (no award) in September: $540 to $1,400 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>OLNEYTN_AGR1: How often it turns off changed (2026-09-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLNEYTN_AGR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OLNEYTN_AGR1#OLNEYTN_AGR1/2026-09-01/group</id>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Off for days at a time (August 2026) to Cycles daily, 1 to 2 times a week (September 2026)</summary>
+    <summary>Off for days at a time (August 2026) to Cycles daily, over twice a week (September 2026)</summary>
   </entry>
   <entry>
     <title>OLINGR_OLING_4: How often it turns off changed (2026-09-01)</title>
@@ -1045,7 +1052,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MIL_MILLERG3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MIL_MILLERG3#MIL_MILLERG3/2026-09-01/turnoff/0</id>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Turn-off point (no award) in September: $477 to $1,905 per MW of minimum output</summary>
+    <summary>Turn-off point (no award) in September: $477 to $1,919 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>MIL_MILLERG2: Turn-off point moved (2026-09-01)</title>
@@ -1073,7 +1080,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT3#MGSES_CT3/2026-09-01/group</id>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Cycles daily, 1 to 2 times a week (August 2026) to Off for a week or more at a time (September 2026)</summary>
+    <summary>Cycles daily, 1 to 2 times a week (August 2026) to Off for days at a time (September 2026)</summary>
   </entry>
   <entry>
     <title>MGSES_CT2: How often it turns off changed (2026-09-01)</title>
@@ -1122,7 +1129,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1#LOSTPI_CC1/2026-09-01/turnoff/0</id>
     <updated>2026-11-05T00:00:00Z</updated>
-    <summary>Turn-off point (no award) in September: from never turning off to $7,545 per MW of minimum output</summary>
+    <summary>Turn-off point (no award) in September: from never turning off to $7,544 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>LARDVFTN_G5: How often it turns off changed (2026-09-01)</title>
@@ -1143,7 +1150,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2#GRSES_UNIT2/2026-09-01/group</id>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Off for days at a time (August 2026) to Cycles daily, under once a week (September 2026)</summary>
+    <summary>Off for days at a time (August 2026) to Cycles daily, 1 to 2 times a week (September 2026)</summary>
   </entry>
   <entry>
     <title>FRONT_EC_CC1: Turn-off point moved (2026-09-01)</title>
@@ -1164,7 +1171,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC1#FREC_CC1/2026-09-01/turnoff/2</id>
     <updated>2026-11-05T00:00:00Z</updated>
-    <summary>Turn-off point (award every hour) in September: from never turning off to $5,908 per MW of minimum output</summary>
+    <summary>Turn-off point (award every hour) in September: from never turning off to $5,849 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>DUKE_CC1: How often it turns off changed (2026-09-01)</title>
@@ -1200,6 +1207,13 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DCSES_CT10#DCSES_CT10/2026-09-01/group</id>
     <updated>2026-11-19T00:00:00Z</updated>
     <summary>Cycles daily, over twice a week (August 2026) to Off for days at a time (September 2026)</summary>
+  </entry>
+  <entry>
+    <title>CEDRVALE_UNIT1: Peaker: running at a new real-time price (2026-09-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CEDRVALE_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=CEDRVALE_UNIT1#CEDRVALE_UNIT1/2026-09-01/rt_price</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Online 58% of its available hours at $0–$15/MWh real-time at its node in September, up from 13%</summary>
   </entry>
   <entry>
     <title>CBEC_GT11: How often it turns off changed (2026-09-01)</title>
@@ -1255,7 +1269,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_1#AEEC_ANTLP_1/2026-09-01/rt_price</id>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Online 53% of its available hours at $35–$50/MWh real-time at its node in September, up from 4%</summary>
+    <summary>Online 54% of its available hours at $35–$50/MWh real-time at its node in September, up from 4%</summary>
   </entry>
   <entry>
     <title>NHKY_SLR_UNIT1: Outage ended (2026-08-31)</title>
@@ -1389,19 +1403,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT8#BRAUNIG_VHB6CT8/2026-08-27/shutdown_award</id>
     <updated>2026-11-05T00:00:00Z</updated>
     <summary>Shut down for 8 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>BAC_CTG5: Bidding approach shifted (2026-08-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG5"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG5#BAC_CTG5/2026-08-27/bidding</id>
-    <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Offer price vs peer median: −$23 to $32/MWh</summary>
-  </entry>
-  <entry>
-    <title>BAC_CTG4: Bidding approach shifted (2026-08-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG4"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG4#BAC_CTG4/2026-08-27/bidding</id>
-    <updated>2026-11-01T00:00:00Z</updated>
-    <summary>Offer price vs peer median: −$23 to $32/MWh</summary>
   </entry>
 </feed>

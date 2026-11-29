@@ -3,7 +3,14 @@
   <title>CEDRVALE_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=CEDRVALE_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=CEDRVALE_UNIT1</id>
-  <updated>2026-10-23T00:00:00Z</updated>
+  <updated>2026-11-29T00:00:00Z</updated>
+  <entry>
+    <title>CEDRVALE_UNIT1: Peaker: running at a new real-time price (2026-09-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CEDRVALE_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=CEDRVALE_UNIT1#CEDRVALE_UNIT1/2026-09-01/rt_price</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Online 58% of its available hours at $0–$15/MWh real-time at its node in September, up from 13%</summary>
+  </entry>
   <entry>
     <title>CEDRVALE_UNIT1: Day-ahead: start-up cost changed (2026-07-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CEDRVALE_UNIT1"/>

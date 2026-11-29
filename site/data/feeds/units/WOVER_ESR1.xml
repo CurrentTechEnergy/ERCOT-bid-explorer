@@ -3,7 +3,14 @@
   <title>WOVER_ESR1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=WOVER_ESR1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=WOVER_ESR1</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-11-29T00:00:00Z</updated>
+  <entry>
+    <title>WOVER_ESR1: Battery size changed (2026-08-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WOVER_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=WOVER_ESR1#WOVER_ESR1/2026-08-25/battery_size</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Maximum state of charge 13 to 18 MWh</summary>
+  </entry>
   <entry>
     <title>WOVER_ESR1: Battery size changed (2026-07-08)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WOVER_ESR1"/>
