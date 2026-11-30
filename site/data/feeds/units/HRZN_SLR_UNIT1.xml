@@ -3,7 +3,14 @@
   <title>HRZN_SLR_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1</id>
-  <updated>2026-10-26T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
+  <entry>
+    <title>HRZN_SLR: Wind/solar: short episode at a different floor (2026-09-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR#HRZN_SLR/2026-09-30/renew_episode</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Short episode: floor −$20/MWh, briefly $3/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>HRZN_SLR_UNIT1: Day-ahead: wind/solar floor changed (2026-05-17)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1"/>

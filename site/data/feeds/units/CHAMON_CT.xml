@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>CHAMON_CT: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CT"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CT</id>
+  <updated>2026-11-30T00:00:00Z</updated>
+  <entry>
+    <title>CHAMON_CT: Day-ahead: started three-part offers (2026-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CT"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CT#CHAMON_CT/2026-09-25/dam_filing_on</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Started three-part offers: no three-part offer to three-part offer</summary>
+  </entry>
+  <entry>
+    <title>CHAMON_CT: Day-ahead: started three-part offers (2026-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CT"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CT#CHAMON_CT/2026-09-25/dam_filing_on</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Started three-part offers: no three-part offer to three-part offer</summary>
+  </entry>
+</feed>

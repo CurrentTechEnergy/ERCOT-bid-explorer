@@ -3,7 +3,14 @@
   <title>MROW_SLR: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
+  <entry>
+    <title>MROW_SLR: Wind/solar: short episode at a different floor (2026-09-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR#MROW_SLR/2026-09-30/renew_episode</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Short episode: floor −$20/MWh, briefly $3/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>MROW_SLR: Wind/solar: short episode at a different floor (2026-08-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR"/>

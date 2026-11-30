@@ -608,6 +608,9 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/FTDUNCAN_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/FTR_CC1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/FTWIND_UNIT_1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/FUNS_SLR_UNIT1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/FUNS_SLR_UNIT2</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/FUNS_SLR_UNIT3</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/FWLR_SLR_UNIT1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/GAIA_SLR_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/GAIA_SLR_SOLAR1</loc></url>
@@ -1145,6 +1148,10 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/PEARSAL2_AGR_D</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/PEARSALL_BES1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/PEARSALL_ESR1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/PECN_SLR_UNIT_1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/PECN_SLR_UNIT_2</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/PECN_SLR_UNIT_3</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/PECN_SLR_UNIT_4</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/PENA3_UNIT3_J01</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/PENA3_UNIT3_J02</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/PENA_UNIT1</loc></url>
@@ -1520,6 +1527,8 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/THW_THWGT55</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/THW_THWGT56</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/THW_THWGT_1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/TIGR_SLR_UNIT1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/TIGR_SLR_UNIT2</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/TIMPP_AGR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/TIMPP_AGR2</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/TIMPP_AGR3</loc></url>
@@ -1621,6 +1630,7 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/WAKEWE_G1_J02</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/WAKEWE_G2_J01</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/WAKEWE_G2_J02</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/WALL_SLR_PV1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/WAL_BESS_1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/WAL_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/WAP_WAPGT_1</loc></url>

@@ -3,7 +3,21 @@
   <title>MDANP_CT6: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6</id>
-  <updated>2026-11-19T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
+  <entry>
+    <title>MDANP_CT6: Day-ahead: priced out (2026-09-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6#MDANP_CT6/2026-09-30/dam_priced_out</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Priced out of the day-ahead: minimum energy at $26/MWh against a usual $16/MWh, for 1 day</summary>
+  </entry>
+  <entry>
+    <title>MDANP_CT6: Day-ahead: priced out (2026-09-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6#MDANP_CT6/2026-09-30/dam_priced_out</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Priced out of the day-ahead: minimum energy at $26/MWh against a usual $16/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>MDANP_CT6: Shut down despite a day-ahead award (2026-09-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6"/>
@@ -199,19 +213,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6#MDANP_CT6/2026-04-16/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: $0 to −$14/MWh</summary>
-  </entry>
-  <entry>
-    <title>MDANP_CT6: Outage ended (2026-04-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6#MDANP_CT6/2026-04-10/outage_end</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Back from a 15-day outage</summary>
-  </entry>
-  <entry>
-    <title>MDANP_CT6: Peaker: running at a new real-time price (2026-04-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT6#MDANP_CT6/2026-04-01/rt_price</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Online 76% of its available hours at $0–$15/MWh real-time at its node in April, up from 17%</summary>
   </entry>
 </feed>
