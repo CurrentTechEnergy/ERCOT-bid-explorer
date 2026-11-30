@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30T13:16:39Z",
+ "checked": "2026-11-30T20:13:04Z",
  "today": "2026-11-30",
  "sources": {
   "2d": {
@@ -53,30 +53,30 @@
   },
   "dam_nodes": {
    "label": "DAM node prices",
-   "latest": "2026-11-30",
-   "behind": 0,
-   "allowed": 0,
+   "latest": "2026-12-01",
+   "behind": -1,
+   "allowed": -1,
    "stale": false
   },
   "dam_lambda": {
    "label": "DAM system lambda",
-   "latest": "2026-11-30",
-   "behind": 0,
-   "allowed": 0,
+   "latest": "2026-12-01",
+   "behind": -1,
+   "allowed": -1,
    "stale": false
   },
   "load": {
    "label": "Load forecast",
    "latest": "2026-12-01",
    "behind": -1,
-   "allowed": 0,
+   "allowed": -1,
    "stale": false
   },
   "renew_forecast": {
    "label": "Wind and solar forecast",
    "latest": "2026-12-01",
    "behind": -1,
-   "allowed": 0,
+   "allowed": -1,
    "stale": false
   },
   "gas_hsc": {
@@ -102,10 +102,10 @@
   },
   "nrc": {
    "label": "NRC reactor status",
-   "latest": "2026-11-25",
-   "behind": 5,
+   "latest": "2026-11-30",
+   "behind": 0,
    "allowed": 2,
-   "stale": true
+   "stale": false
   }
  }
 }
