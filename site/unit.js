@@ -934,6 +934,11 @@ function renewOutNote(e, day, whole) {
 window.addEventListener("renewoutloaded", () => { const e = S.list && S.list.get(S.unit); if (e && (e.tech === "wind" || e.tech === "solar")) drawDay(e); });
 const dayCache = new Map();
 // a train's rows are made safe to add in hours it changed configuration (common.js trainHours)
+// the unit's own node price by hour (data/rt-nodes/<date>, pipeline/rt_nodes.py): SCED dispatches a
+// unit on the price at its node, which congestion can pull well away from the system lambda
+const nodeCache = new Map();
+const loadNodes = (d) => { if (!nodeCache.has(d)) nodeCache.set(d, tryJSON(`data/rt-nodes/${d}.json.gz`)); return nodeCache.get(d); };
+const unitSP = (e) => (S.UI || []).find((u) => u.unit === e.name)?.sp || null;
 const loadDayUnits = (d) => { if (!dayCache.has(d)) dayCache.set(d, tryJSON(`data/60d-units/${d}.json.gz`).then(window.CX.trainHours)); return dayCache.get(d); };
 // the unit's names in a day file: its configurations, with any the day has that the list lacks
 // (a configuration a train only passes through while starting or shutting down)
@@ -952,7 +957,7 @@ async function drawDay(e) {
   }
   S.day = S.dayPicker.setDays(dates, S.day || (lastOn && lastOn !== S.last60 ? lastOn : null) || S.last60);
   const shownLast = lastOn && lastOn === S.day && lastOn !== S.last60;
-  const day = S.day, f = await loadDayUnits(day);
+  const day = S.day, [f, nf] = await Promise.all([loadDayUnits(day), loadNodes(day)]);
   if (S.unit !== e.name || S.day !== day) return;
   if (!f) { $("day-note").textContent = ""; return emptyMsg(el, `No hourly unit file for ${day}.`); }
   const names = dayNames(e, f), ci = Object.fromEntries(f.columns.map((c, i) => [c, i + 2]));
@@ -967,6 +972,7 @@ async function drawDay(e) {
     x.n++;
   });
   const lam = (S.SP && S.SP[day] && S.SP[day].lambda) || [];
+  const sp = unitSP(e), node = (nf && sp && nf.points && nf.points[sp]) || null;
   const on = H.filter((x) => x.n);
   const dead = (v) => v.n && (v.lsl || 0) > 0 && (v.out || 0) <= 0;   // online with a minimum but no output
   const nDead = H.filter(dead).length;
@@ -974,14 +980,14 @@ async function drawDay(e) {
   $("day-note").textContent = (shownLast ? `Offline all day on ${fmtDate(parseDate(S.last60))}, the latest day; showing ${fmtDate(parseDate(day))}, its last day online. ` : "") + (on.length ? `What it did on ${fmtDate(parseDate(day))}: online ${on.length === 24 ? "all 24 hours" : `${on.length} of 24 hours`}, ${fmtMW(made)} MWh` + (THERMAL.includes(e.tech) ? `, of which ${fmtMW(d3.sum(on, (x) => x.lsl || 0))} MWh was just its minimum output. ` : ". ") +
     (renew ? `Bars are what it produced, averaged over ERCOT's five-minute dispatch runs (SCED); the band's top is what it could have produced (HSL), so the gap is curtailment` + (avail - made >= 0.01 * avail ? `: ${fmtMW(avail - made)} MWh, ${fmtPct((avail - made) / avail)} of what was available.` : ".")
       : `Bars are telemetered output, averaged over ERCOT's five-minute dispatch runs (SCED); the black tick is the base point (the output SCED asked for) and the band runs from its minimum (LSL) to its maximum (HSL).`) +
-    ` Below, the system price (lambda) each hour. Click an hour to see the offer curve it was dispatched on.` +
+    ` Below, the system price (lambda) each hour` + (node ? `, with the price at the unit's own node (${sp}), which is the price SCED dispatches it on: congestion can hold it well below or above lambda` : "") + `. Click an hour to see the offer curve it was dispatched on.` +
     (nDead ? ` In ${nDead} of those hours it was online with no output: SCED had it on with a minimum, but it telemetered nothing.` : "") + renewOutNote(e, day) : renewOutNote(e, day, true) || `Offline all day on ${fmtDate(parseDate(day))}.`);
   const s = TECH_OF[e.tech] || { color: "--c-other" };
   const w = Math.max(280, el.clientWidth || 600), Hh = 230, Hp = 110, m = { t: 18, r: 16, b: 26, l: 64 };
   const x = d3.scaleBand().domain(d3.range(24)).range([m.l, w - m.r]).padding(0.15);
   const top = d3.max(H, (v) => Math.max(v.hsl || 0, v.out || 0, v.bp || 0)) || 1;
   const y = d3.scaleLinear().domain([Math.min(0, d3.min(H, (v) => v.out) || 0), top]).nice().range([Hh - m.b, m.t]);
-  const lv = lam.filter((v) => v != null);
+  const lv = lam.concat(node || []).filter((v) => v != null);
   const yp = d3.scaleLinear().domain([Math.min(0, d3.min(lv) || 0), Math.max(10, d3.max(lv) || 0)]).nice().range([Hh + Hp - m.b, Hh + m.t]);
   const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${Hh + Hp}`);
   const tickH = w < 560 ? [0, 5, 11, 17, 23] : d3.range(0, 24, 2);
@@ -990,7 +996,7 @@ async function drawDay(e) {
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(axisFmt(d3.axisLeft(yp), 3, "$").tickSizeOuter(0));
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${Hh + Hp - m.b})`).call(d3.axisBottom(x).tickValues(tickH).tickFormat((h) => `HE ${h + 1}`).tickSizeOuter(0));
   svg.append("text").attr("class", "axis-title").attr("x", m.l).attr("y", 10).text("Output, base point and limits (MW)");
-  svg.append("text").attr("class", "axis-title").attr("x", m.l).attr("y", Hh + 10).text("System lambda ($/MWh)");
+  svg.append("text").attr("class", "axis-title").attr("x", m.l).attr("y", Hh + 10).text(node ? "System lambda and node price ($/MWh)" : "System lambda ($/MWh)");
   const bw = x.bandwidth();
   // band between minimum and maximum output while online
   H.forEach((v) => {
@@ -1003,11 +1009,17 @@ async function drawDay(e) {
   });
   if (yp.domain()[0] < 0) svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", w - m.r).attr("y1", yp(0)).attr("y2", yp(0));
   lam.forEach((v, h) => { if (v != null) svg.append("rect").attr("x", x(h) + bw * 0.2).attr("width", bw * 0.6).attr("y", yp(Math.max(0, v))).attr("height", Math.abs(yp(0) - yp(v))).attr("fill", css(v < 0 ? "--c8" : "--ink-2")); });
+  if (node) {
+    const pts = node.map((v, h) => [h, v]);
+    svg.append("path").attr("fill", "none").attr("stroke", css("--c4")).attr("stroke-width", 2)
+      .attr("d", d3.line().defined((q) => q[1] != null).x((q) => x(q[0]) + bw / 2).y((q) => yp(q[1]))(pts));
+    pts.forEach(([h, v]) => { if (v != null) svg.append("circle").attr("cx", x(h) + bw / 2).attr("cy", yp(v)).attr("r", 2.5).attr("fill", css("--c4")); });
+  }
   svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", Hh + Hp - m.t - m.b).attr("fill", "transparent")
     .on("pointermove", (ev) => {
       const px = d3.pointer(ev)[0], h = Math.max(0, Math.min(23, Math.floor((px - m.l) / x.step()))), v = H[h];
       showTip(ev, `<h4>${fmtDate(parseDate(day))} · HE ${h + 1}</h4><table>` + (v.n ? `<tr><td>Output</td><td class="n">${fmtMW(v.out)} MW</td></tr><tr><td>Base point</td><td class="n">${v.bp == null ? "–" : fmtMW(v.bp) + " MW"}</td></tr>` +
-        `<tr><td>Minimum to maximum</td><td class="n">${fmtMW(v.lsl)} to ${fmtMW(v.hsl)} MW</td></tr>` + (dead(v) ? `<tr><td colspan="2"><b>Online with no output</b></td></tr>` : "") : `<tr><td colspan="2">Offline</td></tr>`) + `<tr><td>Lambda</td><td class="n">${fmtPrice(lam[h])}</td></tr></table>`);
+        `<tr><td>Minimum to maximum</td><td class="n">${fmtMW(v.lsl)} to ${fmtMW(v.hsl)} MW</td></tr>` + (dead(v) ? `<tr><td colspan="2"><b>Online with no output</b></td></tr>` : "") : `<tr><td colspan="2">Offline</td></tr>`) + `<tr><td>Lambda</td><td class="n">${fmtPrice(lam[h])}</td></tr>` + (node ? `<tr><td>Node price</td><td class="n">${fmtPrice(node[h])}</td></tr>` : "") + `</table>`);
     })
     .on("pointerleave", hideTip)
     .on("click", (ev) => { S.hour = Math.max(0, Math.min(23, Math.floor((d3.pointer(ev)[0] - m.l) / x.step()))); saveView(); drawDay(e); });
@@ -1018,17 +1030,18 @@ async function drawDay(e) {
   svg.insert("rect", ":first-child").attr("x", x(S.hour) - x.step() * x.padding() / 2).attr("width", x.step()).attr("y", m.t).attr("height", Hh + Hp - m.t - m.b)
     .attr("fill", css("--accent-soft"));
   el.replaceChildren(svg.node());
-  drawCurve(e, day, H[S.hour], lam[S.hour]);
-  setCSV(el, ["hour_ending", "output_mw", "base_point_mw", "lsl_mw", "hsl_mw", "lambda"], H.map((v) => [v.h + 1, v.out, v.bp, v.lsl, v.hsl, lam[v.h] ?? null]), `${e.name} ${day} by hour`);
+  drawCurve(e, day, H[S.hour], lam[S.hour], node ? node[S.hour] : null);
+  setCSV(el, ["hour_ending", "output_mw", "base_point_mw", "lsl_mw", "hsl_mw", "lambda", "node_price"], H.map((v) => [v.h + 1, v.out, v.bp, v.lsl, v.hsl, lam[v.h] ?? null, node ? node[v.h] ?? null : null]), `${e.name} ${day} by hour`);
   $("day-legend").innerHTML = `<span><span class="sw" style="background:var(${s.color})"></span>Output</span><span><span class="sw sw-line" style="border-top-color:var(--ink)"></span>Base point</span>` +
-    `<span><span class="sw" style="background:var(${s.color});opacity:0.25"></span>Minimum to maximum output</span><span><span class="sw" style="background:var(--c8)"></span>Lambda below $0</span>` +
+    `<span><span class="sw" style="background:var(${s.color});opacity:0.25"></span>Minimum to maximum output</span><span><span class="sw" style="background:var(--ink-2)"></span>System lambda</span><span><span class="sw" style="background:var(--c8)"></span>Lambda below $0</span>` +
+    (node ? `<span><span class="sw sw-line" style="border-top-color:var(--c4)"></span>Node price (${esc(sp)})</span>` : "") +
     (H.some(dead) ? `<span><span class="sw" style="border:1px dashed var(--c8);background:none"></span>Online with no output</span>` : "");
 }
 
 // the unit's offer curve in the chosen hour: as submitted and as SCED used it (data/60d-curves/<date>)
 const curveCache = new Map();
 const loadCurves = (d) => { if (!curveCache.has(d)) curveCache.set(d, tryJSON(`data/60d-curves/${d}.json.gz`)); return curveCache.get(d); };
-async function drawCurve(e, day, v, lam) {
+async function drawCurve(e, day, v, lam, node) {
   const el = $("curve-chart"), h = v.h, thermal = THERMAL.includes(e.tech);
   $("curve-block").hidden = !thermal;
   if (!thermal) return;
@@ -1046,8 +1059,8 @@ async function drawCurve(e, day, v, lam) {
   const all = [...A, ...B];
   // price axis: keep the floor and the cap from squashing the part that matters
   const ps = all.map((q) => q[1]).sort(d3.ascending);
-  const pMin = Math.max(-260, Math.min(-10, ps[0], lam ?? 0));
-  const pMax = Math.max(Math.min(ps.at(-1), Math.max(150, d3.quantile(ps, 0.8) * 1.3)), (lam ?? 0) * 1.1, 10);
+  const pMin = Math.max(-260, Math.min(-10, ps[0], lam ?? 0, node ?? 0));
+  const pMax = Math.max(Math.min(ps.at(-1), Math.max(150, d3.quantile(ps, 0.8) * 1.3)), (lam ?? 0) * 1.1, (node ?? 0) * 1.1, 10);
   const w = Math.max(280, el.clientWidth || 600), H = 280, m = { t: 18, r: 16, b: 38, l: 64 };
   const x = d3.scaleLinear().domain([0, Math.max(lim[0] || 0, d3.max(all, (q) => q[0])) * 1.04]).nice().range([m.l, w - m.r]);
   const y = d3.scaleLinear().domain([pMin, pMax]).nice().range([H - m.b, m.t]).clamp(true);
@@ -1069,13 +1082,23 @@ async function drawCurve(e, day, v, lam) {
     svg.append("text").attr("class", "axis-title").attr("x", w - m.r - 4).attr("y", y(lam) - 5).attr("text-anchor", "end")
       .attr("paint-order", "stroke").attr("stroke", css("--surface")).attr("stroke-width", 3).text(`lambda ${fmtPrice(lam)}`);
   }
+  if (node != null) {
+    // labels sit on the side away from each other when the two prices are close
+    const below = lam != null && node < lam && Math.abs(y(node) - y(lam)) < 14;
+    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(node)).attr("y2", y(node)).attr("stroke", css("--c4")).attr("stroke-width", 1.5).attr("stroke-dasharray", "6 3");
+    svg.append("text").attr("class", "axis-title").attr("x", m.l + 4).attr("y", y(node) + (below ? 13 : -5)).attr("text-anchor", "start")
+      .attr("paint-order", "stroke").attr("stroke", css("--surface")).attr("stroke-width", 3).attr("fill", css("--c4")).text(`node ${fmtPrice(node)}`);
+  }
   const line = d3.line().x((q) => x(q[0])).y((q) => y(q[1]));
   if (A.length) svg.append("path").attr("fill", "none").attr("stroke", css("--ink-2")).attr("stroke-width", 1.5).attr("stroke-dasharray", "5 3").attr("d", line(A));
   if (B.length) svg.append("path").attr("fill", "none").attr("stroke", css(s.color)).attr("stroke-width", 2.2).attr("d", line(B));
   const onCurve = (P, mw) => { if (!P.length) return null; if (mw <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (mw <= P[i][0]) { const [a, b] = [P[i - 1], P[i]]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (mw - a[0]) / (b[0] - a[0]); } return P.at(-1)[1]; };
   const bpMW = v.bp != null ? v.bp : v.out;
+  // held at its minimum: the dot goes at the first price offered above LSL, not on ERCOT's
+  // extension of the curve below LSL (a vertical step at about -$20 that SCED adds)
+  const atMin = bpMW != null && lim[1] && bpMW <= lim[1] + 0.5;
   if (bpMW != null && (B.length || A.length)) {
-    const py = onCurve(B.length ? B : A, bpMW);
+    const py = onCurve(B.length ? B : A, atMin ? lim[1] + 0.01 : bpMW);
     svg.append("circle").attr("cx", x(bpMW)).attr("cy", y(py)).attr("r", 4.5).attr("fill", css("--ink")).attr("stroke", css("--surface")).attr("stroke-width", 1.5);
   }
   const ys = [...new Set(all.map((q) => q[1]))];
@@ -1085,7 +1108,7 @@ async function drawCurve(e, day, v, lam) {
       showTip(ev, `<h4>${fmtMW(mw)} MW · HE ${h + 1}</h4><table>` +
         (A.length ? `<tr><td>Submitted</td><td class="n">${fmtPrice(onCurve(A, mw))}</td></tr>` : "") +
         (B.length ? `<tr><td>As used by SCED</td><td class="n">${fmtPrice(onCurve(B, mw))}</td></tr>` : "") +
-        `<tr><td>Lambda</td><td class="n">${fmtPrice(lam)}</td></tr></table>`);
+        `<tr><td>Lambda</td><td class="n">${fmtPrice(lam)}</td></tr>` + (node != null ? `<tr><td>Node price</td><td class="n">${fmtPrice(node)}</td></tr>` : "") + `</table>`);
     })
     .on("pointerleave", hideTip);
   el.replaceChildren(svg.node());
@@ -1094,9 +1117,12 @@ async function drawCurve(e, day, v, lam) {
   const diff = sub && used && JSON.stringify(sub) !== JSON.stringify(used);
   $("curve-note").textContent = `The price it asked for each MW in hour ending ${h + 1}${v.cfg && v.cfg !== e.name ? ` (${v.cfg} was the configuration online)` : ""}: base point ${v.bp == null ? "–" : fmtMW(v.bp) + " MW"}, between its ${fmtMW(lim[1])} MW minimum and ${fmtMW(lim[0])} MW maximum. ` +
     (!used ? "The disclosure for this day has no SCED-used curve. " : !sub ? "No curve was submitted this hour, so SCED used ERCOT's default curve for the unit. " : diff ? "SCED's curve differs from the one submitted: ERCOT extends every curve to the unit's limits and caps prices where it holds market power (mitigation). " : "SCED used the curve as submitted. ") +
+    (node != null ? `SCED dispatches the unit on its node price (${fmtPrice(node)} this hour, as an hourly average), not lambda, so where congestion splits the two the base point follows the node price. ` : "") +
+    (atMin ? "Held at its minimum all hour, so the dot sits at its first offer price: SCED keeps it there whenever its node price is at or below that. " : "") +
     (off ? "Points beyond the price axis sit at its edge; the download has them all. " : "") + "Click another hour in the chart above to change it.";
   $("curve-legend").innerHTML = `<span><span class="sw sw-line" style="border-top-color:var(${s.color})"></span>As used by SCED</span><span><span class="sw sw-line" style="border-top:2px dashed var(--ink-2)"></span>As submitted</span>` +
-    `<span><span class="sw" style="background:var(--ink);border-radius:50%"></span>Base point</span><span><span class="sw sw-line" style="border-top-color:var(--ink-2)"></span>System lambda</span>`;
+    `<span><span class="sw" style="background:var(--ink);border-radius:50%"></span>Base point</span><span><span class="sw sw-line" style="border-top-color:var(--ink-2)"></span>System lambda</span>` +
+    (node != null ? `<span><span class="sw sw-line" style="border-top:2px dashed var(--c4)"></span>Node price</span>` : "");
 }
 
 // ---- bidding (thermal, per configuration), lifted from the Trends unit detail -------------
