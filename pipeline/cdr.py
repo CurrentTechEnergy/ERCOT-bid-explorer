@@ -128,6 +128,15 @@ class Matcher:
             if k in self.code:
                 return self.code[k], "unit"
         same = [r for r in self.prefix.get(name.split("_")[0], []) if tech in TECH.get(r["tech"], ())]
+        # narrow to the longest shared code prefix first, so PANDA_T1_CC1 takes PANDA_T1_* (Temple)
+        # rather than every PANDA_* row (Sherman as well), whose first row would set the county
+        parts = _JOINT.sub("", name).split("_")
+        for n in range(len(parts) - 1, 1, -1):
+            pre = "_".join(parts[:n]) + "_"
+            near = [r for r in same if r["code"].startswith(pre)]
+            if near:
+                same = near
+                break
         last = _JOINT.sub("", name).rsplit("_", 1)[-1]
         ends = [r for r in same if len(last) >= 3 and r["code"].endswith(last)]
         if len(ends) == 1 and tech != "combined_cycle":
