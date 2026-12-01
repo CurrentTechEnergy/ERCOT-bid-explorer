@@ -24,12 +24,10 @@ from collections import defaultdict
 
 import numpy as np
 
-from .. import private
-from ..config import DATA_DIR, HISTORY_DIR
+from ..config import HISTORY_DIR
 from ..forecast import context as grp
-from ..gas import hub_with_basis
+from ..gas import model_hub_series
 from ..intraday import train_of
-from ..store import read_json_gz
 
 TECHS = ("combined_cycle", "gas_steam")
 COLS = ["date", "unit", "tech", "sp", "he", "state", "award", "da_node", "dam_lsl", "mingen", "hot_start"]
@@ -179,20 +177,7 @@ class HistoryContext:
             self._raw[k] = (techs.get(k, live_raw.get(k, ("", None))[0]), a)
         # gas at each hub: its history and live series from OilPriceAPI; Henry Hub where the hub has
         # no price (before it begins, or a gap over GAP_DAYS), plus the monthly basis for Ship Channel
-        live_hubs = (private.read("gas_hubs.json.gz", default={}) or {}).get("hubs", {})
-        ph = private.read("gas_hub_history.json.gz", default={}) or {}
-        hh = {}
-        for s in ((read_json_gz(DATA_DIR / "gas_history.json.gz", default={}) or {}).get("henry_hub") or {},
-                  read_json_gz(DATA_DIR / "gas.json.gz", default={}) or {}):
-            hh.update(zip(s.get("dates", []), s.get("value", [])))
-        self._oi_gas = {}
-        for hub in sorted(set(live_hubs) | {"hsc", "waha"}):
-            own = {}
-            for s in (ph.get(hub) or {}, live_hubs.get(hub) or {}):
-                own.update(zip(s.get("dates", []), s.get("value", [])))
-            gas, _ = hub_with_basis(own, hh, None if hub == "hsc" else {})
-            dates = sorted(gas)
-            self._oi_gas[hub] = (dates, [gas[d] for d in dates])
+        self._oi_gas = model_hub_series()
 
     def raw_states(self):
         return self._raw

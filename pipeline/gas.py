@@ -23,6 +23,11 @@ prices, so the site gets only values derived from them):
    "hubs": {"hsc": {"code": ..., "name": "Houston Ship Channel", "dates": [...], "value": [...]},
             "waha": {...}}}
 one entry per day OilPriceAPI has a daily price (trading days), merged with what was stored.
+The free plan refuses the historical endpoint (HTTP 402 since the trial ended, Nov 13 2026), so
+fetch_hubs() asks the latest-price endpoint once per hub each run and adds that day's price; a
+day no run caught stays a gap, which hub_with_basis() and the model fall back over (Henry Hub plus
+the hub's monthly basis after GAP_DAYS).  Each latest response is kept in R2 under
+raw/oilpriceapi/<code>/latest_<UTC time>.json.
 
 write_hub_averages() publishes only a smoothed form of the hubs, for the Real-time offers gas
 chart (no download there): data/gas_hub_avg.json.gz {"days": SMOOTH_DAYS, "unit": "$/MMBtu",
@@ -58,9 +63,9 @@ HUB_AVG_PATH = DATA_DIR / "gas_hub_avg.json.gz"
 SMOOTH_DAYS, SMOOTH_ROUND = 7, 0.05
 API = "https://api.eia.gov/v2"
 PAGE = 5000
-OPA = "https://api.oilpriceapi.com/v1/prices/historical"
+OPA = "https://api.oilpriceapi.com/v1/prices/historical"     # paid plans only since the trial ended (Nov 2026)
+OPA_LATEST = "https://api.oilpriceapi.com/v1/prices/latest"   # free plan: one call per hub per run
 OPA_PAGE = 100
-REFETCH_DAYS = 21     # refetch the last three weeks too, in case a price was revised
 
 
 def parse_rows(rows: list) -> dict:
@@ -215,13 +220,6 @@ def fetch_gas_history(eia_key=None, opa_key=None) -> bool:
     return True
 
 
-def _refetch_start(dates: list) -> str:
-    """GAS_START when nothing is stored yet, else REFETCH_DAYS before the last stored date."""
-    if not dates:
-        return GAS_START
-    return max(GAS_START, (dt.date.fromisoformat(max(dates)) - dt.timedelta(days=REFETCH_DAYS)).isoformat())
-
-
 def parse_hub_rows(rows: list) -> dict:
     """{date: price} from OilPriceAPI price rows (date from created_at), skipping rows with no price."""
     out = {}
@@ -284,21 +282,35 @@ def _fetch_hub(code: str, key: str, start: str, end: str, cached=False):
     return parse_hub_rows(rows), calls
 
 
+def _fetch_latest(code: str, key: str) -> dict:
+    """{date: price} from OilPriceAPI's latest price for code (one call, free plan), the date from
+    created_at as for the history rows.  The response is kept in R2."""
+    r = requests.get(OPA_LATEST, headers={"Authorization": f"Token {key}"}, params={"by_code": code}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")
+    _raw_store().put_object(f"{RAW_PREFIX}/{code}/latest_{stamp}.json", r.content, "application/json")
+    data = r.json().get("data")
+    if not isinstance(data, dict):
+        return {}
+    if data.get("code") not in (None, code):
+        raise RuntimeError(f"asked for {code}, got {data.get('code')}")
+    return parse_hub_rows([data])
+
+
 def fetch_hubs(key=None) -> bool:
-    """Fetch and merge the GAS_HUBS daily prices.  Returns True when the file was written."""
+    """Add the latest GAS_HUBS daily prices to what is stored.  Returns True when the file was written."""
     key = key or os.environ.get("OILPRICEAPI_KEY")
     if not key:
         print("gas hubs: no OILPRICEAPI_KEY, skipped")
         return False
     have = (private.read(HUBS, default=None) or {}).get("hubs", {})
-    end = dt.date.today().isoformat()
     hubs, changed = {}, False
     for hub, (code, name) in GAS_HUBS.items():
         old = have.get(hub, {})
         series = dict(zip(old.get("dates", []), old.get("value", [])))
-        start = _refetch_start(list(series))
         try:
-            new, _ = _fetch_hub(code, key, start, end)
+            new = _fetch_latest(code, key)
         except Exception as e:
             warn(f"gas hubs: {name} fetch failed, keeping stored prices: {type(e).__name__}: {e}")
             new = {}
@@ -310,7 +322,7 @@ def fetch_hubs(key=None) -> bool:
             hubs[hub] = {"code": code, "name": name, "dates": dates, "value": [series[d] for d in dates]}
             print(f"gas hubs: {name}: {len(new)} day(s) fetched, {len(dates)} stored, {dates[0]} to {dates[-1]}")
         elif not new:
-            warn(f"gas hubs: no {name} ({code}) prices since {start}")
+            warn(f"gas hubs: no {name} ({code}) prices")
     if not changed:
         return False
     private.write(HUBS, {
@@ -362,6 +374,29 @@ def hub_with_basis(hub: dict, hh: dict, basis=None) -> tuple:
             out[d] = round(v + basis.get(int(d[5:7]), 0.0), 3)
             filled.add(d)
     return out, filled
+
+
+def model_hub_series() -> dict:
+    """{"hsc"|"waha": (dates, $/MMBtu)} for the operator-informed model: each hub's history and live
+    series, with Henry Hub (history then live) standing in where the hub has no price for more
+    than GAP_DAYS (hub_with_basis()): plus Ship Channel's monthly basis for Ship Channel, Henry Hub
+    alone for Waha.  Used for both the history days and the live days, so a hub feed that stops
+    falls back to Henry Hub instead of carrying its last price on."""
+    live_hubs = (private.read(HUBS, default={}) or {}).get("hubs", {})
+    ph = private.read(HUB_HISTORY, default={}) or {}
+    hh = {}
+    for s in ((read_json_gz(GAS_HISTORY_PATH, default={}) or {}).get("henry_hub") or {},
+              read_json_gz(GAS_PATH, default={}) or {}):
+        hh.update(zip(s.get("dates", []), s.get("value", [])))
+    out = {}
+    for hub in sorted(set(live_hubs) | {"hsc", "waha"}):
+        own = {}
+        for s in (ph.get(hub) or {}, live_hubs.get(hub) or {}):
+            own.update(zip(s.get("dates", []), s.get("value", [])))
+        gas, _ = hub_with_basis(own, hh, None if hub == "hsc" else {})
+        dates = sorted(gas)
+        out[hub] = (dates, [gas[d] for d in dates])
+    return out
 
 
 def _basis_spread(hub: dict, hh: dict) -> None:
