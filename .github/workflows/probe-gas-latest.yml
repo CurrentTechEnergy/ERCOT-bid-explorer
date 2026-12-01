@@ -1,0 +1,38 @@
+name: Probe OilPriceAPI latest price (temporary)
+
+# One-off test: can the free-plan key read /v1/prices/latest for the Ship Channel and Waha codes?
+# Prints only the HTTP status, the code and the price timestamp, never the price (public repo,
+# OilPriceAPI terms). Lives on a throwaway branch; delete the branch after the run.
+on:
+  push:
+    branches: [probe/gas-latest-test]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Latest price for HSC and Waha
+        env:
+          OILPRICEAPI_KEY: ${{ secrets.OILPRICEAPI_KEY }}
+        run: |
+          for code in NATURAL_GAS_HSC_USD NATURAL_GAS_WAHA; do
+            status=$(curl -sS -o "$code.json" -w '%{http_code}' -H "Authorization: Token $OILPRICEAPI_KEY" \
+              "https://api.oilpriceapi.com/v1/prices/latest?by_code=$code")
+            python3 - "$code" "$status" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          code, status = sys.argv[1], sys.argv[2]
+          try:
+              d = json.load(open(f"{code}.json"))
+          except Exception:
+              d = {}
+          data = d.get("data") if isinstance(d.get("data"), dict) else {}
+          has_price = data.get("price") is not None
+          when = data.get("created_at") or data.get("timestamp") or data.get("date")
+          err = "" if status == "200" else f" error={d.get('error_code') or d.get('error')} msg={str(d.get('message', ''))[:160]}"
+          print(f"- {code}: HTTP {status}, returned code={data.get('code')}, price present={has_price}, as of {when}{err}")
+          EOF
+          done
