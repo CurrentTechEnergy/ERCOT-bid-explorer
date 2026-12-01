@@ -48,7 +48,7 @@ consistency:
                     events inside the 60-day days), a first-seen date on every event; and storage/units.json.gz: one value
                     per day for every field of every battery, no negative size or MWh; and
                     storage/bench.json.gz (battery_bench.py): one value per day per field, the
-                    perfect battery at least zero and within one cycle a day, cycles per day
+                    perfect battery at least zero (unless it ended the day net charging) and within one cycle a day, cycles per day
                     within 0 to 3, average prices within -$1,000 to $10,000, and the 1-, 2- and
                     4-hour top-bottom spreads in that order and never below zero; and
                     renewables/years.json.gz (renew_years.py): one value per month and day per
@@ -827,7 +827,7 @@ def check_files(index):
 
 def _battery_bench_checks(day):
     """Batteries against a perfect battery (battery_bench.py): one value per day per field, the
-    perfect battery never below zero, cycles and average prices in a sane range, spreads in order."""
+    perfect battery never below zero unless it ended the day net charging, cycles and average prices in a sane range, spreads in order."""
     from .battery_bench import FIELDS as BB_FIELDS, PATH as BB_PATH, TB_FIELDS, UNITS_PATH as BB_UNITS_PATH
     bb = read_json_gz(BB_PATH, default=None)
     if bb is None:
@@ -844,7 +844,12 @@ def _battery_bench_checks(day):
             continue
         cyc = r["dis_mwh"] / r["mwh"] if r["mwh"] else None
         prices = [r[a] / r[b] for a, b in (("dis_usd", "dis_mwh"), ("chg_usd", "chg_mwh"), ("p_dis_usd", "p_dis_mwh"), ("p_chg_usd", "p_chg_mwh")) if r[b]]
-        if r["perfect"] < 0 or r["p_dis_mwh"] > r["mwh"] * 1.01 or (cyc is not None and not 0 <= cyc <= 3) \
+        # The perfect battery must end the day at least as full as the real one, so on a day the
+        # fleet banks energy for later (Oct 2 2026: 6 GWh to 18 GWh, flat prices) it has to buy
+        # that energy too and can come out below zero.  Negative is an error only when it did not
+        # end the day net charging.
+        neg = r["perfect"] < 0 and r["p_chg_mwh"] <= r["p_dis_mwh"]
+        if neg or r["p_dis_mwh"] > r["mwh"] * 1.01 or (cyc is not None and not 0 <= cyc <= 3) \
                 or any(not -1000 <= p <= 10000 for p in prices):
             bad.append(d)
     bu = read_json_gz(BB_UNITS_PATH, default=None)
@@ -854,8 +859,8 @@ def _battery_bench_checks(day):
                 f"{len(rows)} battery row(s) not one value per day per field, e.g. {rows[:3]}" if rows
                 else "dates differ from bench.json.gz" if bu.get("dates") != bb["dates"] else f"{len(bu.get('units', {}))} batteries")
     day.add("bench_values", "error" if bad else "ok",
-            f"{len(bad)} day(s) with a negative perfect battery, over one cycle, cycles outside 0 to 3 or prices outside "
-            f"-$1,000 to $10,000, e.g. {bad[:3]}" if bad else "perfect battery >= 0 and within one cycle; cycles and prices in range")
+            f"{len(bad)} day(s) with a negative perfect battery (not net charging), over one cycle, cycles outside 0 to 3 or prices outside "
+            f"-$1,000 to $10,000, e.g. {bad[:3]}" if bad else "perfect battery >= 0 (or net charging) and within one cycle; cycles and prices in range")
     # top-bottom spreads: 1-hour >= 2-hour >= 4-hour >= 0 in each market (each battery's are, so
     # their weighted averages are too, up to rounding)
     tb_bad = [d for i, d in enumerate(bb["dates"]) for m in ("rt", "da")

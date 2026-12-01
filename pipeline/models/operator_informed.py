@@ -101,7 +101,7 @@ import sys
 
 import numpy as np
 
-from .. import gascost, private
+from .. import gascost
 from ..config import DATA_DIR, GENERIC_COSTS
 from ..cop import COP_DIR
 from ..decisions import AWARD_LSL, COST_DAYS, _dam_trains
@@ -243,10 +243,11 @@ def ruc_hours(ctx):
 
 
 def _gas(ctx):
-    """{hub: (dates, $/MMBtu)} of the daily gas price at each hub ("hsc", "waha")."""
+    """{hub: (dates, $/MMBtu)} of the daily gas price at each hub ("hsc", "waha"), Henry Hub standing
+    in over a gap of more than GAP_DAYS (pipeline/gas.py model_hub_series)."""
     if "_oi_gas" not in ctx.__dict__:
-        h = (private.read("gas_hubs.json.gz", default={}) or {}).get("hubs", {})
-        ctx._oi_gas = {k: (v.get("dates") or [], v.get("value") or []) for k, v in h.items()}
+        from ..gas import model_hub_series
+        ctx._oi_gas = model_hub_series()
     return ctx._oi_gas
 
 

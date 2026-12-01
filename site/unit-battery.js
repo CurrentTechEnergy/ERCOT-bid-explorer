@@ -156,9 +156,11 @@ function dayChart(el, dates, series, opts) {
 const rolling = (num, den, n = 7) => num.map((_, i) => {
   let a = 0, b = 0;
   for (let j = Math.max(0, i - n + 1); j <= i; j++) if (num[j] != null && den[j] != null) { a += num[j]; b += den[j]; }
-  return b ? a / b : null;
+  return b > 0 ? a / b : null;
 });
-const ratio = (num, den) => num.map((v, i) => (v == null || !den[i] ? null : v / den[i]));
+// null where the denominator is 0 or below: a share of a perfect battery that lost money (it had to
+// bank energy the real fleet banked) means nothing
+const ratio = (num, den) => num.map((v, i) => (v == null || !(den[i] > 0) ? null : v / den[i]));
 const fmtPct = d3.format(".0%");
 const CHARTS = ["batt-value-chart", "batt-capture-chart", "batt-cycles-chart", "batt-price-chart"];
 
