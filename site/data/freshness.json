@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02T11:43:43Z",
+ "checked": "2026-12-02T16:20:49Z",
  "today": "2026-12-02",
  "sources": {
   "2d": {
@@ -32,22 +32,22 @@
   },
   "60d": {
    "label": "60-day SCED disclosure",
-   "latest": "2026-10-02",
-   "behind": 61,
+   "latest": "2026-10-03",
+   "behind": 60,
    "allowed": 63,
    "stale": false
   },
   "dam": {
    "label": "60-day DAM disclosure",
-   "latest": "2026-10-02",
-   "behind": 61,
+   "latest": "2026-10-03",
+   "behind": 60,
    "allowed": 63,
    "stale": false
   },
   "storage": {
    "label": "60-day storage",
-   "latest": "2026-10-02",
-   "behind": 61,
+   "latest": "2026-10-03",
+   "behind": 60,
    "allowed": 63,
    "stale": false
   },
@@ -95,15 +95,15 @@
   },
   "unplanned": {
    "label": "Unplanned outages (NP1-346-ER)",
-   "latest": "2026-11-28",
-   "behind": 4,
+   "latest": "2026-11-29",
+   "behind": 3,
    "allowed": 5,
    "stale": false
   },
   "nrc": {
    "label": "NRC reactor status",
-   "latest": "2026-12-01",
-   "behind": 1,
+   "latest": "2026-12-02",
+   "behind": 0,
    "allowed": 2,
    "stale": false
   }

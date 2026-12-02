@@ -3,7 +3,7 @@
   <title>RIO_GRAN_ESR2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=RIO_GRAN_ESR2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=RIO_GRAN_ESR2</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <entry>
     <title>RIO_GRAN_ESR2: Decision maker or QSE changed (2026-09-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=RIO_GRAN_ESR2"/>
@@ -19,10 +19,10 @@
     <summary>Scheduled by GRIDMATIC EQUISETUM LLC (SQ2), was PROLOGIS ENERGY LLC</summary>
   </entry>
   <entry>
-    <title>RIO_GRAN_ESR2: Battery size changed (2026-08-27)</title>
+    <title>RIO_GRAN_ESR2: Battery size changed (2026-08-28)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=RIO_GRAN_ESR2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=RIO_GRAN_ESR2#RIO_GRAN_ESR2/2026-08-27/battery_size</id>
-    <updated>2026-12-01T00:00:00Z</updated>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=RIO_GRAN_ESR2#RIO_GRAN_ESR2/2026-08-28/battery_size</id>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>Maximum state of charge 16 to 23 MWh</summary>
   </entry>
 </feed>
