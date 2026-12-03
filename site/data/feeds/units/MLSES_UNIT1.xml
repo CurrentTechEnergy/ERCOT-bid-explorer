@@ -3,7 +3,14 @@
   <title>MLSES_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MLSES_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MLSES_UNIT1</id>
-  <updated>2026-10-24T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
+  <entry>
+    <title>MLSES_UNIT1: Bidding approach shifted (2026-09-28)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MLSES_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MLSES_UNIT1#MLSES_UNIT1/2026-09-28/bidding</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>Offer price vs peer median: $11 to $0/MWh</summary>
+  </entry>
   <entry>
     <title>MLSES_UNIT1: Outage ended (2026-05-29)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MLSES_UNIT1"/>
