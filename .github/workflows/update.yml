@@ -74,7 +74,7 @@ permissions: {}
 jobs:
   # Which daily slot this run is (morning, afternoon, or none for a backfill or other manual run),
   # and whether to run it: a slot run is skipped when another run's update job has already done that
-  # slot today (Central), or when an earlier run of the slot is still going.
+  # slot for its day (Central, the day starting 04:00 for morning and 11:00 for afternoon), or when an earlier run of the slot is still going.
   when:
     runs-on: ubuntu-latest
     permissions:
@@ -106,12 +106,18 @@ jobs:
           export SLOT
           python3 - > verdict <<'PY'
           import json, os, subprocess
-          from datetime import datetime
+          from datetime import datetime, timedelta
           from zoneinfo import ZoneInfo
           central = ZoneInfo("America/Chicago")
           slot, me, repo = os.environ["SLOT"], int(os.environ["RUN_ID"]), os.environ["REPO"]
-          today = datetime.now(central).date()
-          day = lambda t: datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(central).date()
+          # A run counts toward the day its slot was due: the slot's day begins at SLOT_FROM
+          # (Central), so a backup cron run GitHub starts many hours late (the Nov 30 afternoon
+          # run at 03:02 Central Dec 1) is Nov 30's, and doesn't stand in for Dec 1's.  Keep in
+          # step with SLOTS' `from` in worker/src/watchdog.js.
+          SLOT_FROM = {"morning": timedelta(hours=4), "afternoon": timedelta(hours=11)}[slot]
+          slot_day = lambda t: (t.astimezone(central) - SLOT_FROM).date()
+          today = slot_day(datetime.now(central))
+          day = lambda t: slot_day(datetime.fromisoformat(t.replace("Z", "+00:00")))
           for r in json.load(open("runs.json"))["workflow_runs"]:
               if r["id"] == me or r["display_title"] != f"Update ERCOT data ({slot})" or day(r["created_at"]) != today:
                   continue

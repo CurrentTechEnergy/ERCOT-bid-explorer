@@ -13,7 +13,11 @@
 
    update.yml names each run after its slot ("Update ERCOT data (morning)"), so the runs GitHub's
    own backup crons start count too, and its "when" job skips a slot run that another run has
-   already done.  A run "did" its slot when its `update` job succeeded (a skipped run's own
+   already done.  A run counts toward the day its slot was due, not the day it started: a slot's
+   day runs from its `from` time (Central) to the same time the next day (slotDay), so a backup
+   cron run GitHub starts many hours late (Dec 1 2026: the Nov 30 afternoon run at 03:02 Central
+   Dec 1) doesn't stand in for the next day's run.  update.yml's "when" job uses the same rule.
+   A run "did" its slot when its `update` job succeeded (a skipped run's own
    conclusion is success too, so the run's conclusion alone isn't enough).
 
    Needs the Worker secrets GH_DISPATCH_TOKEN (a fine-grained GitHub token with Actions: read and
@@ -24,8 +28,10 @@
 const SLOTS = [
   // ERCOT posts the 2-day reports by about 04:50 Central and the 60-day SCED and DAM disclosures
   // by about 06:05; the day-ahead market results (tomorrow's prices) by about 13:30.
-  { slot: "morning", at: 6 * 60 + 30 },      // 06:30 Central (05:30 Mountain)
-  { slot: "afternoon", at: 13 * 60 + 45 },   // 13:45 Central (12:45 Mountain)
+  // from: when the slot's day begins (Central), well before its start time and its backup cron
+  // (06:17 / 13:31 CST, an hour later in daylight time); keep in step with update.yml's SLOT_FROM.
+  { slot: "morning", at: 6 * 60 + 30, from: 4 * 60 },      // 06:30 Central (05:30 Mountain); day from 04:00
+  { slot: "afternoon", at: 13 * 60 + 45, from: 11 * 60 },  // 13:45 Central (12:45 Mountain); day from 11:00
 ];
 const MAX_DISPATCHES = 2;          // the start and one retry after a failed run
 const ALERT_AFTER_MIN = 180;       // a normal run takes 30-80 minutes
@@ -42,6 +48,10 @@ export function local(d, tz = "America/Chicago") {
   return { day: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute) };
 }
 
+// The day (YYYY-MM-DD) a run started at `d` counts toward, for a slot whose day begins `from`
+// minutes past midnight Central: the Central date of d less `from` minutes.
+export const slotDay = (d, from) => local(new Date(d.getTime() - from * 6e4)).day;
+
 const mountain = (d) => new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", hour: "numeric", minute: "2-digit", month: "short", day: "numeric" }).format(d) + " MT";
 const hhmm = (min) => { const h = Math.floor(min / 60), m = min % 60; return `${h % 12 || 12}:${pad(m)} ${h < 12 ? "AM" : "PM"}`; };
 
@@ -55,11 +65,12 @@ async function gh(env, path, init = {}) {
   return r.status === 204 ? null : r.json();
 }
 
-// Today's runs (Central date) of the slot, newest first, each with `did`: its update job succeeded.
-async function slotRuns(env, slot, today, now) {
+// The runs of the slot that count toward `today` (slotDay), newest first, each with `did`: its
+// update job succeeded.
+async function slotRuns(env, { slot, from }, today, now) {
   const since = new Date(now.getTime() - 2 * 864e5).toISOString().slice(0, 10);
   const { workflow_runs: all } = await gh(env, `/actions/workflows/${WORKFLOW}/runs?per_page=100&created=%3E%3D${since}`);
-  const runs = all.filter((r) => r.display_title === `${TITLE} (${slot})` && local(new Date(r.created_at)).day === today);
+  const runs = all.filter((r) => r.display_title === `${TITLE} (${slot})` && slotDay(new Date(r.created_at), from) === today);
   for (const r of runs) {
     r.did = false;
     if (r.status === "completed" && r.conclusion === "success") {
@@ -75,7 +86,7 @@ async function state(env, day, slot) {
   return env.DB.prepare("SELECT dispatches, alerted, error FROM watchdog WHERE day = ? AND slot = ?").bind(day, slot).first();
 }
 
-async function checkSlot(env, { slot, at }, now, sendEmail) {
+async function checkSlot(env, { slot, at, from }, now, sendEmail) {
   const { day, min } = local(now);
   if (min < at) return `${slot}: not due until ${hhmm(at)} Central`;
   const st = await state(env, day, slot);
@@ -87,7 +98,7 @@ async function checkSlot(env, { slot, at }, now, sendEmail) {
 
   let runs = [], note, going = false;   // going: a run of the slot is under way, or was just started
   try {
-    runs = await slotRuns(env, slot, day, now);
+    runs = await slotRuns(env, { slot, from }, day, now);
     if (runs.some((r) => r.did)) return `${slot}: done`;
     if (runs.some((r) => r.status !== "completed")) { going = true; note = `${slot}: a run is under way`; }
     else if (st.dispatches < MAX_DISPATCHES) {
