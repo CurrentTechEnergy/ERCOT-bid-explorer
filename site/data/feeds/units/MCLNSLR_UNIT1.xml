@@ -3,7 +3,14 @@
   <title>MCLNSLR_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCLNSLR_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MCLNSLR_UNIT1</id>
-  <updated>2026-10-30T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
+  <entry>
+    <title>MCLNSLR: Wind/solar: offer stopped moving within the day (2026-09-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCLNSLR"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MCLNSLR#MCLNSLR/2026-09-29/renew_moving_off</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Stopped moving within the day: now a floor of −$2/MWh</summary>
+  </entry>
   <entry>
     <title>MCLNSLR: Wind/solar: offer started moving within the day (2026-08-26)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCLNSLR"/>
