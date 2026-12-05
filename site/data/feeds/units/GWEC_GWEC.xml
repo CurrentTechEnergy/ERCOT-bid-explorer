@@ -3,7 +3,14 @@
   <title>GWEC_GWEC: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=GWEC_GWEC"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=GWEC_GWEC</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
+  <entry>
+    <title>GWEC_GWEC: Wind/solar: offer floor changed (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GWEC_GWEC"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=GWEC_GWEC#GWEC_GWEC/2026-10-01/renew_floor_new</id>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Floor moved: −$2/MWh to −$1/MWh</summary>
+  </entry>
   <entry>
     <title>GWEC_GWEC: Wind/solar: offer floor changed (2023-11-28)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GWEC_GWEC"/>
