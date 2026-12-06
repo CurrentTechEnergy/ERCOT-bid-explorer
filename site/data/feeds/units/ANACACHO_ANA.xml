@@ -3,7 +3,21 @@
   <title>ANACACHO_ANA: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
+  <entry>
+    <title>ANACACHO_ANA: Wind/solar: offer floor changed (2026-10-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA#ANACACHO_ANA/2026-10-02/renew_floor_new</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Floor moved: −$2/MWh to −$2/MWh</summary>
+  </entry>
+  <entry>
+    <title>ANACACHO_ANA: Wind/solar: offer floor changed (2026-10-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA#ANACACHO_ANA/2026-10-02/renew_floor_new</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Floor moved: −$2/MWh to −$2/MWh</summary>
+  </entry>
   <entry>
     <title>ANACACHO_ANA: Wind/solar: back to an earlier floor (2024-04-17)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA"/>
@@ -199,19 +213,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA#ANACACHO_ANA/2022-03-09/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$38/MWh to −$34/MWh</summary>
-  </entry>
-  <entry>
-    <title>ANACACHO_ANA: Wind/solar: offer floor changed (2021-08-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA#ANACACHO_ANA/2021-08-04/renew_floor_new</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Floor moved: −$36/MWh to −$38/MWh</summary>
-  </entry>
-  <entry>
-    <title>ANACACHO_ANA: Wind/solar: offer floor changed (2021-08-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=ANACACHO_ANA#ANACACHO_ANA/2021-08-04/renew_floor_new</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Floor moved: −$36/MWh to −$38/MWh</summary>
   </entry>
 </feed>

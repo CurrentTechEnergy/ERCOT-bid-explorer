@@ -3,7 +3,14 @@
   <title>SAMSON_1_G4: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=SAMSON_1_G4"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SAMSON_1_G4</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
+  <entry>
+    <title>SAMSON_1: Wind/solar: short episode at a different floor (2026-10-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SAMSON_1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SAMSON_1#SAMSON_1/2026-10-06/renew_episode</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Short episode: floor −$44/MWh, briefly $0/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>SAMSON_1: Wind/solar: offer floor changed (2025-10-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SAMSON_1"/>

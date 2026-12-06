@@ -3,7 +3,14 @@
   <title>BVE_CC1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1</id>
-  <updated>2026-10-29T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
+  <entry>
+    <title>BVE_CC1: Shut down after a long run (2026-10-07)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1#BVE_CC1/2026-10-07/shutdown_new</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Shut down for 6 h after 83 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>BVE_CC1: Shut down after a long run (2026-06-28)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>

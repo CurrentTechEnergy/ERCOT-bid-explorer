@@ -3,7 +3,14 @@
   <title>DELILA_2_G2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=DELILA_2_G2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=DELILA_2_G2</id>
-  <updated>2026-11-05T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
+  <entry>
+    <title>DELILA_2: Wind/solar: short episode at a different floor (2026-10-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=DELILA_2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=DELILA_2#DELILA_2/2026-10-06/renew_episode</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Short episode: floor −$42/MWh, briefly $0/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>DELILA_2_G2: Outage ended (2026-07-29)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DELILA_2_G2"/>

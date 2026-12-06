@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>APCH_BES_ESR1: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=APCH_BES_ESR1"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=APCH_BES_ESR1</id>
+  <updated>2026-12-06T00:00:00Z</updated>
+  <entry>
+    <title>APCH_BES_ESR1: New battery (2026-10-07)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=APCH_BES_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=APCH_BES_ESR1#APCH_BES_ESR1/2026-10-07/battery_new</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>First day charging or discharging: 13 MW, 150 MWh</summary>
+  </entry>
+</feed>

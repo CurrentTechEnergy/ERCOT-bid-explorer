@@ -3,7 +3,7 @@
   <title>ECEC_G1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1</id>
-  <updated>2026-12-05T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <entry>
     <title>ECEC_G1: Shut down despite a day-ahead award (2026-10-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
@@ -17,6 +17,20 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1#ECEC_G1/2026-10-04/shutdown_award</id>
     <updated>2026-12-03T00:00:00Z</updated>
     <summary>Shut down for 6 h although a day-ahead award covered 100% of the stretch</summary>
+  </entry>
+  <entry>
+    <title>ECEC_G1: Day-ahead: minimum-energy offer stepped (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1#ECEC_G1/2026-10-01/dam_mingen_step</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $36 to $30/MWh (offer minus fuel cost: $9 to $9/MWh)</summary>
+  </entry>
+  <entry>
+    <title>ECEC_G1: Day-ahead: minimum-energy offer stepped (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1#ECEC_G1/2026-10-01/dam_mingen_step</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $36 to $30/MWh (offer minus fuel cost: $9 to $9/MWh)</summary>
   </entry>
   <entry>
     <title>ECEC_G1: Shut down despite a day-ahead award (2026-09-28)</title>
@@ -199,19 +213,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1#ECEC_G1/2025-12-23/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: $9 to −$9/MWh</summary>
-  </entry>
-  <entry>
-    <title>ECEC_G1: Bidding approach shifted (2025-12-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1#ECEC_G1/2025-12-15/bidding</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Offer price vs peer median: −$3 to $9/MWh</summary>
-  </entry>
-  <entry>
-    <title>ECEC: Decision maker or QSE changed (2022-08-02)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC#ECEC/2022-08-02/control</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Scheduled by TENASKA POWER SERVICES CO, was ERCOT code QECTOR</summary>
   </entry>
 </feed>
