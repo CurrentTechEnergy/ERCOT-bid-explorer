@@ -3,7 +3,7 @@
   <title>BAC_CTG5: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG5"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG5</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <entry>
     <title>BAC_CTG5: Day-ahead: minimum-energy offer stepped (2026-10-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG5"/>
@@ -17,6 +17,13 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG5#BAC_CTG5/2026-10-01/dam_mingen_step</id>
     <updated>2026-12-06T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $65 to $70/MWh (offer minus fuel cost: $35 to $38/MWh)</summary>
+  </entry>
+  <entry>
+    <title>BAC_CTG5: Bidding approach shifted (2026-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG5"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG5#BAC_CTG5/2026-09-25/bidding</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Offer price vs peer median: $32 to $44/MWh</summary>
   </entry>
   <entry>
     <title>BAC_CTG5: Bidding approach shifted (2026-08-27)</title>

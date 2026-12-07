@@ -3,7 +3,14 @@
   <title>DAN: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=DAN"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=DAN</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
+  <entry>
+    <title>DAN: Wind/solar: short episode at a different floor (2026-10-07)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=DAN"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=DAN#DAN/2026-10-07/renew_episode</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Short episode: floor −$41/MWh, briefly −$82/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>DAN: Wind/solar: short episode at a different floor (2026-06-25)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DAN"/>
