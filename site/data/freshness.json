@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08T13:01:57Z",
+ "checked": "2026-12-08T20:19:06Z",
  "today": "2026-12-08",
  "sources": {
   "2d": {
@@ -53,30 +53,30 @@
   },
   "dam_nodes": {
    "label": "DAM node prices",
-   "latest": "2026-12-08",
-   "behind": 0,
-   "allowed": 0,
+   "latest": "2026-12-09",
+   "behind": -1,
+   "allowed": -1,
    "stale": false
   },
   "dam_lambda": {
    "label": "DAM system lambda",
-   "latest": "2026-12-08",
-   "behind": 0,
-   "allowed": 0,
+   "latest": "2026-12-09",
+   "behind": -1,
+   "allowed": -1,
    "stale": false
   },
   "load": {
    "label": "Load forecast",
    "latest": "2026-12-09",
    "behind": -1,
-   "allowed": 0,
+   "allowed": -1,
    "stale": false
   },
   "renew_forecast": {
    "label": "Wind and solar forecast",
    "latest": "2026-12-09",
    "behind": -1,
-   "allowed": 0,
+   "allowed": -1,
    "stale": false
   },
   "gas_hsc": {
