@@ -63,13 +63,21 @@ function yearChart(el, series, opts) {
     .attr("stroke-dasharray", s.dash || null).attr("stroke-opacity", s.faint ? 0.45 : 1)
     .attr("clip-path", opts.overrun ? `url(#${clipId})` : null).attr("d", d3.line().defined((i) => s.values[i] != null).x((i) => x(dates[i])).y((i) => y(clamp(s.values[i])))(idx))));
   const shown = bars.concat(series), tf = opts.tipFmt || d3.format(",.1f");
+  // a year still in progress: its yearly lines cover only the months so far (tooltip label says which)
+  const soFar = (() => {
+    if (P.unit !== "month") return {};
+    const last = P.keys.at(-1), y = last.slice(0, 4), mo = +last.slice(5, 7);
+    if (mo === 12) return {};
+    const nm = (k) => d3.timeFormat("%b")(new Date(Date.UTC(+y, k - 1, 15)));
+    return { y, txt: mo === 1 ? ` (${nm(1)} so far)` : ` (${nm(1)} to ${nm(mo)} so far)` };
+  })();
   const cross = svg.append("line").attr("class", "crosshair").attr("y1", m.t).attr("y2", H - m.b).style("display", "none");
   svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
     .on("pointermove", (ev) => {
       const t = x.invert(d3.pointer(ev)[0]), i = d3.minIndex(dates, (d) => Math.abs(d - t));
       cross.style("display", null).attr("x1", x(dates[i])).attr("x2", x(dates[i]));
       showTip(ev, `<h4>${P.fmt(dates[i])}</h4><table>` + shown.filter((s) => s.values[i] != null).map((s) =>
-        `<tr><td><span class="sw" style="background:var(${s.color})"></span></td><td>${s.label}</td><td class="n">${(s.fmt || tf)(s.values[i])}</td></tr>`).join("") + "</table>");
+        `<tr><td><span class="sw" style="background:var(${s.color})"></span></td><td>${s.label}${s.groups && P.keys[i].slice(0, 4) === soFar.y ? soFar.txt : ""}</td><td class="n">${(s.fmt || tf)(s.values[i])}</td></tr>`).join("") + "</table>");
     })
     .on("pointerleave", () => { cross.style("display", "none"); hideTip(); });
   el.replaceChildren(svg.node());
@@ -153,7 +161,7 @@ function draw() {
     out.push({ label: `${label} with curtailment added back`, color, dash: "4 3", width: 1.3, faint: !day, values: cfp, fmt: fmtPct1 });
     if (!day) out.push({ label: `${label}, year`, color, width: 2.6, ...annual(cf, ch), fmt: fmtPct1 },
       // tooltip and CSV only: the year with curtailment added back
-      { label: `${label}, year with curtailment added back`, color, hide: true, values: annual(cfp, ch).values, fmt: fmtPct1 });
+      { label: `${label}, year with curtailment added back`, color, hide: true, ...annual(cfp, ch), fmt: fmtPct1 });
     return out;
   });
   staticLegend($("yr-cf-legend"), cfl);
