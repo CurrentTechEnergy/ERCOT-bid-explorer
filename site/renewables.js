@@ -221,7 +221,7 @@ const NC_COLS = [
   { k: "rev", h: "Revenue", f: (r) => (r.rev == null ? "–" : fmtM(r.rev)) },
   { k: "curt", h: "Curtailed, GWh", f: (r) => d3.format(",.1f")(r.curt / 1000) },
   { k: "cf", h: "Capacity factor", f: (r) => (r.cf == null ? "–" : fmtPct(r.cf) + (r.capCdr ? "" : " *")) },
-  { k: "cfp", h: "Capacity factor before curtailment", f: (r) => (r.cfp == null ? "–" : fmtPct(r.cfp) + (r.capCdr ? "" : " *")) },
+  { k: "cfp", h: "Uncurtailed capacity factor", f: (r) => (r.cfp == null ? "–" : fmtPct(r.cfp) + (r.capCdr ? "" : " *")) },
   { k: "shr", h: "Share of available", f: (r) => (r.avail ? fmtPct(r.curt / r.avail) : "–"), v: (r) => (r.avail ? r.curt / r.avail : null) },
   { k: "cong", h: "Congestion share", f: (r) => (r.cong != null && r.curt ? fmtPct(r.cong / r.curt) : "–"), v: (r) => (r.cong != null && r.curt ? r.cong / r.curt : null) },
   { k: "dir", h: "Operator-directed share", f: (r) => (r.dir != null && r.curt ? fmtPct(r.dir / r.curt) : "–"), v: (r) => (r.dir != null && r.curt ? r.dir / r.curt : null) },
@@ -261,7 +261,7 @@ function drawNcUnits() {
   }));
   const noCdr = rows.filter((r) => r.cf != null && !r.capCdr).length;
   if (noCdr) uel.insertAdjacentHTML("beforeend", `<p class="note">* ${noCdr} unit${noCdr === 1 ? " has" : "s have"} no rating in ERCOT's capacity report (most are newer than its edition); capacity is the 95th percentile of ${noCdr === 1 ? "its" : "their"} daily highest HSL.</p>`);
-  setCSV(uel, ["unit", "technology", "settlement_point", "capacity_factor", "capacity_factor_before_curtailment", "revenue", "mwh", "curtailed_mwh", "available_mwh", "congestion_mwh", "directed_mwh", "value_at_node", "mean_node_price", "avg_offer_curtailed_days", "days"],
+  setCSV(uel, ["unit", "technology", "settlement_point", "capacity_factor", "uncurtailed_capacity_factor", "revenue", "mwh", "curtailed_mwh", "available_mwh", "congestion_mwh", "directed_mwh", "value_at_node", "mean_node_price", "avg_offer_curtailed_days", "days"],
     sorted.map((r) => [r.unit, r.tech, r.sp, r.cf, r.cfp, r.rev, r.mwh, r.curt, r.avail, r.cong, r.dir, r.value, r.node, r.bid ?? null, r.days]), "Curtailed units");
 }
 
