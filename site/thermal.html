@@ -118,6 +118,17 @@
 
   <h2 class="page-section">Units, the 60-day days</h2>
 
+  <section class="panel panel-wide" id="cf-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Capacity factor and hours online <span class="h-note" id="cf-note"></span></h2>
+        <p class="note" id="cf-lead"></p>
+        <details class="how"><summary>How it's built</summary><p class="note"><b>Capacity</b> is each unit's installed capacity in ERCOT's Capacity, Demand and Reserves report (CDR): a combined-cycle train adds up its turbines; a unit split between owners, and a train that shares its plant's turbines with another train, takes its share of the plant's rating by its share of their highest HSL. A unit the report doesn't rate (mostly industrial cogeneration and units newer than its edition) counts at the 95th percentile of its daily highest HSL, marked * in the table. <b>Capacity factor</b> is output ÷ (capacity × hours) over the days the unit has data. <b>Hours online</b> is the share of hours the unit was online (in at least half the hour's SCED runs). <b>While online</b> is output ÷ (capacity × online hours): how hard it ran when it was on, so a unit sitting at minimum reads near its minimum ÷ capacity. <b>Cheap hours</b> are hours whose day-ahead system lambda was $10/MWh or below; the same three figures over those hours only. Technology figures add up output and capacity-hours over every unit that ran.</p></details>
+      </div>
+    </div>
+    <div class="units-wrap scroll-x" id="cf-summary"></div>
+  </section>
+
   <section class="panel panel-wide">
     <div class="panel-head">
       <div>
@@ -125,6 +136,10 @@
         <p class="note" id="tot-note"></p>
       </div>
       <div class="panel-tools">
+        <div class="seg seg-sm" id="cfh" role="radiogroup" aria-label="Capacity factor hours">
+          <button type="button" data-v="all" role="radio" title="Capacity factor, hours online and capacity factor while online over every hour">All hours</button>
+          <button type="button" data-v="cheap" role="radio" title="The same over hours whose day-ahead system lambda was $10/MWh or below">Cheap hours (DA λ ≤ $10)</button>
+        </div>
         <input type="search" id="unit-search" placeholder="Find a unit" aria-label="Find a unit">
       </div>
     </div>

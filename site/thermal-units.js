@@ -51,9 +51,9 @@ const parseDate = (d) => new Date(d + "T12:00:00");
 // prices are licensed and not published; or "hh", Henry Hub from the EIA
 const HUBS = { hsc: "Houston Ship Channel", waha: "Waha", hh: "Henry Hub" };
 const HUB_CHOICES = { unit: "each unit's own hub", hh: HUBS.hh };
-const S = { tech: "combined_cycle", cost: "meas", rev: "two", hub: "unit", adder: 0, sort: "margin", dir: -1, q: "",
+const S = { cfh: "all", tech: "combined_cycle", cost: "meas", rev: "two", hub: "unit", adder: 0, sort: "margin", dir: -1, q: "",
   params: JSON.parse(JSON.stringify(DEFAULTS)), fuel: { ...FUEL_PRICE }, idx: null, data: {} };
-const VIEW_KEYS = { tech: "tech", cost: "cost", rev: "rev", gas: "hub", adder: "adder", sort: "sort" };
+const VIEW_KEYS = { cfh: "cfh", tech: "tech", cost: "cost", rev: "rev", gas: "hub", adder: "adder", sort: "sort" };
 function saveView() { window.CX.writeHash({ ...window.CX.readHash(), ...Object.fromEntries(Object.entries(VIEW_KEYS).map(([k, sk]) => [k, S[sk]])) }); }
 function loadView() { const v = window.CX.readHash(); Object.entries(VIEW_KEYS).forEach(([k, sk]) => { if (v[k] != null) S[sk] = k === "adder" ? +v[k] : v[k]; }); }
 function setSeg(id, value) { $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === value))); }
@@ -189,7 +189,10 @@ const ALL_COLS = [
   { k: "unit", h: "Unit", t: true, f: (r) => `<a href="unit.html?unit=${encodeURIComponent(r.unit)}">${esc(r.unit)}</a>` + (r.configs ? ` <span class="h-note">${r.configs} config${r.configs === 1 ? "" : "s"}</span>` : "") },
   { k: "hub", h: "Fuel hub", t: true, gas: true, f: (r) => (r.hub ? esc(HUBS[r.hub]) + (r.fuel < 0 ? " †" : "") : "–") },
   { k: "mwh", h: "Energy, GWh", f: (r) => fmt1(r.mwh / 1000) },
-  { k: "cf", h: "Capacity factor", f: (r) => (r.cf == null ? "–" : fmtPct(r.cf)) },
+  { k: "cap", h: "Capacity, MW", f: (r) => (r.cap == null ? "–" : fmt0(r.cap) + (r.capCdr ? "" : " *")) },
+  { k: "cf", h: () => `Capacity factor${S.cfh === "cheap" ? ", cheap hours" : ""}`, f: (r) => (r.cf == null ? "–" : fmtPct(r.cf)) },
+  { k: "on", h: () => `Hours online${S.cfh === "cheap" ? ", cheap hours" : ""}`, f: (r) => (r.on == null ? "–" : fmtPct(r.on)) },
+  { k: "cfon", h: () => `Capacity factor while online${S.cfh === "cheap" ? ", cheap hours" : ""}`, f: (r) => (r.cfon == null ? "–" : fmtPct(r.cfon)) },
   { k: "earned", h: "Earned", f: (r) => fmt$k(r.earned) },
   { k: "price", h: "Average price, $/MWh", f: (r) => (r.price == null ? "–" : fmt$2(r.price)) },
   { k: "cost", h: "Running cost", f: (r) => fmt$k(r.cost) },
@@ -204,8 +207,17 @@ function unitRows() {
   const D = T.dates.length;
   return Object.entries(T.units).map(([name, u]) => {
     const e = ECON[name], mwh = sum(u.mwh), days = u.mwh.filter((v) => v != null).length;
+    // capacity: the CDR rating (unit_index cap_mw), else the 95th percentile of daily highest HSL
+    const cdr = S.CAP && S.CAP[name], cap = cdr || u.hsl || null;
+    const idx = u.mwh.map((v, i) => (v == null ? -1 : i)).filter((i) => i >= 0), at = (k, i) => (u[k] && u[k][i]) || 0;
+    const hon = d3.sum(idx, (i) => at("hours_on", i));
+    const ch = T.cheap_h || [], ci = idx.filter((i) => ch[i]), chH = d3.sum(ci, (i) => ch[i]);
+    const mC = d3.sum(ci, (i) => at("mwh_cheap", i)), honC = d3.sum(ci, (i) => at("hours_on_cheap", i)), hasC = !!(u.mwh_cheap && chH);
+    const cfs = S.cfh === "cheap"
+      ? { cf: hasC && cap ? mC / (cap * chH) : null, on: hasC ? honC / chH : null, cfon: hasC && cap && honC ? mC / (cap * honC) : null }
+      : { cf: cap && days ? mwh / (cap * 24 * days) : null, on: u.hours_on && days ? hon / (24 * days) : null, cfon: cap && hon ? mwh / (cap * hon) : null };
     const energy = sum(e.energy), as = sum(e.as), fuel = sum(e.fuel), starts = sum(e.starts), margin = sum(e.margin);
-    return { unit: name, sp: u.sp, hub: u.fuel_hub || null, configs: u.configs ? u.configs.length : 0, mwh, cf: u.hsl && days ? mwh / (u.hsl * 24 * days) : null,
+    return { unit: name, sp: u.sp, hub: u.fuel_hub || null, configs: u.configs ? u.configs.length : 0, mwh, cap, capCdr: !!cdr, ...cfs,
       energy, as, fuel, starts, earned: energy + as, price: mwh ? energy / mwh : null, cost: fuel + starts,
       nstarts: sum(u.starts), margin, mpm: mwh ? margin / mwh : null, lamDays: e.lamDays, est: e.est, days };
   });
@@ -217,12 +229,32 @@ function drawUnits() {
   $("units-note").textContent = rows.length ? `${rows.length} units${idle ? `, ${idle} that did not run left out` : ""}` : "";
   if (!rows.length) return emptyMsg(el, "No units.");
   rows.sort((a, b) => { const x = a[S.sort], y = b[S.sort]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * S.dir; });
-  el.innerHTML = `<table class="data"><thead><tr>${COLS.map((c) => `<th class="sortable${c.t ? " t" : ""}" data-k="${c.k}">${c.h}${S.sort === c.k ? (S.dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("")}</tr></thead><tbody>` +
+  const head = (c) => (typeof c.h === "function" ? c.h() : c.h);
+  el.innerHTML = `<table class="data"><thead><tr>${COLS.map((c) => `<th class="sortable${c.t ? " t" : ""}" data-k="${c.k}">${head(c)}${S.sort === c.k ? (S.dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("")}</tr></thead><tbody>` +
     rows.map((r) => `<tr>${COLS.map((c) => `<td${c.t ? ' class="t"' : ""}>${c.f(r)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
   el.querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("click", () => { const k = th.dataset.k; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === "unit" || k === "sp" ? 1 : -1; } drawUnits(); saveView(); }));
   const negFuel = rows.filter((r) => r.fuel < 0).length;
   if (negFuel) el.insertAdjacentHTML("beforeend", `<p class="note">† ${negFuel} unit${negFuel === 1 ? " shows" : "s show"} a negative fuel cost: Waha gas traded below $0/MMBtu on many days in the period, so ${negFuel === 1 ? "it was" : "they were"} paid to burn it, and ${negFuel === 1 ? "its" : "their"} margin per MWh sits above what the power price alone paid.</p>`);
+  const noCdr = rows.filter((r) => r.cap != null && !r.capCdr).length;
+  if (noCdr) el.insertAdjacentHTML("beforeend", `<p class="note">* ${noCdr} unit${noCdr === 1 ? " has" : "s have"} no rating in ERCOT's capacity report; capacity is the 95th percentile of ${noCdr === 1 ? "its" : "their"} daily highest HSL.</p>`);
   setCSV(el, COLS.map((c) => c.k), rows.map((r) => COLS.map((c) => (c.k === "unit" ? r.unit : r[c.k]))), "Unit economics");
+}
+
+// capacity factor and hours online by technology, all hours and cheap hours (data/thermal_cf.json.gz,
+// pipeline/unit_index.py thermal_cf)
+function drawCF() {
+  const C = S.CF, el = $("cf-summary");
+  if (!C || !C.techs) return emptyMsg(el, "Not built yet. It is built by the data update workflow.");
+  const p = (v) => (v == null ? "–" : fmtPct(v)), fd = (d) => d3.utcFormat("%b %-d, %Y")(new Date(d + "T00:00:00Z"));
+  const rows = TECHS.map((t) => [t, C.techs[t.id]]).filter(([, v]) => v && v.units);
+  el.innerHTML = `<table class="data"><thead><tr><th class="t">Technology</th><th>Units</th><th>Capacity, GW</th><th>Capacity factor</th><th>Hours online</th><th>While online</th><th>Capacity factor, cheap hours</th><th>Hours online, cheap hours</th><th>While online, cheap hours</th></tr></thead><tbody>` +
+    rows.map(([t, v]) => `<tr${t.id === S.tech ? ' class="sel"' : ""}><td class="t">${t.label}</td><td>${fmt0(v.units)}</td><td>${fmt1(v.cap_mw / 1e3)}</td><td>${p(v.cf)}</td><td>${p(v.on)}</td><td>${p(v.cf_on)}</td><td>${p(v.cf_cheap)}</td><td>${p(v.on_cheap)}</td><td>${p(v.cf_on_cheap)}</td></tr>`).join("") + "</tbody></table>";
+  setCSV(el, ["technology", "units", "cap_mw", "cf", "on", "cf_on", "cf_cheap", "on_cheap", "cf_on_cheap"], rows.map(([t, v]) => [t.label, v.units, v.cap_mw, v.cf, v.on, v.cf_on, v.cf_cheap, v.on_cheap, v.cf_on_cheap]), "Capacity factor by technology");
+  if (C.dates) $("cf-note").textContent = `${fd(C.dates[0])} to ${fd(C.dates[1])}${C.cheap_hours ? ` · ${fmt0(C.cheap_hours)} cheap hours` : ""}`;
+  const co = C.techs.coal, cc = C.techs.combined_cycle;
+  $("cf-lead").textContent = co && co.on_cheap != null && cc && cc.on_cheap != null
+    ? `When day-ahead power was $10/MWh or less, coal units were online ${p(co.on_cheap)} of the time and ran at ${p(co.cf_on_cheap)} of capacity while on; combined cycles were online ${p(cc.on_cheap)} of the time at ${p(cc.cf_on_cheap)}. Over all hours, coal ran at ${p(co.cf)} of capacity and combined cycles at ${p(cc.cf)}.`
+    : "How much of their installed capacity thermal units used, how often they were on, and how hard they ran when on.";
 }
 
 async function loadTech() {
@@ -259,7 +291,7 @@ async function drawWear() {
     Y.map((r) => [r.y, r.n, r.run, r.stm, r.st, +r.hot.toFixed(3), +r.inter.toFixed(3), +r.cold.toFixed(3), r.back, r.out]), `${label} run hours and starts by year`);
 }
 
-function redraw() { compute(); drawTotals(); drawInputs(); drawUnits(); drawWear(); }
+function redraw() { compute(); drawTotals(); drawInputs(); drawUnits(); drawWear(); drawCF(); }
 async function changeTech() { $("status").textContent = "Loading…"; await loadTech(); status(); redraw(); }
 function status() {
   const I = S.idx, D = I.dates;
@@ -282,6 +314,11 @@ async function boot() {
   $("gas-adder").value = S.adder;
   $("gas-adder").addEventListener("change", (e) => { S.adder = +e.target.value || 0; redraw(); saveView(); });
   $("unit-search").addEventListener("input", (e) => { S.q = e.target.value.trim().toLowerCase(); drawUnits(); });
+  if (S.cfh !== "cheap") S.cfh = "all";
+  setSeg("cfh", S.cfh); bindSeg("cfh", "cfh", drawUnits);
+  const [ui, cf] = await Promise.all([window.CX.unitIndex(), tryJSON("data/thermal_cf.json.gz")]);
+  S.CAP = ui ? Object.fromEntries(ui.filter((u) => u.cap_mw).map((u) => [u.unit, u.cap_mw])) : {};
+  S.CF = cf;
   await loadTech();
   status();
   redraw();

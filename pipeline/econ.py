@@ -53,6 +53,9 @@ rate: mwh x that hub's price (last trading day carried forward), so fuel = gas_o
 The hub prices are licensed (OilPriceAPI) and are not published themselves (pipeline/private.py);
 `gas_hub` is the hub it was costed at: its fuel_hub (Houston Ship Channel without one), or "hh",
 Henry Hub, when that hub has no prices loaded.  A day with no price is null.
+Cheap hours (day-ahead system lambda <= CHEAP, data/dam_lambda.json.gz): `mwh_cheap` and `hours_on_cheap`
+are a day's output and online hours (strip "m" or "a") in them, and the file's top-level `cheap_h` [D]
+counts them per date (null without a DA lambda for the day).
 `hsl` is the unit's capacity for capacity factors (MW): the 95th percentile, over the loaded days,
 of each day's highest HSL in any SCED run the unit is present in (for a combined-cycle train, the
 highest across its configurations).  Wind and solar HSL is weather-limited output, so a typical
@@ -77,7 +80,9 @@ from .store import read_json_gz, write_json_gz
 from .units import _ffill_index
 
 SERIES = ("mwh", "chg", "rev_rt", "rev_lam", "da_mwh", "rev_da", "rev_da_rt", "rev_as", "cost_off", "cost_inc",
-          "mingen", "start_hot", "start_inter", "start_cold", "starts", "starts_inter", "starts_cold", "hours_on", "mmbtu")
+          "mingen", "start_hot", "start_inter", "start_cold", "starts", "starts_inter", "starts_cold", "hours_on", "mmbtu",
+          "mwh_cheap", "hours_on_cheap")
+CHEAP = 10.0    # $/MWh: a cheap hour has day-ahead system lambda at or below this (the site's cut)
 HOT_H, INTER_H = 8, 24     # hours offline: a hot start at most HOT_H, intermediate at most INTER_H, else cold (as wear.py)
 FUEL_TECHS = ("combined_cycle", "combustion_turbine", "gas_steam", "coal")
 GAS_TECHS = ("combined_cycle", "combustion_turbine", "gas_steam")
@@ -257,6 +262,8 @@ def build_econ(index: dict) -> None:
     dam_days = set(index["days"].get("dam", []))
     prices = read_json_gz(DATA_DIR / "summary_prices.json.gz", default={})
     strips = (read_json_gz(DATA_DIR / "unit_hours_60d.json.gz", default={}) or {}).get("units", {})
+    da_lam = (read_json_gz(DATA_DIR / "dam_lambda.json.gz", default={}) or {}).get("days", {})
+    cheap_h = [None] * D
     def carried(src):
         """{dates, value} -> one price per loaded date, the last trading day carried forward."""
         by = dict(zip(src.get("dates", []), src.get("value", [])))
@@ -292,6 +299,10 @@ def build_econ(index: dict) -> None:
         dam_units = (dam or {}).get("units") or {}
         mcpc = (dam or {}).get("mcpc") or {}
         lam = (prices.get(d) or {}).get("lambda") or []
+        dl = da_lam.get(d)
+        cheap = np.array([v is not None and v <= CHEAP for v in (dl[:24] + [None] * (24 - len(dl[:24])))]) \
+            if dl and any(v is not None for v in dl) else None
+        cheap_h[di] = int(cheap.sum()) if cheap is not None else None
         lam = np.array([np.nan if v is None else v for v in lam[:24]] + [np.nan] * (24 - len(lam[:24])), float)
         # starts: status events of a day, combined-cycle configurations merged into their train;
         # a start in the day's first run counts only when the previous day is known
@@ -327,6 +338,8 @@ def build_econ(index: dict) -> None:
             out = np.where(np.isfinite(out), out, 0.0)
             pos, neg = np.clip(out, 0, None), np.clip(out, None, 0)
             r["mwh"][di] = _r(pos.sum())
+            if cheap is not None and len(pos) >= 24:
+                r["mwh_cheap"][di] = _r(pos[:24][cheap].sum())
             if tech == "storage":
                 r["chg"][di] = _r(-neg.sum())
             r["rev_lam"][di] = _r(np.nansum(out * lam))
@@ -379,10 +392,13 @@ def build_econ(index: dict) -> None:
             s = strips.get(name)
             if s and len(s) >= (di + 1) * 24:
                 r["hours_on"][di] = sum(1 for c in s[di * 24:(di + 1) * 24] if c in "ma")
+                if cheap is not None:
+                    r["hours_on_cheap"][di] = sum(1 for c, k in zip(s[di * 24:(di + 1) * 24], cheap) if k and c in "ma")
 
     # a combined-cycle train is one plant registered as several configurations; its economics
     # are summed over them, with the DAM costs of the configuration that produced most that day
-    ADD = ("mwh", "chg", "rev_rt", "rev_lam", "da_mwh", "rev_da", "rev_da_rt", "rev_as", "cost_off", "cost_inc", "hours_on", "mmbtu")
+    ADD = ("mwh", "chg", "rev_rt", "rev_lam", "da_mwh", "rev_da", "rev_da_rt", "rev_as", "cost_off", "cost_inc", "hours_on", "mmbtu",
+           "mwh_cheap", "hours_on_cheap")
     # each gas and coal configuration's fuel cost per MWh at its measured heat rate (the day's burn
     # over its output; a day it did not run, its full-load value), before the trains are merged
     units_tech = {n: r["tech"] for n, r in units.items()}
@@ -443,7 +459,7 @@ def build_econ(index: dict) -> None:
     out_dir = DATA_DIR / "econ"
     for t in SIXTY_DAY_TECHS:
         us = by_tech.get(t, {})
-        write_json_gz(out_dir / f"{t}.json.gz", {"dates": dates, "gas": gas_series,
+        write_json_gz(out_dir / f"{t}.json.gz", {"dates": dates, "gas": gas_series, "cheap_h": cheap_h,
                                                      "units": dict(sorted(us.items()))})
     memo.prune("econ", dates)
     write_renew_revenue(dates, by_tech)
