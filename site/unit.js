@@ -186,7 +186,7 @@ function drawHead(e) {
   const bits = [techLabel(e.tech)];
   // installed capacity from ERCOT's CDR (pipeline/unit_index.py cdr_mw: [MW, scope, n])
   const cm = who && who.cdr_mw, ed = window.CX.unitIndex.cdr ? `ERCOT CDR, ${window.CX.unitIndex.cdr}` : "ERCOT CDR";
-  if (cm) bits.push(cm[1] === "joint" ? `${fmtMW(cm[0])} MW installed for the whole unit, split among ${cm[2]} owners' shares (${ed})`
+  if (cm) bits.push(cm[1] === "joint" ? `${fmtMW(cm[0])} MW installed, this owner's share of the unit's ${fmtMW(cm[3])} MW (${ed}; share by HSL)`
     : cm[1] === "plant" ? `${fmtMW(cm[0])} MW installed across the plant's ${cm[2]} trains (${ed}, which lists turbines, not trains)`
     : `${fmtMW(cm[0])} MW installed (${ed})`);
   // what it reaches now: 95th percentile of its daily highest HSL over the last 365 days (econ.py hsl_365)

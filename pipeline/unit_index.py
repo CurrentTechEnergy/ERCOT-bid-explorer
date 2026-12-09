@@ -60,8 +60,9 @@ Writes data/unit_index.json.gz:
            else the range of its technology's generators at the plant (a train: over its
            configurations); null without an EIA match
   cdr_mw   [MW, scope, n]: installed capacity from the CDR extract (cdr.py).  scope "unit": the unit's
-           own CDR row; "joint": a unit SCED splits by owner (_J01.._J04), the CDR rating is the whole
-           unit's, shared by n splits; "train": a combined-cycle train, its plant's CC rows summed (the CDR
+           own CDR row; "joint" ([MW, "joint", n, whole unit's MW]): one of n owner splits SCED makes of a
+           unit (_J01.._J04), MW its share of the CDR rating by its share of the splits' summed HSL (null
+           when any split of the unit has no HSL); "train": a combined-cycle train, its plant's CC rows summed (the CDR
            lists each turbine), the plant's only train; "plant": the same sum where n trains share the
            plant's rows and the CDR doesn't say which turbine is whose.  Null without a CDR rating (a
            non-CC unit matched only to its site, or not in the CDR)
@@ -225,13 +226,30 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
             cdr_of[name] = (key, float(m["mw"]))
             share[key] += 1
 
+    # a unit SCED splits by owner: each split's share of the CDR rating is its share of the splits'
+    # summed HSL (econ's hsl), as renew_years.cdr_mw shares a CDR unit among several of ours
+    # (a split without HSL, like Sandy Creek's LCRA share, leaves the others' shares unknown: none shown)
+    hsl_sum, gap = defaultdict(float), set()
+    for name, (key, _) in cdr_of.items():
+        if units[name]["tech"] != "combined_cycle" and share[key] > 1:
+            h = (econ.get(name) or {}).get("hsl")
+            hsl_sum[key] += h or 0
+            if not h:
+                gap.add(key)
+
     def cdr_mw(name, tech):
         if name not in cdr_of:
             return None
         key, mw = cdr_of[name]
         n = share[key]
-        scope = ("train" if n == 1 else "plant") if tech == "combined_cycle" else ("unit" if n == 1 else "joint")
-        return [round(mw), scope, n]
+        if tech == "combined_cycle":
+            return [round(mw), "train" if n == 1 else "plant", n]
+        if n == 1:
+            return [round(mw), "unit", 1]
+        own = (econ.get(name) or {}).get("hsl")
+        if not own or not hsl_sum[key] or key in gap:
+            return None
+        return [round(mw * own / hsl_sum[key]), "joint", n, round(mw)]
 
     rows = []
     for name in sorted(units):
