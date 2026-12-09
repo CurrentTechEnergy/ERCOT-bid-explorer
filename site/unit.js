@@ -184,11 +184,16 @@ function drawHead(e) {
   document.title = `${named ? `${displayName(who.plant)} (${e.name})` : e.name} · ERCOT Bids`;
   const dec = S.DEC?.units?.[e.name], ppa = (S.PPA?.units || []).find((u) => u.name === e.name);
   const bits = [techLabel(e.tech)];
+  // installed capacity from ERCOT's CDR (pipeline/unit_index.py cdr_mw: [MW, scope, n])
+  const cm = who && who.cdr_mw, ed = window.CX.unitIndex.cdr ? `ERCOT CDR, ${window.CX.unitIndex.cdr}` : "ERCOT CDR";
+  if (cm) bits.push(cm[1] === "joint" ? `${fmtMW(cm[0])} MW installed for the whole unit, split among ${cm[2]} owners' shares (${ed})`
+    : cm[1] === "plant" ? `${fmtMW(cm[0])} MW installed across the plant's ${cm[2]} trains (${ed}, which lists turbines, not trains)`
+    : `${fmtMW(cm[0])} MW installed (${ed})`);
   if (e.configs.length > 1) bits.push(`${e.configs.length} configurations: ${e.configs.join(", ")}`);
   if (dec && dec[1]) bits.push(`${fmtMW(dec[1])} MW minimum output (LSL)${e.configs.length > 1 ? " in the configuration it usually runs" : ""}`);
   if (ppa && ppa.sp) bits.push(`node ${ppa.sp}`);
   const ui = e.tech === "storage" && who;
-  if (ui) bits.push(...[ui.mw && `${fmtMW(ui.mw)} MW`, ui.sp && `node ${ui.sp}`].filter(Boolean));
+  if (ui) bits.push(...[ui.mw && `${fmtMW(ui.mw)} MW HSL`, ui.sp && `node ${ui.sp}`].filter(Boolean));
   if (who && who.plant && !named) bits.push(`at the ${displayName(who.plant)} site`);
   if (who && who.aliases?.length) bits.push(`also known as ${who.aliases.join(", ")}`);
   const yrs = who && who.in_service;   // EIA-860 operating years (pipeline/in_service.py)

@@ -21,7 +21,7 @@ match and the offtaker web search's high and medium confidence answers, see that
 Writes data/unit_index.json.gz:
   {updated, cdr (the CDR edition the names come from), columns: ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone",
    "match", "qse", "aliases", "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-   "in_service"], rows: [[...], ...]}
+   "in_service", "cdr_mw"], rows: [[...], ...]}
   unit     resource name (the train for combined cycle), sorted by name
   tech     config.TECH_OF_TYPE grouping
   group    the timescale group (pipeline/groups.py, data/groups_60d.json.gz; nuclear "never";
@@ -59,6 +59,12 @@ Writes data/unit_index.json.gz:
            reference/unit_in_service.csv): the unit's own generator where its number picks one out,
            else the range of its technology's generators at the plant (a train: over its
            configurations); null without an EIA match
+  cdr_mw   [MW, scope, n]: installed capacity from the CDR extract (cdr.py).  scope "unit": the unit's
+           own CDR row; "joint": a unit SCED splits by owner (_J01.._J04), the CDR rating is the whole
+           unit's, shared by n splits; "train": a combined-cycle train, its plant's CC rows summed (the CDR
+           lists each turbine), the plant's only train; "plant": the same sum where n trains share the
+           plant's rows and the CDR doesn't say which turbine is whose.  Null without a CDR rating (a
+           non-CC unit matched only to its site, or not in the CDR)
 The file also carries commit_window: [first day, last day, number of days] of the DAM files used.
 """
 import csv
@@ -81,7 +87,7 @@ ALIASES_PATH = Path(__file__).parent / "reference" / "unit_aliases.csv"
 COMPANIES_PATH = Path(__file__).parent / "reference" / "unit_companies.csv"
 COLUMNS = ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone", "match", "qse", "aliases",
            "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-           "in_service"]
+           "in_service", "cdr_mw"]
 TECHS = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar", "storage")
 THERMAL = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine")
 TYPE_OF_TECH = {"wind": "WIND", "solar": "PVGR", "storage": "ESR"}   # for units the DAM files list under another name
@@ -198,6 +204,33 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
     matcher, qses, aliases, ent = cdr.Matcher(list(cdr_rows)), qses or {}, aliases or {}, entities or {}
     buyers, companies, commit, in_service = buyers or {}, companies or {}, commit or {}, in_service or {}
     qse_names, dme_names, res = ent.get("qse") or {}, ent.get("dme") or {}, ent.get("resources") or {}
+    # installed capacity from the CDR: a unit's own row, or a combined-cycle train's plant rows summed;
+    # count how many of our units share each so the page can say so
+    cdr_of, share = {}, defaultdict(int)
+    for name in sorted(units):
+        tech = units[name]["tech"]
+        if tech == "combined_cycle":
+            rs = [r for r in matcher.site_rows(name, tech) if r.get("mw")]
+            if rs:
+                key = tuple(sorted(r["code"] for r in rs))
+                cdr_of[name] = (key, sum(float(r["mw"]) for r in rs))
+                share[key] += 1
+            continue
+        cf = set(units[name]["configs"]) - {name}
+        m, how = matcher.match(name, tech, sorted(cf))
+        if how == "unit" and m.get("mw"):
+            key = (m["code"],)
+            cdr_of[name] = (key, float(m["mw"]))
+            share[key] += 1
+
+    def cdr_mw(name, tech):
+        if name not in cdr_of:
+            return None
+        key, mw = cdr_of[name]
+        n = share[key]
+        scope = ("train" if n == 1 else "plant") if tech == "combined_cycle" else ("unit" if n == 1 else "joint")
+        return [round(mw), scope, n]
+
     rows = []
     for name in sorted(units):
         e = units[name]
@@ -226,7 +259,7 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
                      (qse_names.get(q) or [None])[0] if q else None, dme, r[0] if r else None,
                      sorted({b for k in keys for b in buyers.get(k, ())}),
                      [list(c) for c in sorted({tuple(c) for k in keys for c in companies.get(k, ())}, key=lambda c: (c[1], c[0]))],
-                     cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years])
+                     cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years, cdr_mw(name, e["tech"])])
     return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "cdr": cdr.edition(), "columns": COLUMNS, "rows": rows}
 
 
@@ -258,7 +291,7 @@ def build_unit_index(index: dict) -> dict:
           f"{sum(1 for r in out['rows'] if r[15])} with a public buyer, {sum(1 for r in out['rows'] if r[16])} with a company, "
           f"{sum(1 for r in out['rows'] if r[17])} with an ERCOT type, {sum(1 for r in out['rows'] if r[18] is not None)} with commitment shares "
           f"({window[2] if window else 0} DAM days), {sum(1 for r in out['rows'] if r[18])} with quick-start days, "
-          f"{sum(1 for r in out['rows'] if r[-1])} with an EIA-860 in-service year")
+          f"{sum(1 for r in out['rows'] if r[24])} with an EIA-860 in-service year, {sum(1 for r in out['rows'] if r[25])} with a CDR rating")
     return out
 
 

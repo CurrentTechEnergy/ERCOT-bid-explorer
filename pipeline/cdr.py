@@ -122,11 +122,9 @@ class Matcher:
         for r in rows:
             self.prefix[r["code"].split("_")[0]].append(r)
 
-    def match(self, name: str, tech: str, configs=()) -> tuple:
-        """-> (CDR row or a site's {name, county, zone}, "unit" | "site") or (None, None)"""
-        for k in (name, *configs, _JOINT.sub("", name)):
-            if k in self.code:
-                return self.code[k], "unit"
+    def site_rows(self, name: str, tech: str) -> list:
+        """The CDR rows of the unit's plant and technology (the code prefix it shares, narrowed to the
+        longest one any row has), as match() uses for a "site" match."""
         same = [r for r in self.prefix.get(name.split("_")[0], []) if tech in TECH.get(r["tech"], ())]
         # narrow to the longest shared code prefix first, so PANDA_T1_CC1 takes PANDA_T1_* (Temple)
         # rather than every PANDA_* row (Sherman as well), whose first row would set the county
@@ -137,6 +135,14 @@ class Matcher:
             if near:
                 same = near
                 break
+        return same
+
+    def match(self, name: str, tech: str, configs=()) -> tuple:
+        """-> (CDR row or a site's {name, county, zone}, "unit" | "site") or (None, None)"""
+        for k in (name, *configs, _JOINT.sub("", name)):
+            if k in self.code:
+                return self.code[k], "unit"
+        same = self.site_rows(name, tech)
         last = _JOINT.sub("", name).rsplit("_", 1)[-1]
         ends = [r for r in same if len(last) >= 3 and r["code"].endswith(last)]
         if len(ends) == 1 and tech != "combined_cycle":
