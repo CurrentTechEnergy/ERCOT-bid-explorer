@@ -189,11 +189,13 @@ function drawHead(e) {
   if (cm) bits.push(cm[1] === "joint" ? `${fmtMW(cm[0])} MW installed for the whole unit, split among ${cm[2]} owners' shares (${ed})`
     : cm[1] === "plant" ? `${fmtMW(cm[0])} MW installed across the plant's ${cm[2]} trains (${ed}, which lists turbines, not trains)`
     : `${fmtMW(cm[0])} MW installed (${ed})`);
+  // what it reaches now: 95th percentile of its daily highest HSL over the last 365 days (econ.py hsl_365)
+  if (who && who.hsl_365) bits.push(`${fmtMW(who.hsl_365)} MW reached in the last year (HSL)`);
   if (e.configs.length > 1) bits.push(`${e.configs.length} configurations: ${e.configs.join(", ")}`);
   if (dec && dec[1]) bits.push(`${fmtMW(dec[1])} MW minimum output (LSL)${e.configs.length > 1 ? " in the configuration it usually runs" : ""}`);
   if (ppa && ppa.sp) bits.push(`node ${ppa.sp}`);
   const ui = e.tech === "storage" && who;
-  if (ui) bits.push(...[ui.mw && `${fmtMW(ui.mw)} MW HSL`, ui.sp && `node ${ui.sp}`].filter(Boolean));
+  if (ui) bits.push(...[ui.mw && !ui.hsl_365 && `${fmtMW(ui.mw)} MW HSL`, ui.sp && `node ${ui.sp}`].filter(Boolean));
   if (who && who.plant && !named) bits.push(`at the ${displayName(who.plant)} site`);
   if (who && who.aliases?.length) bits.push(`also known as ${who.aliases.join(", ")}`);
   const yrs = who && who.in_service;   // EIA-860 operating years (pipeline/in_service.py)

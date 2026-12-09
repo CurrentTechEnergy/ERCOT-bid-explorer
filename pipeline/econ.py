@@ -58,11 +58,15 @@ of each day's highest HSL in any SCED run the unit is present in (for a combined
 highest across its configurations).  Wind and solar HSL is weather-limited output, so a typical
 HSL would measure availability rather than capacity; the daily peak reaches the rating on windy
 or clear days, and the 95th percentile keeps a stray telemetry spike from setting it.
+`hsl_365` is the same over the last 365 days up to the latest loaded day: what the unit reaches now
+(the Unit page header shows it beside the CDR's installed capacity).
 and an index data/econ_index.json.gz {dates, techs: {tech: [names]}, has_nodes, has_dam, gas_days}.
 data/fuel_cost_60d.json.gz {dates, heat_rate: {tech: EIA MMBtu/MWh}, units: {configuration: [fuel
 $/MWh per date: the EIA heat rate x its own hub's price, Henry Hub on a day the hub has none]}}
 is the gas fuel cost the A day in ERCOT page takes off each unit's profit.
 """
+import datetime as dt
+
 import numpy as np
 
 from . import heat_rates, memo, private
@@ -79,6 +83,8 @@ FUEL_TECHS = ("combined_cycle", "combustion_turbine", "gas_steam", "coal")
 GAS_TECHS = ("combined_cycle", "combustion_turbine", "gas_steam")
 # EIA average tested heat rates (Electric Power Annual table 8.2, 2024, MMBtu/MWh), as the site uses
 EIA_HR = {"combined_cycle": 7.548, "combustion_turbine": 10.999, "gas_steam": 10.337}
+# first date (exclusive) of the trailing year hsl_365 covers: 365 days before the latest loaded day
+YEAR_START = lambda dates: (dt.date.fromisoformat(dates[-1]) - dt.timedelta(days=365)).isoformat() if dates else ""
 AS_KEYS = ("regup", "regdn", "rrs", "ecrs", "nspin")
 
 
@@ -416,10 +422,13 @@ def build_econ(index: dict) -> None:
             hub = max(set(votes), key=votes.count)
             r["fuel_hub"] = hub
             r["fuel_hub_method"] = next(g["method"] for g in got if g["hub"] == hub)
-    by_tech = {}
+    by_tech, y0 = {}, YEAR_START(dates)
     for name, r in units.items():
         t = r["tech"] if r["tech"] in SIXTY_DAY_TECHS else "other"
         peaks = [v for v in r["hsl"] if v is not None]
+        # the same over the last 365 days only (to the latest loaded day): what the unit reaches now
+        last = [v for v, d in zip(r["hsl"], dates) if v is not None and d > y0]
+        r["hsl_365"] = _r(np.percentile(last, 95)) if last else None
         r["hsl"] = _r(np.percentile(peaks, 95)) if peaks else None
         if t in GAS_TECHS:
             hub = r.get("fuel_hub") or "hsc"

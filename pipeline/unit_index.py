@@ -21,7 +21,7 @@ match and the offtaker web search's high and medium confidence answers, see that
 Writes data/unit_index.json.gz:
   {updated, cdr (the CDR edition the names come from), columns: ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone",
    "match", "qse", "aliases", "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-   "in_service", "cdr_mw"], rows: [[...], ...]}
+   "in_service", "cdr_mw", "hsl_365"], rows: [[...], ...]}
   unit     resource name (the train for combined cycle), sorted by name
   tech     config.TECH_OF_TYPE grouping
   group    the timescale group (pipeline/groups.py, data/groups_60d.json.gz; nuclear "never";
@@ -65,6 +65,8 @@ Writes data/unit_index.json.gz:
            lists each turbine), the plant's only train; "plant": the same sum where n trains share the
            plant's rows and the CDR doesn't say which turbine is whose.  Null without a CDR rating (a
            non-CC unit matched only to its site, or not in the CDR)
+  hsl_365  econ's hsl_365: the 95th percentile of each day's highest HSL over the last 365 days (null
+           without econ data)
 The file also carries commit_window: [first day, last day, number of days] of the DAM files used.
 """
 import csv
@@ -87,7 +89,7 @@ ALIASES_PATH = Path(__file__).parent / "reference" / "unit_aliases.csv"
 COMPANIES_PATH = Path(__file__).parent / "reference" / "unit_companies.csv"
 COLUMNS = ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone", "match", "qse", "aliases",
            "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-           "in_service", "cdr_mw"]
+           "in_service", "cdr_mw", "hsl_365"]
 TECHS = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar", "storage")
 THERMAL = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine")
 TYPE_OF_TECH = {"wind": "WIND", "solar": "PVGR", "storage": "ESR"}   # for units the DAM files list under another name
@@ -259,7 +261,7 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
                      (qse_names.get(q) or [None])[0] if q else None, dme, r[0] if r else None,
                      sorted({b for k in keys for b in buyers.get(k, ())}),
                      [list(c) for c in sorted({tuple(c) for k in keys for c in companies.get(k, ())}, key=lambda c: (c[1], c[0]))],
-                     cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years, cdr_mw(name, e["tech"])])
+                     cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years, cdr_mw(name, e["tech"]), ec.get("hsl_365")])
     return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "cdr": cdr.edition(), "columns": COLUMNS, "rows": rows}
 
 
