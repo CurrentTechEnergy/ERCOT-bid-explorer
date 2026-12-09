@@ -51,9 +51,9 @@ const parseDate = (d) => new Date(d + "T12:00:00");
 // prices are licensed and not published; or "hh", Henry Hub from the EIA
 const HUBS = { hsc: "Houston Ship Channel", waha: "Waha", hh: "Henry Hub" };
 const HUB_CHOICES = { unit: "each unit's own hub", hh: HUBS.hh };
-const S = { cfh: "all", tech: "combined_cycle", cost: "meas", rev: "two", hub: "unit", adder: 0, sort: "margin", dir: -1, q: "",
+const S = { pun: "all", cfh: "all", tech: "combined_cycle", cost: "meas", rev: "two", hub: "unit", adder: 0, sort: "margin", dir: -1, q: "",
   params: JSON.parse(JSON.stringify(DEFAULTS)), fuel: { ...FUEL_PRICE }, idx: null, data: {} };
-const VIEW_KEYS = { cfh: "cfh", tech: "tech", cost: "cost", rev: "rev", gas: "hub", adder: "adder", sort: "sort" };
+const VIEW_KEYS = { pun: "pun", cfh: "cfh", tech: "tech", cost: "cost", rev: "rev", gas: "hub", adder: "adder", sort: "sort" };
 function saveView() { window.CX.writeHash({ ...window.CX.readHash(), ...Object.fromEntries(Object.entries(VIEW_KEYS).map(([k, sk]) => [k, S[sk]])) }); }
 function loadView() { const v = window.CX.readHash(); Object.entries(VIEW_KEYS).forEach(([k, sk]) => { if (v[k] != null) S[sk] = k === "adder" ? +v[k] : v[k]; }); }
 function setSeg(id, value) { $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === value))); }
@@ -186,7 +186,7 @@ function drawInputs() {
 }
 
 const ALL_COLS = [
-  { k: "unit", h: "Unit", t: true, f: (r) => `<a href="unit.html?unit=${encodeURIComponent(r.unit)}">${esc(r.unit)}</a>` + (r.configs ? ` <span class="h-note">${r.configs} config${r.configs === 1 ? "" : "s"}</span>` : "") },
+  { k: "unit", h: "Unit", t: true, f: (r) => `<a href="unit.html?unit=${encodeURIComponent(r.unit)}">${esc(r.unit)}</a>` + window.CX.punTag(S.PUN, r.unit) + (r.configs ? ` <span class="h-note">${r.configs} config${r.configs === 1 ? "" : "s"}</span>` : "") },
   { k: "hub", h: "Fuel hub", t: true, gas: true, f: (r) => (r.hub ? esc(HUBS[r.hub]) + (r.fuel < 0 ? " †" : "") : "–") },
   { k: "mwh", h: "Energy, GWh", f: (r) => fmt1(r.mwh / 1000) },
   { k: "cap", h: "Capacity, MW", f: (r) => (r.cap == null ? "–" : fmt0(r.cap) + (r.capCdr ? "" : " *")) },
@@ -224,9 +224,12 @@ function unitRows() {
 }
 function drawUnits() {
   const all = unitRows(), ran = all.filter((r) => r.mwh > 0), idle = all.length - ran.length;
-  const el = $("units-table"), rows = ran.filter((r) => !S.q || r.unit.toLowerCase().includes(S.q) || (r.sp || "").toLowerCase().includes(S.q));
+  const isPun = (r) => !!(S.PUN && S.PUN[r.unit]), nPun = ran.filter(isPun).length;
+  const el = $("units-table"), rows = ran.filter((r) => (!S.q || r.unit.toLowerCase().includes(S.q) || (r.sp || "").toLowerCase().includes(S.q))
+    && (S.pun === "all" || (S.pun === "only") === isPun(r)));
   const COLS = ALL_COLS.filter((c) => (!c.gas || FUEL[S.tech] === "gas") && (!c.lam || rows.some((r) => r.lamDays)));
-  $("units-note").textContent = rows.length ? `${rows.length} units${idle ? `, ${idle} that did not run left out` : ""}` : "";
+  $("units-note").textContent = rows.length ? `${rows.length} units${idle ? `, ${idle} that did not run left out` : ""}` +
+    (S.pun === "no" && nPun ? `, ${nPun} inside private use networks left out` : S.pun === "all" && nPun ? `, ${nPun} inside private use networks (PUN)` : "") : "";
   if (!rows.length) return emptyMsg(el, "No units.");
   rows.sort((a, b) => { const x = a[S.sort], y = b[S.sort]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * S.dir; });
   const head = (c) => (typeof c.h === "function" ? c.h() : c.h);
@@ -235,9 +238,11 @@ function drawUnits() {
   el.querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("click", () => { const k = th.dataset.k; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === "unit" || k === "sp" ? 1 : -1; } drawUnits(); saveView(); }));
   const negFuel = rows.filter((r) => r.fuel < 0).length;
   if (negFuel) el.insertAdjacentHTML("beforeend", `<p class="note">† ${negFuel} unit${negFuel === 1 ? " shows" : "s show"} a negative fuel cost: Waha gas traded below $0/MMBtu on many days in the period, so ${negFuel === 1 ? "it was" : "they were"} paid to burn it, and ${negFuel === 1 ? "its" : "their"} margin per MWh sits above what the power price alone paid.</p>`);
+  const punRows = rows.filter(isPun).length;
+  if (punRows) el.insertAdjacentHTML("beforeend", `<p class="note">PUN: ${punRows} unit${punRows === 1 ? " sits" : "s sit"} inside a private use network, an industrial or private site whose own load is served behind ERCOT's meter. SCED sees only what the site exports after that load, so ${punRows === 1 ? "its" : "their"} energy, capacity factor and margin here are for the export, not the generators' full output (ERCOT PUN Capacity Report).</p>`);
   const noCdr = rows.filter((r) => r.cap != null && !r.capCdr).length;
   if (noCdr) el.insertAdjacentHTML("beforeend", `<p class="note">* ${noCdr} unit${noCdr === 1 ? " has" : "s have"} no rating in ERCOT's capacity report; capacity is the 95th percentile of ${noCdr === 1 ? "its" : "their"} daily highest HSL.</p>`);
-  setCSV(el, COLS.map((c) => c.k), rows.map((r) => COLS.map((c) => (c.k === "unit" ? r.unit : r[c.k]))), "Unit economics");
+  setCSV(el, [...COLS.map((c) => c.k), "pun"], rows.map((r) => [...COLS.map((c) => (c.k === "unit" ? r.unit : r[c.k])), isPun(r) ? 1 : 0]), "Unit economics");
 }
 
 // capacity factor and hours online by technology, all hours and cheap hours (data/thermal_cf.json.gz,
@@ -314,9 +319,12 @@ async function boot() {
   $("gas-adder").value = S.adder;
   $("gas-adder").addEventListener("change", (e) => { S.adder = +e.target.value || 0; redraw(); saveView(); });
   $("unit-search").addEventListener("input", (e) => { S.q = e.target.value.trim().toLowerCase(); drawUnits(); });
+  if (!["all", "no", "only"].includes(S.pun)) S.pun = "all";
+  setSeg("pun", S.pun); bindSeg("pun", "pun", drawUnits);
   if (S.cfh !== "cheap") S.cfh = "all";
   setSeg("cfh", S.cfh); bindSeg("cfh", "cfh", drawUnits);
-  const [ui, cf] = await Promise.all([window.CX.unitIndex(), tryJSON("data/thermal_cf.json.gz")]);
+  const [ui, cf, pun] = await Promise.all([window.CX.unitIndex(), tryJSON("data/thermal_cf.json.gz"), window.CX.punUnits()]);
+  S.PUN = pun;
   S.CAP = ui ? Object.fromEntries(ui.filter((u) => u.cap_mw).map((u) => [u.unit, u.cap_mw])) : {};
   S.CF = cf;
   await loadTech();

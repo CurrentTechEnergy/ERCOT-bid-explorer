@@ -146,6 +146,7 @@ function actual60() {
   const floorT = {};
   // per train and hour: online (any configuration online at least half the hour's runs), output, HSL, LSL
   const units = {};
+  const punBase = zero(), punBaseN = new Set();
   f.rows.forEach((r) => {
     const [name0, , t] = f.units[r[0]], h = r[1] - 1, out = r[ci.output] || 0;
     if (h < 0 || h > 23) return;
@@ -163,6 +164,8 @@ function actual60() {
     const name = trainOf(name0, t), g = t === "nuclear" ? "never" : groupOf(name);
     const c = catOf(t, g, name);
     (byC[c] = byC[c] || zero())[h] += out;
+    // baseload inside private use networks (data/pun.json.gz): output is the site's export after its own load
+    if (c === "baseload" && S.PUN && S.PUN[name]) { punBase[h] += out; punBaseN.add(name); }
     // output by group, with peakers taken out of their groups into their own
     const k = c === "peakers" ? "peakers" : g;
     (byG[k] = byG[k] || zero())[h] += out;
@@ -193,7 +196,7 @@ function actual60() {
   Object.values(units).forEach((u) => { put(setG, u.gk, u.unit); put(setT, u.tech, u.unit); });
   Object.keys(renMax).forEach((t) => Object.keys(renMax[t]).forEach((n) => put(setT, t, n)));
   const count = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.size]));
-  return { floorT, group: byG, tech: byT, cat: byC, capG, capT, lslG, hslG, lslT, hslT, onG, onT, nG: count(setG), nT: count(setT), dis, chg, units };
+  return { floorT, group: byG, tech: byT, cat: byC, capG, capT, lslG, hslG, lslT, hslT, onG, onT, nG: count(setG), nT: count(setT), dis, chg, units, punBase, punBaseN: punBaseN.size };
 }
 
 // thermal capacity that was not online, hour by hour: each unit's or train's hours offline but
@@ -252,7 +255,10 @@ function drawHeadline() {
     `<div class="w">${avgLine}</div><div class="w2">${note}</div></li>`;
   const avgOf = (vals) => { const ok = vals.filter((v) => v != null), pk = d3.max(ok), pkH = d3.maxIndex(vals.map((v) => (v == null ? -Infinity : v))); return `<b>${fmtGW(d3.sum(ok) / 24)} GW</b> on average, <b>${fmtGW(pk)} GW</b> at most in ${heLabel(pkH)}`; };
   if (a60) {
-    CATS.forEach(([k, label, color, note]) => { if (a60.cat[k]) tiles.push(tile(label, color, d3.sum(a60.cat[k]) / 1000, avgOf(a60.cat[k]), note, "60-day disclosure")); });
+    const punGWh = d3.sum(a60.punBase) / 1000;
+    const punLine = (k) => (k === "baseload" && a60.punBaseN && punGWh > 0
+      ? `. Of that, <b>${fmtGWh(punGWh)} GWh</b> came from ${a60.punBaseN} unit${a60.punBaseN === 1 ? "" : "s"} inside <span title="${esc(window.CX.PUN_NOTE)}">private use networks</span>, what those sites exported after their own load` : "");
+    CATS.forEach(([k, label, color, note]) => { if (a60.cat[k]) tiles.push(tile(label, color, d3.sum(a60.cat[k]) / 1000, avgOf(a60.cat[k]) + punLine(k), note, "60-day disclosure")); });
   } else if (gh && gh.nonIrr.some((v) => v != null)) {
     tiles.push(tile("Thermal (non-IRR)", "--thermal", d3.sum(gh.nonIrr.filter((v) => v != null)) / 1000, avgOf(gh.nonIrr), "ERCOT's \"non-IRR\": everything that is not an intermittent renewable, so gas, coal and other dispatchable units, by base point", "2-day summary"));
     tiles.push(tile("Remaining resources", "--c-other", d3.sum(gh.remaining.filter((v) => v != null)) / 1000, avgOf(gh.remaining), "ERCOT's catch-all for nuclear, hydro and anything not in the other categories, by base point", "2-day summary"));
@@ -273,7 +279,8 @@ function drawHeadline() {
   $("expect").innerHTML = tiles.join("") || `<li><div class="w">No generation data for this day yet.</div></li>`;
   const thermal = a60 ? d3.sum(CATS, ([k]) => (a60.cat[k] ? d3.sum(a60.cat[k]) : 0)) / 1000 : null, base = a60 && a60.cat.baseload ? d3.sum(a60.cat.baseload) / 1000 : null;
   $("expect-lead").hidden = !(thermal && base != null);
-  if (thermal && base != null) $("expect-lead").innerHTML = `Thermal plants produced <b>${fmtGWh(thermal)} GWh</b>. Of that, <b>${fmtGWh(base)} GWh (${d3.format(".0%")(base / thermal)})</b> came from nuclear and units that never turn off on price, so it would have run whatever the price.`;
+  if (thermal && base != null) $("expect-lead").innerHTML = `Thermal plants produced <b>${fmtGWh(thermal)} GWh</b>. Of that, <b>${fmtGWh(base)} GWh (${d3.format(".0%")(base / thermal)})</b> came from nuclear and units that never turn off on price, so it would have run whatever the price.` +
+    (a60.punBaseN && d3.sum(a60.punBase) > 0 ? ` ${fmtGWh(d3.sum(a60.punBase) / 1000)} GWh of that was the export of ${a60.punBaseN} unit${a60.punBaseN === 1 ? "" : "s"} inside private use networks (PUN), largely industrial cogeneration that runs for its site's steam and power.` : "");
   $("headline-note").textContent = `${S.date} · ${L === "60d" ? "60-day disclosure" : L === "2d" ? "2-day summary" : "prices only"}`;
   $("decisions-link").innerHTML = L === "60d"
     ? `<a href="turn-ons-and-turn-offs.html#date=${S.date}">Which coal and gas units turned off on ${esc(dayLabel(S.date))}, and at what loss: Turn-ons and Turn-offs →</a>`
@@ -836,7 +843,7 @@ function loadView() {
 async function boot() {
   [S.index, S.dalam, S.groups, S.fuelCost, S.gasHH, S.unitHours, S.RO] = await Promise.all([tryJSON("data/index.json"), tryJSON("data/dam_lambda.json.gz"), tryJSON("data/groups_60d.json.gz"),
     tryJSON("data/fuel_cost_60d.json.gz"), tryJSON("data/gas.json.gz"), tryJSON("data/unit_hours_60d.json.gz"),
-    tryJSON("data/renew_outages_60d.json.gz")]);
+    tryJSON("data/renew_outages_60d.json.gz"), window.CX.punUnits().then((p) => { S.PUN = p; })]);
   S.index = S.index || { days: {} };
   // every day with ERCOT data for it: prices, the 2-day summary or the 60-day disclosure
   const days = [...new Set(["prices", "2dgen", "60d"].flatMap((k) => S.index.days[k] || []))].sort();

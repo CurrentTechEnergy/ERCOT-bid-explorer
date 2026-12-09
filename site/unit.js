@@ -209,6 +209,12 @@ function drawHead(e) {
       who.owner && who.owner !== who.dme && `owned by ${who.owner}`].filter(Boolean);
   $("unit-who").textContent = wb.join(" · ");
   $("unit-who").hidden = !wb.length;
+  // inside a private use network (pipeline/pun.py, unit_index pun: [substation, site MW, industrial, own MW])
+  const pun = who && who.pun;
+  $("unit-pun").hidden = !pun;
+  if (pun) $("unit-pun").innerHTML = `<span class="tag" style="margin-left:0">PUN</span> Inside a private use network at the ${esc(pun[0])} substation` +
+    `${pun[2] ? ", an industrial site" : ""}: the site's own load is served behind ERCOT's meter, so the HSL, offers and output here are what the site exports after that load, not what its generators make. ` +
+    `The site's PUN generators total ${fmtMW(pun[1])} MW nameplate${pun[3] != null && pun[3] !== pun[1] ? `, ${fmtMW(pun[3])} MW of it this unit` : ""} (ERCOT PUN Capacity Report).`;
   drawSite(e);
   const v = $("unit-verdict"), r = lastDecision(e.name);
   if (!r) {

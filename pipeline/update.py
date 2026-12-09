@@ -739,7 +739,7 @@ def main(argv=None):
     if "entities" not in args.skip:
         fetch_entities()     # after qse.save(): DME codes are named from the codes it saved
     build_events(index)      # after both: decision-maker changes are events
-    build_unit_index(index)
+    build_unit_index(index, fetch_pun="entities" not in args.skip)   # also reads ERCOT's PUN report when it is new
     share_pages.write_all()     # link-preview stubs, only for units whose name, size or place changed
     save_index(index)
     added = {k: sorted(set(index["days"][k]) - before.get(k, set())) for k in index["days"]}
