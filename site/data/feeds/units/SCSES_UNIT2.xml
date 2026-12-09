@@ -3,34 +3,41 @@
   <title>SCSES_UNIT2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2</id>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
+  <entry>
+    <title>SCSES_UNIT2: Outage ended (2026-10-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-10-10/outage_end</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Back from a 13-day outage</summary>
+  </entry>
   <entry>
     <title>SCSES_UNIT2: Outage started (2026-09-28)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-09-28/outage_start</id>
     <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (12 days so far)</summary>
+    <summary>Outage began, lasting 13 days</summary>
   </entry>
   <entry>
-    <title>SCSES_UNIT2: Bidding approach shifted (2026-09-22)</title>
+    <title>SCSES_UNIT2: Bidding approach shifted (2026-09-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-09-22/bidding</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Offer price vs peer median: −$5 to $48/MWh</summary>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-09-23/bidding</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Offer price vs peer median: −$9 to $48/MWh</summary>
   </entry>
   <entry>
-    <title>SCSES_UNIT2: Bidding approach shifted (2026-09-11)</title>
+    <title>SCSES_UNIT2: Bidding approach shifted (2026-09-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-09-11/bidding</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Offer price vs peer median: $25 to −$5/MWh</summary>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-09-16/bidding</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Offer price vs peer median: $25 to −$9/MWh</summary>
   </entry>
   <entry>
-    <title>SCSES_UNIT2: Bidding approach shifted (2026-09-01)</title>
+    <title>SCSES_UNIT2: Bidding approach shifted (2026-09-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-09-01/bidding</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Offer price vs peer median: $23 to $2/MWh</summary>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SCSES_UNIT2#SCSES_UNIT2/2026-09-05/bidding</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Offer price vs peer median: $2 to $25/MWh</summary>
   </entry>
   <entry>
     <title>SCSES_UNIT2: Bidding approach shifted (2026-08-22)</title>

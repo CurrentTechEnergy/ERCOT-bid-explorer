@@ -76,6 +76,7 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/ANSON2_UNIT1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/ANTL_ESS_BES1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/ANTL_ESS_ESR1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/APCH_BES_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/APOGEE_UNIT1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/APOGEE_UNIT2</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/APOGEE_UNIT3</loc></url>
@@ -252,6 +253,7 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/BY_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/B_DAVIS_B_DAVIG1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/B_DAVIS_CC1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/C5_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/CABEZON_WIND1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/CABEZON_WIND2</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/CACH_ESS_BESS1</loc></url>

@@ -3,7 +3,14 @@
   <title>MDANP_CT5: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT5"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT5</id>
-  <updated>2026-11-19T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
+  <entry>
+    <title>MDANP_CT5: Shut down after a long run (2026-10-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT5"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT5#MDANP_CT5/2026-10-10/shutdown_new</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Shut down for 7 h after 47 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>MDANP_CT5: Day-ahead: minimum-energy offer stepped (2026-09-13)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT5"/>
