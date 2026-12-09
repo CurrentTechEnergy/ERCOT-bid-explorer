@@ -150,8 +150,10 @@ function draw() {
     const rch = roll(ch), div = (a) => roll(a).map((v, i) => (v == null || !rch[i] ? null : v / rch[i]));
     const cf = div(gen), cfp = div(pot);
     const out = [{ label: day ? label : `${label}, monthly`, color, faint: !day, width: day ? 2 : 1.4, values: cf, fmt: fmtPct1 }];
-    if (!day) out.push({ label: `${label}, year`, color, width: 2.6, ...annual(cf, ch), fmt: fmtPct1 });
     out.push({ label: `${label} with curtailment added back`, color, dash: "4 3", width: 1.3, faint: !day, values: cfp, fmt: fmtPct1 });
+    if (!day) out.push({ label: `${label}, year`, color, width: 2.6, ...annual(cf, ch), fmt: fmtPct1 },
+      // tooltip and CSV only: the year with curtailment added back
+      { label: `${label}, year with curtailment added back`, color, hide: true, values: annual(cfp, ch).values, fmt: fmtPct1 });
     return out;
   });
   staticLegend($("yr-cf-legend"), cfl);
