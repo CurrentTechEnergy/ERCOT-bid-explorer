@@ -21,7 +21,7 @@ match and the offtaker web search's high and medium confidence answers, see that
 Writes data/unit_index.json.gz:
   {updated, cdr (the CDR edition the names come from), columns: ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone",
    "match", "qse", "aliases", "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-   "in_service", "cdr_mw", "hsl_365"], rows: [[...], ...]}
+   "in_service", "cdr_mw", "hsl_365", "cap_mw"], rows: [[...], ...]}
   unit     resource name (the train for combined cycle), sorted by name
   tech     config.TECH_OF_TYPE grouping
   group    the timescale group (pipeline/groups.py, data/groups_60d.json.gz; nuclear "never";
@@ -66,8 +66,18 @@ Writes data/unit_index.json.gz:
            lists each turbine), the plant's only train; "plant": the same sum where n trains share the
            plant's rows and the CDR doesn't say which turbine is whose.  Null without a CDR rating (a
            non-CC unit matched only to its site, or not in the CDR)
+  cap_mw   the capacity capacity factors divide by: the CDR rating (cdr_mw's MW; a joint split's
+           share), and for a train that shares its plant's rows ("plant") the plant's CC MW shared among
+           its trains by their HSL (null when one of them has none); null without a CDR rating (pages
+           then fall back to econ's hsl)
   hsl_365  econ's hsl_365: the 95th percentile of each day's highest HSL over the last 365 days (null
            without econ data)
+Also writes data/thermal_cf.json.gz, the Thermal page's capacity-factor summary, per thermal technology
+over econ's dates: {dates: [first, last, n], cheap_hours (DA lambda <= econ.CHEAP), techs: {tech: {units,
+cap_mw, cdr_share (of cap_mw rated from the CDR, the rest at econ's hsl), cf, on, cf_on, cf_cheap,
+on_cheap, cf_on_cheap}}}.  Per unit, capacity is cap_mw, else econ's hsl, over the days it has data:
+cf = MWh / (capacity x hours), on = online hours / hours, cf_on = MWh / (capacity x online hours); the
+_cheap ones over the cheap hours of those days; each technology's figures are capacity-weighted sums.
 The file also carries commit_window: [first day, last day, number of days] of the DAM files used.
 """
 import csv
@@ -86,11 +96,12 @@ from .in_service import load as load_in_service
 from .store import read_json_gz, write_json_gz
 
 PATH = DATA_DIR / "unit_index.json.gz"
+CF_PATH = DATA_DIR / "thermal_cf.json.gz"
 ALIASES_PATH = Path(__file__).parent / "reference" / "unit_aliases.csv"
 COMPANIES_PATH = Path(__file__).parent / "reference" / "unit_companies.csv"
 COLUMNS = ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone", "match", "qse", "aliases",
            "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-           "in_service", "cdr_mw", "hsl_365"]
+           "in_service", "cdr_mw", "hsl_365", "cap_mw"]
 TECHS = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar", "storage")
 THERMAL = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine")
 TYPE_OF_TECH = {"wind": "WIND", "solar": "PVGR", "storage": "ESR"}   # for units the DAM files list under another name
@@ -251,6 +262,24 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
             return None
         return [round(mw * own / hsl_sum[key]), "joint", n, round(mw)]
 
+    # a train sharing its plant's CDR rows: its share of the plant's MW by HSL, as for joint splits
+    plant_hsl, plant_gap = defaultdict(float), set()
+    for name, (key, _) in cdr_of.items():
+        if units[name]["tech"] == "combined_cycle" and share[key] > 1:
+            h = (econ.get(name) or {}).get("hsl")
+            plant_hsl[key] += h or 0
+            if not h:
+                plant_gap.add(key)
+
+    def cap_mw(name, cm):
+        if not cm:
+            return None
+        if cm[1] != "plant":
+            return cm[0]
+        key, mw = cdr_of[name]
+        h = (econ.get(name) or {}).get("hsl")
+        return round(mw * h / plant_hsl[key]) if h and plant_hsl[key] and key not in plant_gap else None
+
     rows = []
     for name in sorted(units):
         e = units[name]
@@ -270,6 +299,7 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
         ok = cm and cm[1] and e["tech"] in THERMAL
         sh = [round(v / cm[1], 3) for v in cm[2:]] if ok else [None] * 5
         shares = [*sh[:3], cm[1] if ok else None, *sh[3:]]     # qs, self, dam, dam_days, out, offer
+        cm_ = cdr_mw(name, e["tech"])
         ys = [in_service[k] for k in keys if k in in_service]
         years = [min(y[0] for y in ys), max(y[1] for y in ys)] if ys else None
         rows.append([name, e["tech"], group.get(name), round(mw) if mw else None,
@@ -279,8 +309,50 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
                      (qse_names.get(q) or [None])[0] if q else None, dme, r[0] if r else None,
                      sorted({b for k in keys for b in buyers.get(k, ())}),
                      [list(c) for c in sorted({tuple(c) for k in keys for c in companies.get(k, ())}, key=lambda c: (c[1], c[0]))],
-                     cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years, cdr_mw(name, e["tech"]), ec.get("hsl_365")])
+                     cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years, cm_, ec.get("hsl_365"), cap_mw(name, cm_)])
     return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "cdr": cdr.edition(), "columns": COLUMNS, "rows": rows}
+
+
+def thermal_cf(ui: dict) -> dict:
+    """The Thermal page's capacity-factor summary by technology (see the module docstring)."""
+    ci = {c: i for i, c in enumerate(ui["columns"])}
+    cap_of = {r[0]: r[ci["cap_mw"]] for r in ui["rows"]}
+    techs, span = {}, None
+    for t in THERMAL:
+        f = read_json_gz(DATA_DIR / "econ" / f"{t}.json.gz", default={}) or {}
+        dates, ch = f.get("dates") or [], f.get("cheap_h") or []
+        if dates:
+            span = [dates[0], dates[-1], len(dates)]
+        a = defaultdict(float)
+        n = 0
+        for name, u in (f.get("units") or {}).items():
+            cap = cap_of.get(name) or u.get("hsl")
+            if not cap:
+                continue
+            days = [i for i, v in enumerate(u.get("mwh") or []) if v is not None]
+            if not days or not sum(u["mwh"][i] for i in days):
+                continue
+            n += 1
+            a["cap"] += cap
+            a["cdr"] += cap if cap_of.get(name) else 0
+            g = lambda k, i: ((u.get(k) or [None] * len(dates))[i] or 0)
+            a["mwh"] += sum(g("mwh", i) for i in days)
+            a["ch"] += cap * 24 * len(days)
+            a["on_ch"] += cap * sum(g("hours_on", i) for i in days)
+            cd = [i for i in days if i < len(ch) and ch[i]]
+            a["mwh_c"] += sum(g("mwh_cheap", i) for i in cd)
+            a["ch_c"] += cap * sum(ch[i] for i in cd)
+            a["on_ch_c"] += cap * sum(g("hours_on_cheap", i) for i in cd)
+        q = lambda x, y: round(x / y, 4) if y else None
+        techs[t] = {"units": n, "cap_mw": round(a["cap"]), "cdr_share": q(a["cdr"], a["cap"]),
+                    "cf": q(a["mwh"], a["ch"]), "on": q(a["on_ch"], a["ch"]), "cf_on": q(a["mwh"], a["on_ch"]),
+                    "cf_cheap": q(a["mwh_c"], a["ch_c"]), "on_cheap": q(a["on_ch_c"], a["ch_c"]),
+                    "cf_on_cheap": q(a["mwh_c"], a["on_ch_c"])}
+    cheap = None
+    f = read_json_gz(DATA_DIR / "econ" / "coal.json.gz", default={}) or {}
+    if f.get("cheap_h"):
+        cheap = sum(v for v in f["cheap_h"] if v)
+    return {"dates": span, "cheap_hours": cheap, "techs": techs}
 
 
 def build_unit_index(index: dict) -> dict:
@@ -305,6 +377,7 @@ def build_unit_index(index: dict) -> dict:
         if unknown:
             warn(f"{what} names {len(unknown)} unit(s) the unit index does not have: {unknown[:5]}")
     write_json_gz(PATH, out)
+    write_json_gz(CF_PATH, thermal_cf(out))
     named = sum(1 for r in out["rows"] if r[6])
     print(f"unit index: {len(out['rows'])} units, {named} with a CDR name, {sum(1 for r in out['rows'] if r[10])} with a QSE, "
           f"{sum(1 for r in out['rows'] if r[12])} with a QSE name, {sum(1 for r in out['rows'] if r[13])} with a DME, "
