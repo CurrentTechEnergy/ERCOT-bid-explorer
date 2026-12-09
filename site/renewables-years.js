@@ -8,7 +8,7 @@
 
 const { tryJSON, showTip, hideTip, setCSV, css, axisFmt, fmtKind } = window.CX;
 const $ = (id) => document.getElementById(id);
-const fmtPct = d3.format(".0%"), fmtPrice = (v) => (v == null || isNaN(v) ? "–" : d3.format("$,.2f")(v));
+const fmtPct = d3.format(".0%"), fmtPct1 = (v) => (v == null || isNaN(v) ? "–" : d3.format(".1%")(v)), fmtPrice = (v) => (v == null || isNaN(v) ? "–" : d3.format("$,.2f")(v));
 const TECHS = [["wind", "Wind", "--c3"], ["solar", "Solar", "--c4"]];
 const S = { Y: null, by: "month", cu: "pct" };
 
@@ -76,6 +76,22 @@ function yearChart(el, series, opts) {
   setCSV(el, [P.unit, ...shown.map((s) => s.label)], P.keys.map((k, i) => [k, ...shown.map((s) => s.values[i])]), opts.title);
 }
 
+// trailing sum over `n` periods (null when the period itself has no value)
+const rollSum = (a, n) => a.map((v, i) => (v == null ? null : d3.sum(a.slice(Math.max(0, i - n + 1), i + 1))));
+// hours in each period in ERCOT's Central time: 23 on the spring-forward day, 25 on fall-back
+// (US rules since 2007: second Sunday of March, first Sunday of November)
+function dstDays(y) {
+  const sun = (m, k) => { const d = new Date(Date.UTC(y, m, 1)); return 1 + ((7 - d.getUTCDay()) % 7) + 7 * (k - 1); };
+  return { spring: `${y}-03-${String(sun(2, 2)).padStart(2, "0")}`, fall: `${y}-11-${String(sun(10, 1)).padStart(2, "0")}` };
+}
+function P_hours() {
+  if (S.by === "day") return S.Y.dates.map((d) => { const x = dstDays(+d.slice(0, 4)); return d === x.spring ? 23 : d === x.fall ? 25 : 24; });
+  return S.Y.months.map((m) => {
+    const y = +m.slice(0, 4), mo = +m.slice(5, 7), n = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    return n * 24 + (mo === 3 ? -1 : mo === 11 ? 1 : 0);
+  });
+}
+
 // trailing mean of the periods with a value across `n` periods
 const rollMean = (a, n) => a.map((_, i) => {
   const w = a.slice(Math.max(0, i - n + 1), i + 1).filter((v) => v != null);
@@ -122,6 +138,27 @@ function draw() {
   staticLegend($("yr-energy-legend"), bars);
   yearChart($("yr-energy"), [], { bars, title: `Energy each ${per}, ${eu}`, yFmt: d3.format(",.0f"), tipFmt: fe });
 
+  // capacity factor: energy over installed capacity (the faint nameplate line of the fleet-size
+  // chart: ERCOT CDR, 12-month HSL for units it lacks) x the period's hours; dashed, with the
+  // curtailed energy added back. Daily, 7-day sums first; monthly, the thick lines are each year.
+  const hrs = P_hours();
+  const roll = (a) => (day ? rollSum(a, 7) : a);
+  const cfl = TECHS.flatMap(([t, label, color]) => {
+    const np = D[t].nameplate || D[t].gw, ch = np.map((v, i) => (v == null ? null : v * hrs[i]));
+    // energy only where there is a capacity to set it against (daily: none in the first 29 days)
+    const gen = D[t].gen.map((v, i) => (ch[i] == null ? null : v)), pot = gen.map((v, i) => (v == null ? null : v + (D[t].curt[i] || 0)));
+    const rch = roll(ch), div = (a) => roll(a).map((v, i) => (v == null || !rch[i] ? null : v / rch[i]));
+    const cf = div(gen), cfp = div(pot);
+    const out = [{ label: day ? label : `${label}, monthly`, color, faint: !day, width: day ? 2 : 1.4, values: cf, fmt: fmtPct1 }];
+    out.push({ label: `${label} with curtailment added back`, color, dash: "4 3", width: 1.3, faint: !day, values: cfp, fmt: fmtPct1 });
+    if (!day) out.push({ label: `${label}, year`, color, width: 2.6, ...annual(cf, ch), fmt: fmtPct1 },
+      // tooltip and CSV only: the year with curtailment added back
+      { label: `${label}, year with curtailment added back`, color, hide: true, values: annual(cfp, ch).values, fmt: fmtPct1 });
+    return out;
+  });
+  staticLegend($("yr-cf-legend"), cfl);
+  yearChart($("yr-cf"), cfl, { title: `Capacity factor, %: generation ÷ (installed capacity × hours)${day ? ", 7-day" : ""}; dashed: with curtailed energy added back`, yFmt: d3.format(".0%"), tipFmt: fmtPct1, H: 200 });
+
   // capture rate (real-time): output-weighted price at each unit's node over the hub average
   // weighted by each hour's ERCOT generation, i.e. against what the average MWh sold earned at the
   // hub (the fleet's timing and the units' location); daily, 7-day means first
@@ -166,13 +203,18 @@ function draw() {
   const at = (t, f, i) => Y.monthly[t][f][i];
   const m0 = d3.timeFormat("%b %Y")(new Date(first + "-15")), m1 = d3.timeFormat("%b %Y")(new Date(Y.months[mi] + "-15"));
   const [w0, w1] = window.CX.fmtPair([at("wind", "gw", 0), at("wind", "gw", mi)], "GW"), [s0, s1] = window.CX.fmtPair([at("solar", "gw", 0), at("solar", "gw", mi)], "GW");
-  $("yr-note").textContent = `Between ${m0} and ${m1}, wind grew from ${w0} to ${w1} and solar from ${s0} to ${s1}.`;
+  // capacity factor over the last 12 months, monthly data (sums first)
+  const mh = (() => { const b = S.by; S.by = "month"; const h = P_hours(); S.by = b; return h; })();
+  const cf12 = (t) => { let g = 0, c = 0; for (let i = Math.max(0, mi - 11); i <= mi; i++) { const n = at(t, "nameplate", i) ?? at(t, "gw", i); if (at(t, "gen", i) == null || !n) continue; g += at(t, "gen", i); c += n * mh[i]; } return c ? g / c : null; };
+  const m12 = d3.timeFormat("%b %Y")(new Date(Y.months[Math.max(0, mi - 11)] + "-15"));
+  $("yr-note").textContent = `Between ${m0} and ${m1}, wind grew from ${w0} to ${w1} and solar from ${s0} to ${s1}. From ${m12} to ${m1}, wind ran at ${fmtPct(cf12("wind"))} of its installed capacity and solar at ${fmtPct(cf12("solar"))}.` +
+    (at("solar", "np_fallback", mi) || at("wind", "np_fallback", mi) ? ` ERCOT's capacity report (${Y.cdr_edition || "latest edition"}) doesn't yet list ${window.CX.fmtPair([at("solar", "np_fallback", mi) || 0, at("wind", "np_fallback", mi) || 0], "GW").join(" of solar and ")} of wind, counted at their highest HSL.` : "");
 }
 
 async function boot() {
   S.Y = await tryJSON("data/renewables/years.json.gz");
   if (!S.Y || !S.Y.months.length) {
-    ["yr-size", "yr-energy", "yr-capture", "yr-neg"].forEach((id) => emptyMsg($(id), "Not built yet. It is built by the data update workflow."));
+    ["yr-size", "yr-energy", "yr-cf", "yr-capture", "yr-neg"].forEach((id) => emptyMsg($(id), "Not built yet. It is built by the data update workflow."));
     return;
   }
   const v = window.CX.readHash();
