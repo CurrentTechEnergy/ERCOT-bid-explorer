@@ -14,6 +14,7 @@ const THERMAL = new Set(["nuclear", "coal", "combined_cycle", "gas_steam", "comb
 const S = { ui: undefined, curt: undefined };
 
 const pct = (v) => (v == null || !isFinite(v) ? "–" : fmtPct(v));
+const pct1 = (v) => (v == null || !isFinite(v) ? "–" : d3.format(".1%")(v));
 
 function months(U, u) {
   const D = U.econ.dates, ch = U.econ.cheap_h || [], by = new Map();
@@ -71,14 +72,16 @@ async function draw() {
   const all = rows.reduce((a, r) => ({ days: a.days + r.days, mwh: a.mwh + r.mwh, on: a.on + r.on, mc: a.mc + r.mc, ch: a.ch + r.ch, onc: a.onc + r.onc }), { days: 0, mwh: 0, on: 0, mc: 0, ch: 0, onc: 0 });
   const D = U.econ.dates, fd = (d) => d3.timeFormat("%b %-d, %Y")(new Date(d + "T12:00:00"));
   const capTxt = `${fmt0(cap)} MW ${cdr ? "installed (ERCOT CDR)" : "(its 95th-percentile daily highest HSL; ERCOT's capacity report has no rating for it)"}`;
-  let lead = `From ${fd(D[0])} to ${fd(D.at(-1))} it produced at ${pct(all.mwh / (cap * 24 * all.days))} of its ${capTxt}`;
+  let lead = `From ${fd(D[0])} to ${fd(D.at(-1))} it produced at ${(renew ? pct1 : pct)(all.mwh / (cap * 24 * all.days))} of its ${capTxt}`;
   if (thermal) {
     lead += `. It was online ${pct(all.on / (24 * all.days))} of the hours and ran at ${pct(all.on ? all.mwh / (cap * all.on) : null)} of capacity while online.`;
     if (all.ch) lead += ` In the ${fmt0(all.ch)} cheap hours (day-ahead system lambda at or below $10/MWh) it was online ${pct(all.onc / all.ch)} of the time, at ${pct(all.onc ? all.mc / (cap * all.onc) : null)} of capacity while on.`;
   } else {
     const n = S.curt && S.curt.units ? S.curt.units.find((r) => r[0] === U.name) : null;
-    const unc = n && n[8] ? n[7] / (cap * 24 * n[8]) : null, act = n && n[8] ? (n[7] - n[3]) / (cap * 24 * n[8]) : null;
-    lead += unc != null ? `. Over its days with a node price, its uncurtailed capacity factor (with the curtailed energy added back) was ${pct(unc)}, against ${pct(act)} dispatched.` : ".";
+    // curtailed MWh over the same days (curtail_nodes covers the econ window), added to what it produced
+    lead += n && n[3] != null
+      ? `. ${fmt0(n[3])} MWh was curtailed over the same period; if added back in, the unit could have produced at a ${pct1((all.mwh + n[3]) / (cap * 24 * all.days))} capacity factor.`
+      : ".";
   }
   $("cf-lead").textContent = lead;
   chart($("cf-chart"), rows, cap, thermal);
