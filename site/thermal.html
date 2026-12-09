@@ -140,6 +140,11 @@
           <button type="button" data-v="all" role="radio" title="Capacity factor, hours online and capacity factor while online over every hour">All hours</button>
           <button type="button" data-v="cheap" role="radio" title="The same over hours whose day-ahead system lambda was $10/MWh or below">Cheap hours (DA λ ≤ $10)</button>
         </div>
+        <div class="seg seg-sm" id="pun" role="radiogroup" aria-label="Units inside private use networks">
+          <button type="button" data-v="all" role="radio" title="Every unit, those inside a private use network marked PUN">All units</button>
+          <button type="button" data-v="no" role="radio" title="Leave out units inside a private use network (PUN), whose HSL and output are only what their site exports after its own load">Without PUN</button>
+          <button type="button" data-v="only" role="radio" title="Only units inside a private use network (PUN)">PUN only</button>
+        </div>
         <input type="search" id="unit-search" placeholder="Find a unit" aria-label="Find a unit">
       </div>
     </div>

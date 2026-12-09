@@ -180,6 +180,11 @@ pipeline/
   entities.py      ERCOT's daily DME list (NP3-988-ER) and QSE list (NP16-474-M) from ercot.com
                    -> data/entities.json.gz: names for the QSE and DME codes, each resource's
                    owner; the unit index carries qse_name, dme and owner from it
+  pun.py           ERCOT's PUN Capacity Report (NP10-323-SG), the generators inside private use
+                   networks, read when a new one posts (raw store first, kept there once
+                   downloaded) -> data/pun.json.gz; the unit index's pun column and the PUN tags on
+                   the Unit page, Thermal and Turn-ons and Turn-offs tables come from it (run
+                   from unit_index.py)
   notify.py        events -> one email a day through Resend to each person who follows a unit
                    that changed, follows read from the follow server's database (needs the
                    RESEND_API_KEY and CLOUDFLARE_API_TOKEN secrets; a dry run without them);
