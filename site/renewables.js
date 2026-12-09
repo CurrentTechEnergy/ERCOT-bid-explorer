@@ -220,6 +220,8 @@ const NC_COLS = [
   { k: "pmwh", h: "Realized $/MWh", f: (r) => fmtPrice(r.pmwh), v: (r) => r.pmwh },
   { k: "rev", h: "Revenue", f: (r) => (r.rev == null ? "–" : fmtM(r.rev)) },
   { k: "curt", h: "Curtailed, GWh", f: (r) => d3.format(",.1f")(r.curt / 1000) },
+  { k: "cf", h: "Capacity factor", f: (r) => (r.cf == null ? "–" : fmtPct(r.cf) + (r.capCdr ? "" : " *")) },
+  { k: "cfp", h: "Capacity factor before curtailment", f: (r) => (r.cfp == null ? "–" : fmtPct(r.cfp) + (r.capCdr ? "" : " *")) },
   { k: "shr", h: "Share of available", f: (r) => (r.avail ? fmtPct(r.curt / r.avail) : "–"), v: (r) => (r.avail ? r.curt / r.avail : null) },
   { k: "cong", h: "Congestion share", f: (r) => (r.cong != null && r.curt ? fmtPct(r.cong / r.curt) : "–"), v: (r) => (r.cong != null && r.curt ? r.cong / r.curt : null) },
   { k: "dir", h: "Operator-directed share", f: (r) => (r.dir != null && r.curt ? fmtPct(r.dir / r.curt) : "–"), v: (r) => (r.dir != null && r.curt ? r.dir / r.curt : null) },
@@ -235,8 +237,12 @@ function drawNcUnits() {
   const RV = (S.RV && S.RV.units) || {}, MIN_MWH = 10000;   // realised $/MWh shown from 10 GWh up (a small or new unit's is noise)
   const all = N.units.map((r) => {
     const v = RV[r[0]], rev = v ? v[0] : null, mwh = v ? v[1] : null;
+    // capacity factor over the unit's days with a node price: available (HSL) energy less curtailed,
+    // and available, over capacity (the CDR rating, else the 95th percentile of daily highest HSL) x hours
+    const cu = S.CAP && S.CAP[r[0]], cap = (cu && (cu.cap_mw || cu.mw)) || null, h = cap && r[8] ? cap * 24 * r[8] : null;
     return { unit: r[0], tech: r[1], sp: r[2], curt: r[3], cong: r[4], value: r[5], node: r[6], avail: r[7], days: r[8], dir: r[9], bid: bidWhenCurtailed(r[0], N.dates),
-      rev, mwh, pmwh: mwh >= MIN_MWH ? rev / mwh : null };
+      rev, mwh, pmwh: mwh >= MIN_MWH ? rev / mwh : null,
+      cf: h ? (r[7] - r[3]) / h : null, cfp: h ? r[7] / h : null, capCdr: !!(cu && cu.cap_mw) };
   });
   const col = NC_COLS.find((c) => c.k === S.ncSort) || NC_COLS[3], val = col.v || ((r) => r[col.k]);
   const sorted = all.map((r) => ({ r, x: val(r) })).sort((a, b) => {
@@ -253,8 +259,10 @@ function drawNcUnits() {
     const k = th.dataset.k; if (S.ncSort === k) S.ncDir = -S.ncDir; else { S.ncSort = k; S.ncDir = NC_TEXT.includes(k) ? 1 : -1; }
     drawNcUnits(); saveView();
   }));
-  setCSV(uel, ["unit", "technology", "settlement_point", "revenue", "mwh", "curtailed_mwh", "available_mwh", "congestion_mwh", "directed_mwh", "value_at_node", "mean_node_price", "avg_offer_curtailed_days", "days"],
-    sorted.map((r) => [r.unit, r.tech, r.sp, r.rev, r.mwh, r.curt, r.avail, r.cong, r.dir, r.value, r.node, r.bid ?? null, r.days]), "Curtailed units");
+  const noCdr = rows.filter((r) => r.cf != null && !r.capCdr).length;
+  if (noCdr) uel.insertAdjacentHTML("beforeend", `<p class="note">* ${noCdr} unit${noCdr === 1 ? " has" : "s have"} no rating in ERCOT's capacity report (most are newer than its edition); capacity is the 95th percentile of ${noCdr === 1 ? "its" : "their"} daily highest HSL.</p>`);
+  setCSV(uel, ["unit", "technology", "settlement_point", "capacity_factor", "capacity_factor_before_curtailment", "revenue", "mwh", "curtailed_mwh", "available_mwh", "congestion_mwh", "directed_mwh", "value_at_node", "mean_node_price", "avg_offer_curtailed_days", "days"],
+    sorted.map((r) => [r.unit, r.tech, r.sp, r.cf, r.cfp, r.rev, r.mwh, r.curt, r.avail, r.cong, r.dir, r.value, r.node, r.bid ?? null, r.days]), "Curtailed units");
 }
 
 
@@ -393,7 +401,9 @@ function drawUnused() {
 function drawAll() { drawRenewBands(); drawCurtail(); drawNodeCurtail(); drawUnused(); }
 
 async function boot() {
-  [S.C, S.N, S.RV] = await Promise.all([tryJSON("data/curve_trends.json.gz"), tryJSON("data/curtail_nodes.json.gz"), tryJSON("data/renewables/unit_revenue.json.gz")]);
+  let ui;
+  [S.C, S.N, S.RV, ui] = await Promise.all([tryJSON("data/curve_trends.json.gz"), tryJSON("data/curtail_nodes.json.gz"), tryJSON("data/renewables/unit_revenue.json.gz"), window.CX.unitIndex()]);
+  S.CAP = ui ? Object.fromEntries(ui.map((u) => [u.unit, u])) : {};
   if (!S.C) { $("status").textContent = "No renewables data yet. It is built by the data update workflow."; return; }
   const spans = [S.C?.rs?.dates, S.C?.curt?.dates, S.N?.dates].filter((d) => d && d.length);
   S.span = [d3.min(spans, (d) => d[0]), d3.max(spans, (d) => d.at(-1))];
