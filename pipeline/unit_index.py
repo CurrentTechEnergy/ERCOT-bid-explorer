@@ -21,7 +21,7 @@ match and the offtaker web search's high and medium confidence answers, see that
 Writes data/unit_index.json.gz:
   {updated, cdr (the CDR edition the names come from), columns: ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone",
    "match", "qse", "aliases", "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-   "in_service", "cdr_mw", "hsl_365", "cap_mw"], rows: [[...], ...]}
+   "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl"], rows: [[...], ...]}
   unit     resource name (the train for combined cycle), sorted by name
   tech     config.TECH_OF_TYPE grouping
   group    the timescale group (pipeline/groups.py, data/groups_60d.json.gz; nuclear "never";
@@ -72,6 +72,11 @@ Writes data/unit_index.json.gz:
            then fall back to econ's hsl)
   hsl_365  econ's hsl_365: the 95th percentile of each day's highest HSL over the last 365 days (null
            without econ data)
+  lsl      [[resource, MW], ...] lowest first: the minimum output (LSL) each configuration (or the unit
+           itself) runs at, from data/60d-units: the median over days of each day's median LSL in its
+           online hours (online in at least half the SCED runs), days with LSL_MIN_HOURS such hours,
+           resources with LSL_MIN_DAYS such days; null without any.  The Unit page header shows the lowest
+           as the unit's minimum output
 Also writes data/thermal_cf.json.gz, the Thermal page's capacity-factor summary, per thermal technology
 over econ's dates: {dates: [first, last, n], cheap_hours (DA lambda <= econ.CHEAP), techs: {tech: {units,
 cap_mw, cdr_share (of cap_mw rated from the CDR, the rest at econ's hsl), cf, on, cf_on, cf_cheap,
@@ -94,6 +99,7 @@ from .entities import PATH as ENTITIES_PATH
 from .log import warn
 from .in_service import load as load_in_service
 from .store import read_json_gz, write_json_gz
+from . import memo
 
 PATH = DATA_DIR / "unit_index.json.gz"
 CF_PATH = DATA_DIR / "thermal_cf.json.gz"
@@ -101,12 +107,14 @@ ALIASES_PATH = Path(__file__).parent / "reference" / "unit_aliases.csv"
 COMPANIES_PATH = Path(__file__).parent / "reference" / "unit_companies.csv"
 COLUMNS = ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone", "match", "qse", "aliases",
            "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-           "in_service", "cdr_mw", "hsl_365", "cap_mw"]
+           "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl"]
 TECHS = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar", "storage")
 THERMAL = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine")
 TYPE_OF_TECH = {"wind": "WIND", "solar": "PVGR", "storage": "ESR"}   # for units the DAM files list under another name
 COMMIT_DAYS = 90            # DAM days behind the commitment shares
 SELF_STATUS = ("ON", "ONOS")
+LSL_MIN_HOURS = 4          # online hours a day needs to count toward a resource's minimum output
+LSL_MIN_DAYS = 5           # such days a resource needs to get one
 _TRAIN = re.compile(r"^(.*_CC\d+)_")
 
 
@@ -182,7 +190,7 @@ def load_dam_days(n=COMMIT_DAYS) -> list:
 
 
 def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cdr_rows=(), qses=None, aliases=None,
-          entities=None, buyers=None, companies=None, commit=None, in_service=None) -> dict:
+          entities=None, buyers=None, companies=None, commit=None, in_service=None, lsl=None) -> dict:
     units = {}
 
     def add(name, tech, cfg=None):
@@ -309,7 +317,8 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
                      (qse_names.get(q) or [None])[0] if q else None, dme, r[0] if r else None,
                      sorted({b for k in keys for b in buyers.get(k, ())}),
                      [list(c) for c in sorted({tuple(c) for k in keys for c in companies.get(k, ())}, key=lambda c: (c[1], c[0]))],
-                     cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years, cm_, ec.get("hsl_365"), cap_mw(name, cm_)])
+                     cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years, cm_, ec.get("hsl_365"), cap_mw(name, cm_),
+                     sorted(([k, lsl[k]] for k in {name, *cfgs} if k in (lsl or {})), key=lambda x: (x[1], x[0])) or None])
     return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "cdr": cdr.edition(), "columns": COLUMNS, "rows": rows}
 
 
@@ -355,6 +364,30 @@ def thermal_cf(ui: dict) -> dict:
     return {"dates": span, "cheap_hours": cheap, "techs": techs}
 
 
+def _day_lsl(path) -> dict:
+    """{resource: [median LSL over its online hours, online hours]} for one data/60d-units day."""
+    d = read_json_gz(path, default=None) or {}
+    cols = d.get("columns") or []
+    if "online_share" not in cols or "lsl" not in cols:
+        return {}
+    io, il = cols.index("online_share") + 2, cols.index("lsl") + 2
+    by = defaultdict(list)
+    for r in d.get("rows") or []:
+        if 1 <= r[1] <= 24 and (r[io] or 0) >= 0.5 and r[il]:
+            by[d["units"][r[0]][0]].append(r[il])
+    return {k: [sorted(v)[len(v) // 2], len(v)] for k, v in by.items()}
+
+
+def config_lsl(days=365) -> dict:
+    """{resource: minimum output MW}: the median of its daily median online LSL (see lsl above)."""
+    per = defaultdict(list)
+    for p in sorted((DATA_DIR / "60d-units").glob("????-??-??.json.gz"))[-days:]:
+        for k, (v, n) in memo.per_day("unit_lsl", p.name[:10], [p], lambda p=p: _day_lsl(p), __name__).items():
+            if n >= LSL_MIN_HOURS:
+                per[k].append(v)
+    return {k: round(sorted(v)[len(v) // 2]) for k, v in per.items() if len(v) >= LSL_MIN_DAYS}
+
+
 def build_unit_index(index: dict) -> dict:
     trends = read_json_gz(DATA_DIR / "trends_60d.json.gz", default={}) or {}
     decisions = read_json_gz(DATA_DIR / "decisions.json.gz", default={}) or {}
@@ -369,7 +402,7 @@ def build_unit_index(index: dict) -> dict:
     companies = load_companies()
     commit, window = dam_commitment(load_dam_days())
     out = build(trends, decisions, groups, ppa, econ, cdr.load(), qses, aliases, entities, load_buyers(), companies, commit,
-                load_in_service())
+                load_in_service(), config_lsl())
     out["commit_window"] = window
     known = {r[0] for r in out["rows"]} | {c for r in out["rows"] for c in r[5]}
     for what, d in (("unit_aliases.csv", aliases), ("unit_companies.csv", companies)):
