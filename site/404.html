@@ -10,6 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+  // /unit/NAME for a unit without a page of its own (a battery's name before RTC+B, Dec 5, 2025): the Unit page looks it up
+  (function () { var m = location.pathname.match(/\/unit\/([A-Za-z0-9_]+)(?:\.html)?\/?$/); if (m) location.replace("/unit.html?unit=" + m[1]); })();
+</script>
 </head>
 <body>
 <div class="page">

@@ -810,6 +810,14 @@ def check_files(index):
         bad = [r[0] for r in rows if r[1] not in UNIT_INDEX_TECHS or (r[3] is not None and not r[3] >= 0)]
         day.add("unit_index_rows", "error" if bad else "ok", f"{len(bad)} row(s) with an unknown tech or bad MW, e.g. {bad[:3]}" if bad else "techs known, MW non-negative")
         c = ui.get("columns", [])
+        if "old_name" in c:          # batteries renamed for RTC+B: one ESR per old name, and the old name not a unit of its own
+            io = c.index("old_name")
+            olds = [r[io] for r in rows if r[io]]
+            twice = len(olds) - len(set(olds))
+            left = sorted(set(olds) & set(names))
+            day.add("unit_index_battery_names", "error" if twice or left else "ok",
+                    f"{twice} old name(s) on two batteries, {len(left)} still a unit of their own, e.g. {left[:3]}" if twice or left
+                    else f"{len(olds)} batteries carry their pre-RTC+B name")
         if "dam_days" in c:          # commitment shares: thermal only, each 0 to 1, over at most the window's days
             ix = {k: c.index(k) for k in ("tech", "type", "qs", "self", "dam", "dam_days", *(k for k in ("out", "offer") if k in c))}
             win = (ui.get("commit_window") or [None, None, 0])[2]
