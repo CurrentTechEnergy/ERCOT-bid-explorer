@@ -41,6 +41,7 @@ const fmtPrice0 = (v) => d3.format("$,.0f")(v);
 const fmt$ = (v) => (v == null || isNaN(v) ? "–" : (v < 0 ? "−" : "") + "$" + d3.format(",.0f")(Math.abs(v)));
 const parseDate = (d) => new Date(d + "T12:00:00");
 const fmtDate = d3.timeFormat("%a %b %-d, %Y");
+const fmtMonth = (iso) => d3.timeFormat("%b %Y")(d3.timeParse("%Y-%m-%d")(iso));
 const HOUR_MS = 36e5;
 const hourTime = (d, h) => new Date(parseDate(d).getTime() + (h - 11.5) * HOUR_MS);
 const heLabel = (h) => `HE ${String(h + 1).padStart(2, "0")}`;
@@ -210,8 +211,13 @@ function drawHead(e) {
   if (ui) bits.push(...[ui.mw && !ui.hsl_365 && `${fmtMW(ui.mw)} MW HSL`, ui.sp && `node ${ui.sp}`].filter(Boolean));
   if (who && who.plant && !named) bits.push(`at the ${displayName(who.plant)} site`);
   if (who && who.aliases?.length) bits.push(`also known as ${who.aliases.join(", ")}`);
-  const yrs = who && who.in_service;   // EIA-860 operating years (pipeline/in_service.py)
-  if (yrs) bits.push(`in service ${yrs[0] === yrs[1] ? yrs[0] : `${yrs[0]} to ${yrs[1]}`} (EIA-860)`);
+  // a battery renamed for RTC+B (pipeline/battery_names.py): its CDR facts come through the old name
+  if (who && who.old_name) bits.push(tip(`was ${who.old_name} until Dec 5, 2025`,
+    "Batteries were re-registered under new names when RTC+B went live on Dec 5, 2025. ERCOT's CDR still lists this battery under its old name."));
+  // EIA-860 operating years (pipeline/in_service.py); a battery's from the CDR: [year, year, "CDR", date]
+  const yrs = who && who.in_service;
+  if (yrs && yrs[2] === "CDR") bits.push(tip(`in service ${fmtMonth(yrs[3])} (ERCOT CDR)`, `In-service date in the ${ed}.`));
+  else if (yrs) bits.push(`in service ${yrs[0] === yrs[1] ? yrs[0] : `${yrs[0]} to ${yrs[1]}`} (EIA-860)`);
   if (window.CX.isPeaker(S.G, e.name)) bits.push(window.CX.peakerNote(S.G).replace("Runs like", "runs like"));
   $("unit-meta").innerHTML = bits.map((b) => typeof b === "string" ? esc(b)
     : `<span class="has-tip" title="${esc(b.title)}">${esc(b.t)}</span>`).join(" · ");
@@ -1276,7 +1282,10 @@ async function boot() {
   S.day = v.day || null;
   S.fcDay = v.fc || null;
   S.hour = v.he ? +v.he - 1 : null;
-  if (want && S.list.has(want)) select(want, v.cfg, true); else draw();
+  // an old battery name (before RTC+B) opens the battery it became
+  const renamed = want && !S.list.has(want) && (S.UI || []).find((u) => u.old_name === want);
+  if (renamed && S.list.has(renamed.unit)) select(renamed.unit, null, true);
+  else if (want && S.list.has(want)) select(want, v.cfg, true); else draw();
   // a link from a change (event-chart.js) names a panel: scroll there once it has drawn, for up to 10 s
   if (v.p) { let n = 0; const go = () => { if (!window.CX.panelFromLink() && ++n < 40) setTimeout(go, 250); else if (n < 40) setTimeout(() => window.CX.panelFromLink(), 600); }; setTimeout(go, 300); }
   let t, lastW = 0;

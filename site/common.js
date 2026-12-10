@@ -546,7 +546,7 @@ async function unitIndex() {
   return ui.rows.map((r) => {
     const u = Object.fromEntries(c.map((k, i) => [k, r[i]]));
     u.buyers = u.buyers || []; u.companies = u.companies || [];
-    u.text = [u.unit, u.sp, ...(u.configs || []), u.plant, ...(u.aliases || []), u.county, u.qse, u.qse_name, u.dme, u.owner,
+    u.text = [u.unit, u.old_name, u.sp, ...(u.configs || []), u.plant, ...(u.aliases || []), u.county, u.qse, u.qse_name, u.dme, u.owner,
       ...u.buyers, ...u.companies.map((c) => c[0]), TECH_SHORT[u.tech]].filter(Boolean).join(" ").toLowerCase();
     return u;
   });
@@ -559,7 +559,7 @@ function matchedOn(u, q) {
   const shown = [u.unit, u.plant, ...(u.aliases || [])].filter(Boolean).join(" ").toLowerCase();
   if (!words.length || words.every((w) => shown.includes(w))) return "";
   const fields = [["Buyer", u.buyers], ["QSE", [u.qse_name || u.qse, u.qse_name && u.qse]], ["Decides offers", [u.dme]], ["Owner (ERCOT)", [u.owner]],
-    ...u.companies.map((c) => [COMPANY_ROLE[c[1]] || c[1], [c[0]]]), ["Configuration", u.configs || []], ["Settlement point", [u.sp]], ["County", [u.county]]];
+    ...u.companies.map((c) => [COMPANY_ROLE[c[1]] || c[1], [c[0]]]), ["Configuration", u.configs || []], ["Name before Dec 5, 2025", [u.old_name]], ["Settlement point", [u.sp]], ["County", [u.county]]];
   let best = null, n = 0;
   for (const [label, vals] of fields) for (const v of vals) {
     if (!v) continue;

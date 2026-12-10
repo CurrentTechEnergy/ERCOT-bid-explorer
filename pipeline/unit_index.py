@@ -6,8 +6,10 @@ Membership is the Unit page's own list (site/unit.js buildList), so every entry 
 thermal units from the 60-day trends, the decision record and the timescale groups (a combined-
 cycle train is one entry, its configurations under it), wind and solar from the hedge scan
 (ppa.json.gz), and batteries from their economics (data/econ/storage.json.gz).  Hydro and "other"
-have no Unit page yet and are left out.  Batteries renamed for RTC+B (..._ESR1) mostly match the
-CDR only by plant, since the CDR keeps the older ..._BESS codes.
+have no Unit page yet and are left out.  Batteries renamed for RTC+B (Dec 5, 2025: ADL_BESS1 became
+ADL_ESR1) are matched to the CDR, EIA-860 and the hand-kept references through their old name
+(pipeline/battery_names.py, reference/battery_names.csv), since the CDR keeps the old codes; the old
+name itself is left out of the index and kept as the ESR's old_name.
 
 Names come from ERCOT's CDR report (pipeline/cdr.py, matched here on every build), other names a
 unit goes by from pipeline/reference/unit_aliases.csv (a developer's project name the CDR does not
@@ -21,7 +23,7 @@ match and the offtaker web search's high and medium confidence answers, see that
 Writes data/unit_index.json.gz:
   {updated, cdr (the CDR edition the names come from), columns: ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone",
    "match", "qse", "aliases", "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-   "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl", "pun"], rows: [[...], ...]}
+   "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl", "old_name", "pun"], rows: [[...], ...]}
   unit     resource name (the train for combined cycle), sorted by name
   tech     config.TECH_OF_TYPE grouping
   group    the timescale group (pipeline/groups.py, data/groups_60d.json.gz; nuclear "never";
@@ -55,6 +57,7 @@ Writes data/unit_index.json.gz:
   out, offer   two more shares over the same days: on outage (resource status OUT in every hour) and with
            a three-part offer (a minimum-energy or start-up cost offered); a train counts a day when any
            configuration does, so a train is "out" only when one configuration is OUT all day
+  old_name a battery's name before RTC+B (battery_names.py), null otherwise
   in_service   [first, last] operating years from EIA-860 (pipeline/in_service.py,
            reference/unit_in_service.csv): the unit's own generator where its number picks one out,
            else the range of its technology's generators at the plant (a train: over its
@@ -101,6 +104,7 @@ from .qse import PATH as QSE_PATH
 from .entities import PATH as ENTITIES_PATH
 from .log import warn
 from .in_service import load as load_in_service
+from . import battery_names
 from . import pun as pun_mod
 from .store import read_json_gz, write_json_gz
 from . import memo
@@ -111,7 +115,7 @@ ALIASES_PATH = Path(__file__).parent / "reference" / "unit_aliases.csv"
 COMPANIES_PATH = Path(__file__).parent / "reference" / "unit_companies.csv"
 COLUMNS = ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone", "match", "qse", "aliases",
            "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-           "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl", "pun"]
+           "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl", "old_name", "pun"]
 TECHS = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar", "storage")
 THERMAL = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine")
 TYPE_OF_TECH = {"wind": "WIND", "solar": "PVGR", "storage": "ESR"}   # for units the DAM files list under another name
@@ -194,8 +198,11 @@ def load_dam_days(n=COMMIT_DAYS) -> list:
 
 
 def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cdr_rows=(), qses=None, aliases=None,
-          entities=None, buyers=None, companies=None, commit=None, in_service=None, lsl=None) -> dict:
+          entities=None, buyers=None, companies=None, commit=None, in_service=None, lsl=None, old_names=None) -> dict:
     units = {}
+    # a battery renamed for RTC+B: its old name is looked up wherever the new one is, and is not a unit of its own
+    old_of = {n: o for n, o in (old_names or {}).items() if n != o}
+    renamed = set(old_of.values())
 
     def add(name, tech, cfg=None):
         if not name:
@@ -221,6 +228,8 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
     for name, u in econ.items():
         if u.get("tech") == "storage" and u.get("hsl"):
             add(name, "storage")
+    for o in renamed:
+        units.pop(o, None)
     sp = {}
     for u in ppa.get("units", []):
         add(u["name"], u["tech"])
@@ -242,7 +251,7 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
                 cdr_of[name] = (key, sum(float(r["mw"]) for r in rs))
                 share[key] += 1
             continue
-        cf = set(units[name]["configs"]) - {name}
+        cf = (set(units[name]["configs"]) - {name}) | ({old_of[name]} if name in old_of else set())
         m, how = matcher.match(name, tech, sorted(cf))
         if how == "unit" and m.get("mw"):
             key = (m["code"],)
@@ -299,8 +308,9 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
         cfgs = set(e["configs"]) | set(ec.get("configs") or [])
         cfgs.discard(name)
         mw = ec.get("hsl")
-        m, how = matcher.match(name, e["tech"], sorted(cfgs))
-        keys = (name, *sorted(cfgs))
+        old = old_of.get(name)
+        m, how = matcher.match(name, e["tech"], sorted(cfgs | ({old} if old else set())))
+        keys = (name, *sorted(cfgs), *([old] if old else []))
         q = next((qses[k][0] for k in keys if k in qses), None)
         dcode = next((qses[k][1] for k in keys if k in qses and len(qses[k]) == 3 and qses[k][1]), None)
         r = next((res[k] for k in keys if k in res), None)
@@ -314,6 +324,9 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
         cm_ = cdr_mw(name, e["tech"])
         ys = [in_service[k] for k in keys if k in in_service]
         years = [min(y[0] for y in ys), max(y[1] for y in ys)] if ys else None
+        if not years and e["tech"] == "storage" and how == "unit" and re.match(r"\d{4}-\d\d-\d\d$", (m or {}).get("in_service") or ""):
+            # EIA-860 matching leaves batteries out: the CDR's in-service date, with its source
+            years = [int(m["in_service"][:4]), int(m["in_service"][:4]), "CDR", m["in_service"]]
         rows.append([name, e["tech"], group.get(name), round(mw) if mw else None,
                      ec.get("sp") or sp.get(name), sorted(cfgs),
                      m["name"] if m else None, m["county"] if m else None, m["zone"] if m else None, how, q,
@@ -322,7 +335,7 @@ def build(trends: dict, decisions: dict, groups: dict, ppa: dict, econ: dict, cd
                      sorted({b for k in keys for b in buyers.get(k, ())}),
                      [list(c) for c in sorted({tuple(c) for k in keys for c in companies.get(k, ())}, key=lambda c: (c[1], c[0]))],
                      cm[0] if cm else TYPE_OF_TECH.get(e["tech"]), *shares, years, cm_, ec.get("hsl_365"), cap_mw(name, cm_),
-                     sorted(([k, lsl[k]] for k in {name, *cfgs} if k in (lsl or {})), key=lambda x: (x[1], x[0])) or None])
+                     sorted(([k, lsl[k]] for k in {name, *cfgs} if k in (lsl or {})), key=lambda x: (x[1], x[0])) or None, old])
     return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "cdr": cdr.edition(), "columns": COLUMNS, "rows": rows}
 
 
@@ -406,12 +419,12 @@ def build_unit_index(index: dict, fetch_pun=False) -> dict:
     companies = load_companies()
     commit, window = dam_commitment(load_dam_days())
     out = build(trends, decisions, groups, ppa, econ, cdr.load(), qses, aliases, entities, load_buyers(), companies, commit,
-                load_in_service(), config_lsl())
+                load_in_service(), config_lsl(), battery_names.load())
     out["commit_window"] = window
     pun = pun_mod.fetch_pun({r[0]: r[1] for r in out["rows"]}, fetch=fetch_pun)
     for r in out["rows"]:
         r.append(pun_mod.column(pun, r[0]))
-    known = {r[0] for r in out["rows"]} | {c for r in out["rows"] for c in r[5]}
+    known = {r[0] for r in out["rows"]} | {c for r in out["rows"] for c in r[5]} | {r[-2] for r in out["rows"] if r[-2]}
     for what, d in (("unit_aliases.csv", aliases), ("unit_companies.csv", companies)):
         unknown = sorted(set(d) - known)
         if unknown:
