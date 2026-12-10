@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>BYU_CC1_3: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=BYU_CC1_3"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=BYU_CC1_3</id>
+  <updated>2026-12-10T00:00:00Z</updated>
+  <entry>
+    <title>BYU_CC1_3: Bidding approach shifted (2026-10-05)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BYU_CC1_3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=BYU_CC1_3#BYU_CC1_3/2026-10-05/bidding</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Offer price vs peer median: −$8 to $2/MWh</summary>
+  </entry>
+</feed>

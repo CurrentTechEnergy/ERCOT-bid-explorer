@@ -3,7 +3,14 @@
   <title>QALSW_CC1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1</id>
-  <updated>2026-11-19T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
+  <entry>
+    <title>QALSW_CC1: Shut down after a long run (2026-10-11)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1#QALSW_CC1/2026-10-11/shutdown_new</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Shut down for 5 h after 57 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>QALSW_CC1: Turn-off point moved (2026-09-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1"/>

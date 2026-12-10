@@ -3,7 +3,14 @@
   <title>THW_CC1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=THW_CC1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=THW_CC1</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
+  <entry>
+    <title>THW_CC1: Outage started (2026-10-05)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THW_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=THW_CC1#THW_CC1/2026-10-05/outage_start</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (7 days so far)</summary>
+  </entry>
   <entry>
     <title>THW_CC1: How often it turns off changed (2026-03-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=THW_CC1"/>
