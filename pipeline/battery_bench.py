@@ -35,6 +35,11 @@ data/storage/bench.json.gz
     tb_rt1, tb_rt2, tb_rt4, tb_da1, tb_da2, tb_da4   top-bottom spread: the mean of the day's top N
                     hourly prices less the mean of its bottom N, at each battery's node (real-time
                     and DA), averaged over every battery with HSL >= MIN_HSL weighted by its HSL
+    tb_usd_rt, tb_usd_da    the spread on offer, $: over the batteries priced, each battery's
+                    top-bottom spread at its node for its own duration (TB_HOURS nearest to
+                    (SOC max - SOC min) / HSL: under 1.5 h -> 1, under 3 h -> 2, else 4) times its
+                    MWh (SOC max - SOC min), one cycle a day, no losses.  actual / tb_usd_rt is the
+                    fleet's capture of the real-time spread (the Batteries "By month" panel)
 }
 data/storage/bench_units.json.gz   the same per battery, for the Unit page:
   {"format", "dates", "fields" (UNIT_FIELDS: FIELDS but n and mw), "units": {name: {field: [day]}}},
@@ -53,7 +58,7 @@ import numpy as np
 from .config import DATA_DIR, UNIT_DATA_DIR
 from .store import read_json_gz, write_json_gz
 
-FORMAT = 2
+FORMAT = 3
 PATH = DATA_DIR / "storage" / "bench.json.gz"
 CACHE = UNIT_DATA_DIR / "bench"
 FIELDS = ["n", "mw", "mwh", "actual", "dam_as", "perfect", "dis_mwh", "dis_usd", "chg_mwh", "chg_usd",
@@ -63,6 +68,7 @@ RTE_DEFAULT, RTE_RANGE, MIN_RTE_HOURS = 0.86, (0.75, 0.95), 500
 UNIT_FIELDS = [k for k in FIELDS if k not in ("n", "mw")]
 TB_HOURS = (1, 2, 4)
 TB_FIELDS = [f"tb_{m}{n}" for m in ("rt", "da") for n in TB_HOURS]
+USD_FIELDS = ["tb_usd_rt", "tb_usd_da"]
 UNITS_PATH = DATA_DIR / "storage" / "bench_units.json.gz"
 N = 24
 
@@ -102,6 +108,12 @@ def top_bottom(p, n: int) -> float:
     return float(p[-n:].mean() - p[:n].mean()) if len(p) >= 20 else float("nan")
 
 
+def duration_hours(mwh: float, mw: float) -> int:
+    """The top-bottom window that fits a battery: 1, 2 or 4 hours."""
+    d = mwh / mw if mw else 0
+    return 1 if d < 1.5 else 2 if d < 3 else 4
+
+
 def perfect_day(p, dis_mw, chg_mw, smin, smax, s0, s_end, eta, dcap):
     """-> (revenue, hourly net MW) of the best schedule against prices p, or (nan, None)."""
     from scipy.optimize import linprog
@@ -131,7 +143,7 @@ def day_bench(date: str, rte: dict) -> tuple:
     rt = (read_json_gz(UNIT_DATA_DIR / "series" / f"{date}.json.gz") or {}).get("rt") or {}
     dam = read_json_gz(DATA_DIR / "dam" / f"{date}.json.gz") or {}
     mcpc = {k: _a(v) for k, v in (dam.get("mcpc") or {}).items()}
-    tot = dict.fromkeys(FIELDS, 0.0)
+    tot = dict.fromkeys(FIELDS + USD_FIELDS, 0.0)
     tbs = {k: [0.0, 0.0] for k in TB_FIELDS}
     units = {}
     for name, u in (st.get("units") or {}).items():
@@ -178,6 +190,11 @@ def day_bench(date: str, rte: dict) -> tuple:
             r[pre + "chg_mwh"], r[pre + "chg_usd"] = float(chg.sum()), float((chg * pz).sum())
         for k in FIELDS:
             tot[k] += r[k]
+        nh = duration_hours(smax - smin, u["hsl"])
+        for m, v in (("rt", p), ("da", _a(u.get("spp")) if u.get("spp") else None)):
+            x = top_bottom(v, nh) if v is not None else float("nan")
+            if np.isfinite(x):
+                tot[f"tb_usd_{m}"] += x * (smax - smin)
         units[name] = [round(r[k]) for k in UNIT_FIELDS]
     if not tot["n"]:
         return {}, {}
@@ -218,11 +235,11 @@ def build_battery_bench(index: dict) -> None:
         print(f"battery_bench: perfect battery for {len(todo)} day(s), {len(rte)} fitted efficiencies")
         with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
             list(ex.map(_fill, [(d, keys[d], rte) for d in todo]))
-    fleet, units = {k: [] for k in FIELDS + TB_FIELDS}, {}
+    fleet, units = {k: [] for k in FIELDS + TB_FIELDS + USD_FIELDS}, {}
     for i, d in enumerate(dates):
         c = read_json_gz(CACHE / f"{d}.json.gz") or {}
         f = c.get("fleet") or {}
-        for k in FIELDS + TB_FIELDS:
+        for k in FIELDS + TB_FIELDS + USD_FIELDS:
             fleet[k].append(f.get(k))
         for name, row in (c.get("units") or {}).items():
             u = units.setdefault(name, {k: [None] * len(dates) for k in UNIT_FIELDS})
