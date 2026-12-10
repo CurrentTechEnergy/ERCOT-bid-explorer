@@ -170,6 +170,24 @@
     <div class="legend legend-static" id="days-price-legend"></div>
     <div class="chart" id="days-price"></div>
   </section>
+  <section class="panel panel-wide" id="mo-panel">
+    <div class="panel-head">
+      <div>
+        <h2>By month</h2>
+        <p class="note">Fleet averages month by month: what a kW of battery earns, how much of the spread on offer it captures, the prices it charges and discharges at, and how hard it works. Starts December 2025, when RTC+B gave batteries one record each; the 60-day reports run about two months behind.</p>
+        <details class="how"><summary>How it's built</summary><p class="note">The Across days benchmark (every battery of 5 MW or more with a state of charge and a real-time node price), summed over each month's days. A month with days missing (the first, the latest, or a gap) is drawn lighter and its tooltip says how many days it covers; per-month figures use only those days. <b>$/kW-month</b> is the month's revenue over the fleet's average MW (largest HSL each day), scaled to 30.4 days: <b>energy</b> is two-settlement (day-ahead award at the day-ahead node price plus output less the award at the real-time node price), <b>day-ahead AS</b> is day-ahead AS awards at the clearing price; real-time AS is left out. The dashed line is the perfect battery's energy revenue on the same basis. <b>Spread captured</b> is energy revenue over the spread on offer: for each battery, the day's top-bottom spread at its node for its own duration (top 1, 2 or 4 hours less bottom 1, 2 or 4, whichever is nearest its MWh ÷ MW) times its MWh, one cycle a day and no losses, summed. Losses alone keep a real battery under about 85%, and AS held back lowers it further. <b>Share of the perfect battery</b> is energy revenue over the perfect battery's. <b>Charged at</b> and <b>discharged at</b> are MWh-weighted real-time node prices. <b>Full cycles a day</b> is MWh discharged over the usable state of charge range, per day; <b>discharged ÷ charged</b> is MWh out over MWh in, close to the fleet's round-trip efficiency.</p></details>
+        <p class="note" id="mo-note"></p>
+      </div>
+    </div>
+    <div class="legend legend-static" id="mo-rev-legend"></div>
+    <div class="chart" id="mo-rev"></div>
+    <div class="legend legend-static" id="mo-capture-legend"></div>
+    <div class="chart" id="mo-capture"></div>
+    <div class="legend legend-static" id="mo-price-legend"></div>
+    <div class="chart" id="mo-price"></div>
+    <div class="legend legend-static" id="mo-use-legend"></div>
+    <div class="chart" id="mo-use"></div>
+  </section>
   <section class="panel panel-wide" id="bu-panel">
     <div class="panel-head">
       <div>
@@ -219,6 +237,7 @@
 <script src="vendor/d3.min.js"></script>
 <script src="common.js"></script>
 <script src="batteries.js"></script>
+<script src="batteries-months.js"></script>
 <script src="batteries-units.js"></script>
 </body>
 </html>
