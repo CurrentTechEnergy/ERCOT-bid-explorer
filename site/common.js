@@ -851,6 +851,12 @@ const peakerNote = (G) => { const p = G?.peaker || { share: 0.3, run_h: 16 };
   return `Runs like a peaker: online under ${Math.round(p.share * 100)}% of available hours, at most ${+p.run_h} hours a day when on`; };
 const isPeaker = (G, name) => !!G?.units?.[name]?.[9];
 const peakerTag = (G, name) => (isPeaker(G, name) ? ` <span class="tag" title="${peakerNote(G)}">Peaker</span>` : "");
+// units inside a private use network (data/pun.json.gz, pipeline/pun.py): {resource: substation}, loaded
+// once; a PUN unit's HSL and output are what its site exports after its own load
+let punPromise = null;
+const punUnits = () => (punPromise = punPromise || tryJSON("data/pun.json.gz").then((p) => (p && p.resources) || {}));
+const PUN_NOTE = "Inside a private use network (PUN): an industrial or private site whose own load is served behind ERCOT's meter, so its HSL, offers and output are what the site exports after that load (ERCOT PUN Capacity Report)";
+const punTag = (P, name) => (P && P[name] ? ` <span class="tag" title="${PUN_NOTE}">PUN</span>` : "");
 // Numbers that are compared share one unit and one number of decimals (site writing standard):
 // fmtPair([35.2, 21, 53.4], "$/MWh") -> ["$35/MWh", "$21/MWh", "$53/MWh"]; fmtPair([0.377, 0.12], "%") -> ["38%", "12%"].
 // unit: "$/MWh" | "$/MMBtu" | "$/MW" | "$" | "%" (values are fractions) | any other suffix ("GW", "MW", "GWh", "TWh", "h").
@@ -961,5 +967,5 @@ function startCost(u, i, p, own) {
   return { cost, n, estimated };
 }
 
-window.CX = { ruleOutages, hourlyStarts, startCost, OUT_MIN_H, trainHours, fmtPair, dayPicker, dayLabel, latest60, pickDay, isPeaker, peakerTag, peakerNote, onOffDot, onOffLegend, rucDays, rucRing, rucLegend, rucNote, fromStart, SITE_START, setNote, getJSON, tryJSON, priceCorrection, correctedDays, correctionNote, showTip, hideTip, clearPins, setCSV, readHash, writeHash, init, panelFromLink, css, esc, tickFormat, fmtKind, axisFmt, unitIndex, unitPageURL, findUnits, matchedOn, drawCurtailDay };
+window.CX = { ruleOutages, hourlyStarts, startCost, OUT_MIN_H, trainHours, fmtPair, dayPicker, dayLabel, latest60, pickDay, isPeaker, peakerTag, peakerNote, punUnits, punTag, PUN_NOTE, onOffDot, onOffLegend, rucDays, rucRing, rucLegend, rucNote, fromStart, SITE_START, setNote, getJSON, tryJSON, priceCorrection, correctedDays, correctionNote, showTip, hideTip, clearPins, setCSV, readHash, writeHash, init, panelFromLink, css, esc, tickFormat, fmtKind, axisFmt, unitIndex, unitPageURL, findUnits, matchedOn, drawCurtailDay };
 })();

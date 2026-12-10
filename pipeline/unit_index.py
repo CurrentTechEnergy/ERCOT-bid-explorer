@@ -21,7 +21,7 @@ match and the offtaker web search's high and medium confidence answers, see that
 Writes data/unit_index.json.gz:
   {updated, cdr (the CDR edition the names come from), columns: ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone",
    "match", "qse", "aliases", "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-   "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl"], rows: [[...], ...]}
+   "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl", "pun"], rows: [[...], ...]}
   unit     resource name (the train for combined cycle), sorted by name
   tech     config.TECH_OF_TYPE grouping
   group    the timescale group (pipeline/groups.py, data/groups_60d.json.gz; nuclear "never";
@@ -70,6 +70,9 @@ Writes data/unit_index.json.gz:
            share), and for a train that shares its plant's rows ("plant") the plant's CC MW shared among
            its trains by their HSL (null when one of them has none); null without a CDR rating (pages
            then fall back to econ's hsl)
+  pun      [substation, site nameplate MW, industrial, the unit's own nameplate MW or null] for a unit inside a
+           private use network, from ERCOT's PUN Capacity Report (pipeline/pun.py, data/pun.json.gz): SCED
+           sees only what the site exports after its own load; null for every other unit
   hsl_365  econ's hsl_365: the 95th percentile of each day's highest HSL over the last 365 days (null
            without econ data)
   lsl      [[resource, MW], ...] lowest first: the minimum output (LSL) each configuration (or the unit
@@ -98,6 +101,7 @@ from .qse import PATH as QSE_PATH
 from .entities import PATH as ENTITIES_PATH
 from .log import warn
 from .in_service import load as load_in_service
+from . import pun as pun_mod
 from .store import read_json_gz, write_json_gz
 from . import memo
 
@@ -107,7 +111,7 @@ ALIASES_PATH = Path(__file__).parent / "reference" / "unit_aliases.csv"
 COMPANIES_PATH = Path(__file__).parent / "reference" / "unit_companies.csv"
 COLUMNS = ["unit", "tech", "group", "mw", "sp", "configs", "plant", "county", "zone", "match", "qse", "aliases",
            "qse_name", "dme", "owner", "buyers", "companies", "type", "qs", "self", "dam", "dam_days", "out", "offer",
-           "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl"]
+           "in_service", "cdr_mw", "hsl_365", "cap_mw", "lsl", "pun"]
 TECHS = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar", "storage")
 THERMAL = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine")
 TYPE_OF_TECH = {"wind": "WIND", "solar": "PVGR", "storage": "ESR"}   # for units the DAM files list under another name
@@ -388,7 +392,7 @@ def config_lsl(days=365) -> dict:
     return {k: round(sorted(v)[len(v) // 2]) for k, v in per.items() if len(v) >= LSL_MIN_DAYS}
 
 
-def build_unit_index(index: dict) -> dict:
+def build_unit_index(index: dict, fetch_pun=False) -> dict:
     trends = read_json_gz(DATA_DIR / "trends_60d.json.gz", default={}) or {}
     decisions = read_json_gz(DATA_DIR / "decisions.json.gz", default={}) or {}
     groups = read_json_gz(DATA_DIR / "groups_60d.json.gz", default={}) or {}
@@ -404,6 +408,9 @@ def build_unit_index(index: dict) -> dict:
     out = build(trends, decisions, groups, ppa, econ, cdr.load(), qses, aliases, entities, load_buyers(), companies, commit,
                 load_in_service(), config_lsl())
     out["commit_window"] = window
+    pun = pun_mod.fetch_pun({r[0]: r[1] for r in out["rows"]}, fetch=fetch_pun)
+    for r in out["rows"]:
+        r.append(pun_mod.column(pun, r[0]))
     known = {r[0] for r in out["rows"]} | {c for r in out["rows"] for c in r[5]}
     for what, d in (("unit_aliases.csv", aliases), ("unit_companies.csv", companies)):
         unknown = sorted(set(d) - known)
@@ -417,7 +424,8 @@ def build_unit_index(index: dict) -> dict:
           f"{sum(1 for r in out['rows'] if r[15])} with a public buyer, {sum(1 for r in out['rows'] if r[16])} with a company, "
           f"{sum(1 for r in out['rows'] if r[17])} with an ERCOT type, {sum(1 for r in out['rows'] if r[18] is not None)} with commitment shares "
           f"({window[2] if window else 0} DAM days), {sum(1 for r in out['rows'] if r[18])} with quick-start days, "
-          f"{sum(1 for r in out['rows'] if r[24])} with an EIA-860 in-service year, {sum(1 for r in out['rows'] if r[25])} with a CDR rating")
+          f"{sum(1 for r in out['rows'] if r[24])} with an EIA-860 in-service year, {sum(1 for r in out['rows'] if r[25])} with a CDR rating, "
+          f"{sum(1 for r in out['rows'] if r[-1])} inside a private use network")
     return out
 
 

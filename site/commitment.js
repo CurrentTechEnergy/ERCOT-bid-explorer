@@ -1211,7 +1211,7 @@ function drawRunsHidden(all, on) {
 // and what it did on the chosen day. Rows open the Unit page.
 const STATE_KEYS = [["a", "Above min"], ["m", "At min"], ["0", "Off"], ["o", "Outage"]];
 const UNIT_COLS = [
-  { k: "unit", h: "Unit", t: 1, f: (r) => esc(r.unit) },
+  { k: "unit", h: "Unit", t: 1, f: (r) => esc(r.unit) + window.CX.punTag(S.PUN, r.unit) },
   { k: "tech", h: "Technology", t: 1, f: (r) => techLabel(r.tech) },
   { k: "gi", h: "Group", t: 1, f: (r) => (GROUP_LABEL[r.group] || "–") + pTag(r.unit) },
   { k: "mw", h: "Capacity, MW", f: (r) => fmtMW(r.mw) },
@@ -1315,8 +1315,9 @@ async function boot() {
     tryJSON("data/decisions.json.gz"), tryJSON("data/stayon_60d.json.gz"), tryJSON("data/index.json"), tryJSON("data/operator/cutoffs.json.gz"), tryJSON("data/operator/scores.json.gz"), tryJSON("data/peaker/oi.json.gz")]);
   S.MR = await tryJSON("data/min_run_60d.json.gz");
   // the groups are small and every panel reads them, so they load up front; the hourly strips follow
-  const g = await tryJSON("data/groups_60d.json.gz");
+  const [g, pun] = await Promise.all([tryJSON("data/groups_60d.json.gz"), window.CX.punUnits()]);
   S.G = g && g.units ? g : null;
+  S.PUN = pun;
   // the one-day panels cover the decision days: 60-day days with a DAM file and hourly unit states
   S.days = S.DEC?.dates || [];
   if (!S.days.length || !S.T) { $("status").textContent = "No 60-day data yet. It is built by the data update workflow."; return; }
