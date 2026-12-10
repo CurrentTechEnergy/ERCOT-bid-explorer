@@ -294,6 +294,17 @@
     <div class="chart chart-short" id="batt-price-chart"></div>
   </section>
 
+  <section class="panel panel-wide unit-only" id="cf-panel" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Capacity factor</h2>
+        <p class="note" id="cf-lead"></p>
+        <details class="how"><summary>How it's built</summary><p class="note">Capacity factor is output over installed capacity × hours, over the days the unit has 60-day data. Installed capacity is its rating in ERCOT's Capacity, Demand and Reserves report (a combined-cycle train adds up its turbines; a unit split between owners, or a train sharing its plant's turbines, takes its share by HSL), else the 95th percentile of its daily highest HSL. Thermal units: hours online is the share of hours it was online in at least half the SCED runs, and "while online" is output over capacity × online hours. Cheap hours have a day-ahead system lambda of $10/MWh or less. Wind and solar: the uncurtailed capacity factor adds back the energy SCED held back (HSL above base point).</p></details>
+      </div>
+    </div>
+    <div class="chart" id="cf-chart"></div>
+  </section>
+
   <section class="panel panel-wide" id="econ-panel" hidden>
     <div class="panel-head">
       <div>
@@ -380,6 +391,7 @@
 <script src="common.js"></script>
 <script src="unit.js"></script>
 <script src="unit-econ.js"></script>
+<script src="unit-cf.js"></script>
 <script src="unit-fuel.js"></script>
 <script src="unit-battery.js"></script>
 <script src="unit-renew.js"></script>

@@ -184,15 +184,27 @@ function drawHead(e) {
   document.title = `${named ? `${displayName(who.plant)} (${e.name})` : e.name} · ERCOT Bids`;
   const dec = S.DEC?.units?.[e.name], ppa = (S.PPA?.units || []).find((u) => u.name === e.name);
   const bits = [techLabel(e.tech)];
-  // installed capacity from ERCOT's CDR (pipeline/unit_index.py cdr_mw: [MW, scope, n])
+  // installed capacity from ERCOT's CDR (pipeline/unit_index.py cdr_mw: [MW, scope, n]) and cap_mw (a train's
+  // share of a plant the CDR lists only by turbine); the header gives the number, the tooltip how it was found
   const cm = who && who.cdr_mw, ed = window.CX.unitIndex.cdr ? `ERCOT CDR, ${window.CX.unitIndex.cdr}` : "ERCOT CDR";
-  if (cm) bits.push(cm[1] === "joint" ? `${fmtMW(cm[0])} MW installed, this owner's share of the unit's ${fmtMW(cm[3])} MW (${ed}; share by HSL)`
-    : cm[1] === "plant" ? `${fmtMW(cm[0])} MW installed across the plant's ${cm[2]} trains (${ed}, which lists turbines, not trains)`
-    : `${fmtMW(cm[0])} MW installed (${ed})`);
+  const tip = (t, title) => ({ t, title });
+  if (cm && cm[1] === "joint") bits.push(tip(`${fmtMW(cm[0])} MW installed (ERCOT CDR)`,
+    `This owner's share of the unit's ${fmtMW(cm[3])} MW in the ${ed}, split among the ${cm[2]} owners by their HSL.`));
+  else if (cm && cm[1] === "plant") bits.push(who.cap_mw ? tip(`${fmtMW(who.cap_mw)} MW installed (ERCOT CDR)`,
+    `The ${ed} lists the plant's turbines (${fmtMW(cm[0])} MW in all) but not which train each belongs to, so the plant's MW is split among its ${cm[2]} trains by their HSL.`)
+    : tip(`${fmtMW(cm[0])} MW installed across the plant's ${cm[2]} trains (ERCOT CDR)`,
+    `The ${ed} lists the plant's turbines but not which train each belongs to; this train's share can't be split because a sibling train has no HSL.`));
+  else if (cm) bits.push(tip(`${fmtMW(cm[0])} MW installed (ERCOT CDR)`, cm[1] === "train"
+    ? `The ${ed} lists each turbine; this is the train's turbines added up.` : `The unit's rating in the ${ed}.`));
   // what it reaches now: 95th percentile of its daily highest HSL over the last 365 days (econ.py hsl_365)
-  if (who && who.hsl_365) bits.push(`${fmtMW(who.hsl_365)} MW reached in the last year (HSL)`);
-  if (e.configs.length > 1) bits.push(`${e.configs.length} configurations: ${e.configs.join(", ")}`);
-  if (dec && dec[1]) bits.push(`${fmtMW(dec[1])} MW minimum output (LSL)${e.configs.length > 1 ? " in the configuration it usually runs" : ""}`);
+  if (who && who.hsl_365) bits.push(tip(`${fmtMW(who.hsl_365)} MW reached in the last year`,
+    "High sustained limit (HSL): the 95th percentile of each day's highest HSL over the last 365 days."));
+  // minimum output: the lowest configuration's typical LSL (unit_index.py lsl), else the decision model's
+  const lsl = THERMAL.includes(e.tech) && who && who.lsl;
+  if (lsl && lsl.length) bits.push(tip(`${fmtMW(lsl[0][1])} MW minimum output`, lsl.length > 1
+    ? `Low sustained limit (LSL), typical over the last year, in its lowest configuration. By configuration: ${lsl.map(([k, v]) => `${k} ${fmtMW(v)} MW`).join(", ")}.`
+    : "Low sustained limit (LSL): the typical minimum it runs at when online over the last year."));
+  else if (dec && dec[1]) bits.push(`${fmtMW(dec[1])} MW minimum output (LSL)${e.configs.length > 1 ? " in the configuration it usually runs" : ""}`);
   if (ppa && ppa.sp) bits.push(`node ${ppa.sp}`);
   const ui = e.tech === "storage" && who;
   if (ui) bits.push(...[ui.mw && !ui.hsl_365 && `${fmtMW(ui.mw)} MW HSL`, ui.sp && `node ${ui.sp}`].filter(Boolean));
@@ -201,7 +213,8 @@ function drawHead(e) {
   const yrs = who && who.in_service;   // EIA-860 operating years (pipeline/in_service.py)
   if (yrs) bits.push(`in service ${yrs[0] === yrs[1] ? yrs[0] : `${yrs[0]} to ${yrs[1]}`} (EIA-860)`);
   if (window.CX.isPeaker(S.G, e.name)) bits.push(window.CX.peakerNote(S.G).replace("Runs like", "runs like"));
-  $("unit-meta").textContent = bits.join(" · ");
+  $("unit-meta").innerHTML = bits.map((b) => typeof b === "string" ? esc(b)
+    : `<span class="has-tip" title="${esc(b.title)}">${esc(b.t)}</span>`).join(" · ");
   // who decides how it is offered, who schedules it, who owns it (ERCOT's DME and QSE lists)
   const same = who && who.dme && who.qse_name && who.dme.toUpperCase() === who.qse_name.toUpperCase();
   const wb = !who ? [] : same ? [`Offers decided and scheduled by ${who.dme} (its QSE, the company that submits to ERCOT; code ${who.qse})`, who.owner && who.owner !== who.dme && `owned by ${who.owner}`].filter(Boolean)
@@ -1199,7 +1212,7 @@ function drawBare(e) {
   drawHead(e);
   const u = (S.UI || []).find((x) => x.unit === e.name), w = window.CX.unitIndex.commitWindow;
   const more = u ? [u.type && `ERCOT type ${u.type}`, u.mw && `${fmtMW(u.mw)} MW`, u.zone && `${u.zone} zone`, u.county && `${u.county} county`].filter(Boolean) : [];
-  if (more.length) $("unit-meta").textContent += " · " + more.join(" · ");
+  if (more.length) $("unit-meta").insertAdjacentText("beforeend", " · " + more.join(" · "));
   const n = u?.dam_days, out = u?.out != null && n ? Math.round(u.out * n) : null;
   const dam = n ? (out === n ? ` It was on outage all day on every one of its ${n} days in the day-ahead (DAM) files${w ? ` from ${w[0]} to ${w[1]}` : ""}.`
     : out != null ? ` In the day-ahead (DAM) files${w ? ` from ${w[0]} to ${w[1]}` : ""} it was on outage all day on ${out} of its ${n} days.` : "")
