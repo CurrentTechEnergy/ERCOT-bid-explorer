@@ -3,7 +3,14 @@
   <title>LARDVFTN_G4: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4</id>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
+  <entry>
+    <title>LARDVFTN_G4: Outage started (2026-10-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-10-06/outage_start</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (7 days so far)</summary>
+  </entry>
   <entry>
     <title>LARDVFTN_G4: Day-ahead: priced out (2026-09-24)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
@@ -206,12 +213,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN#LARDVFTN/2024-05-03/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by CPS ENERGY, was ERCOT code YTALEN</summary>
-  </entry>
-  <entry>
-    <title>LARDVFTN: Decision maker or QSE changed (2021-06-02)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN#LARDVFTN/2021-06-02/control</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Scheduled by EDF NORTH AMERICA (SQ20), was ERCOT code QTWER9</summary>
   </entry>
 </feed>

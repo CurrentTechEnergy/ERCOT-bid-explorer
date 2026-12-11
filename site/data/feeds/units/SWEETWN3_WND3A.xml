@@ -3,7 +3,21 @@
   <title>SWEETWN3_WND3A: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3_WND3A"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3_WND3A</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
+  <entry>
+    <title>SWEETWN3_WND3A: Day-ahead: wind/solar floor changed (2026-10-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3_WND3A"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3_WND3A#SWEETWN3_WND3A/2026-10-06/dam_renew_floor</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Day-ahead floor changed: −$5 to $95/MWh</summary>
+  </entry>
+  <entry>
+    <title>SWEETWN3_WND3A: Day-ahead: wind/solar floor changed (2026-10-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3_WND3A"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3_WND3A#SWEETWN3_WND3A/2026-10-06/dam_renew_floor</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Day-ahead floor changed: −$5 to $95/MWh</summary>
+  </entry>
   <entry>
     <title>SWEETWN3: Wind/solar: short episode at a different floor (2026-09-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3"/>

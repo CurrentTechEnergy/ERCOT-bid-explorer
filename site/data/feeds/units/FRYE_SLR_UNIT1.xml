@@ -3,7 +3,14 @@
   <title>FRYE_SLR_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR_UNIT1</id>
-  <updated>2026-10-24T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
+  <entry>
+    <title>FRYE_SLR: Wind/solar: short episode at a different floor (2026-10-11)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR#FRYE_SLR/2026-10-11/renew_episode</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Short episode: floor −$51/MWh, briefly −$27/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>FRYE_SLR: Wind/solar: short episode at a different floor (2026-06-28)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR"/>
@@ -204,13 +211,6 @@
     <title>FRYE_SLR: Wind/solar: short episode at a different floor (2025-11-11)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR#FRYE_SLR/2025-11-11/renew_episode</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Short episode: floor −$51/MWh, briefly −$27/MWh, for 1 day</summary>
-  </entry>
-  <entry>
-    <title>FRYE_SLR: Wind/solar: short episode at a different floor (2025-11-09)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=FRYE_SLR#FRYE_SLR/2025-11-09/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$51/MWh, briefly −$27/MWh, for 1 day</summary>
   </entry>

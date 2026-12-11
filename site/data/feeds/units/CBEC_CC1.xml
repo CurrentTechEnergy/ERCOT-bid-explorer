@@ -3,7 +3,14 @@
   <title>CBEC_CC1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1</id>
-  <updated>2026-11-03T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
+  <entry>
+    <title>CBEC_CC1: Turn-off point moved (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1#CBEC_CC1/2026-10-01/turnoff/2</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Turn-off point (award every hour) in October: from never turning off to $6,742 per MW of minimum output</summary>
+  </entry>
   <entry>
     <title>CBEC_CC1: Turn-off point moved (2026-05-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
