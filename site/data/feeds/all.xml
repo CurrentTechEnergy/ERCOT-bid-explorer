@@ -5,6 +5,13 @@
   <id>https://ercotbids.currenttech.energy/</id>
   <updated>2026-12-14T00:00:00Z</updated>
   <entry>
+    <title>MCSES_UNIT8: Shut down after a long run (2026-10-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT8#MCSES_UNIT8/2026-10-15/shutdown_new</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>Shut down for 14 h after 70 days without a shutdown</summary>
+  </entry>
+  <entry>
     <title>REDGATE_AGR_D: Shut down despite a day-ahead award (2026-10-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D#REDGATE_AGR_D/2026-10-14/shutdown_award</id>
@@ -115,6 +122,13 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT5#MDANP_CT5/2026-10-10/shutdown_new</id>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>Shut down for 7 h after 47 days without a shutdown</summary>
+  </entry>
+  <entry>
+    <title>LHSES_UNIT2A: Day-ahead: priced out (2026-10-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT2A"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT2A#LHSES_UNIT2A/2026-10-10/dam_priced_out</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>Priced out of the day-ahead: minimum energy at $66/MWh against a usual $2/MWh, for 5 days</summary>
   </entry>
   <entry>
     <title>CHAMON_CTG_0301: Outage ended (2026-10-10)</title>
@@ -415,7 +429,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1#TGCCS_CC1/2026-10-01/turnoff/2</id>
     <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Turn-off point (award every hour) in October: from never turning off to $6,512 per MW of minimum output</summary>
+    <summary>Turn-off point (award every hour) in October: from never turning off to $6,319 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>STEAM_ENGINE_2: Shut down despite a day-ahead award (2026-10-01)</title>
@@ -513,14 +527,14 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT7"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MCSES_UNIT7#MCSES_UNIT7/2026-10-01/turnoff/0</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Turn-off point (no award) in October: $2,151 to $3,356 per MW of minimum output</summary>
+    <summary>Turn-off point (no award) in October: $2,151 to $3,294 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>LPCCS_CC1: Turn-off point moved (2026-10-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LPCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LPCCS_CC1#LPCCS_CC1/2026-10-01/turnoff/2</id>
     <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Turn-off point (award every hour) in October: from never turning off to $8,862 per MW of minimum output</summary>
+    <summary>Turn-off point (award every hour) in October: from never turning off to $8,793 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>LOSTPI_CC1: Turn-off point moved (2026-10-01)</title>
@@ -534,7 +548,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-10-01/turnoff/2</id>
     <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Turn-off point (award every hour) in October: from never turning off to $7,426 per MW of minimum output</summary>
+    <summary>Turn-off point (award every hour) in October: from never turning off to $7,464 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>FUNS_SLR_UNIT3: New unit (2026-10-01)</title>
@@ -562,7 +576,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1#CBEC_CC1/2026-10-01/turnoff/2</id>
     <updated>2026-12-11T00:00:00Z</updated>
-    <summary>Turn-off point (award every hour) in October: from never turning off to $6,742 per MW of minimum output</summary>
+    <summary>Turn-off point (award every hour) in October: from never turning off to $6,735 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>BRAUNIG_VHB6CT5: Shut down despite a day-ahead award (2026-10-01)</title>
@@ -1389,19 +1403,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1B#SKY1_SKY1B/2026-09-07/shutdown_award</id>
     <updated>2026-11-06T00:00:00Z</updated>
     <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>SKY1_SKY1A: Shut down despite a day-ahead award (2026-09-07)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1A"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1A#SKY1_SKY1A/2026-09-07/shutdown_award</id>
-    <updated>2026-11-06T00:00:00Z</updated>
-    <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>REDGATE_AGR_D: Shut down despite a day-ahead award (2026-09-07)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D#REDGATE_AGR_D/2026-09-07/shutdown_award</id>
-    <updated>2026-11-06T00:00:00Z</updated>
-    <summary>Shut down for 14 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
 </feed>
