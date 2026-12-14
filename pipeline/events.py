@@ -100,14 +100,15 @@ import datetime as dt
 import html
 import re
 from collections import defaultdict
+from urllib.parse import quote
 
 import numpy as np
 
 from . import private
-from .config import DATA_DIR, SITE_URL
+from .config import DATA_DIR, SITE_URL, TECH_LABELS
 from .forecast.context import BIN_LABELS, PRICE_BINS
 from .models.peaker_oi import node_prices
-from .groups import GROUPED_TECHS, GROUPS, assign_groups
+from .groups import GROUPED_TECHS, GROUPS, assign_groups, train_of
 from .entities import PATH as ENTITIES_PATH
 from .models.operator_informed import OUT_DIR as OPERATOR_DIR
 from .qse import PATH as QSE_PATH
@@ -190,6 +191,47 @@ KINDS = {
     **{f"dam_{k}": DAM_FEED.get(k, "Day-ahead: " + v[0].lower() + v[1:]) for k, v in DAM_KINDS.items()},
 }
 _SAFE = re.compile(r"[^A-Za-z0-9_.-]")
+PLANT_UNITS_SHOWN = 4   # a plant event's label lists this many of its units, then "and N more"
+
+
+def unit_url(unit: str) -> str:
+    """A unit's page on the site; a combined-cycle configuration opens its train."""
+    return f"{SITE_URL}unit.html?unit={quote(train_of(unit), safe='')}"
+
+
+def event_link(e: dict) -> str:
+    """Where an event points on the site, as the What's changing page (site/changes.js) links it.
+    A fleet-wide fuel shift ("fleet:<tech>") has no Unit page, so it opens What's changing on that
+    technology's fuel shifts, every date and minor ones included (the page's default 90-day,
+    notable-only view could hide it).  A plant event is keyed by the resource-name prefix
+    ("LGW"), which has no page either, so it opens its first unit's page."""
+    if e["kind"] == "fuel":
+        return f"{SITE_URL}changes.html#tech={quote(e['tech'], safe='')}&kind=fuel&span=all&show=all"
+    return unit_url((e.get("units") or [e["unit"]])[0])
+
+
+def event_label(e: dict, labels: dict | None = None) -> str:
+    """How an event's subject is named in text: "Gas steam fleet" for a fleet-wide fuel shift, a
+    unit's label (share_pages.unit_labels), or for a plant event the name its units share and their
+    codes: "Logans Gap Wind I (LGW_UNIT1, LGW_UNIT2)"."""
+    labels = labels or {}
+    u = e["unit"]
+    if e["kind"] == "fuel":
+        return f"{TECH_LABELS.get(e['tech'], e['tech'])} fleet"
+    units = e.get("units") or []
+    if u in labels or not units or units == [u]:
+        return labels.get(u, u)
+    # the words every unit's name starts with ("Logans Gap Wind I U1" and "... U2" share
+    # "Logans Gap Wind I"); a unit known only by its code leaves the plant's prefix
+    names = [labels[x].rsplit(" (", 1)[0].split() for x in units if x in labels and labels[x] != x]
+    common = []
+    for words in zip(*names) if names else ():
+        if len(set(words)) > 1:
+            break
+        common.append(words[0])
+    name = " ".join(common) or u
+    codes = ", ".join(units[:PLANT_UNITS_SHOWN]) + (f" and {len(units) - PLANT_UNITS_SHOWN} more" if len(units) > PLANT_UNITS_SHOWN else "")
+    return f"{name} ({codes})"
 
 
 def _an(n: float) -> str:
@@ -698,10 +740,12 @@ def _atom(title, link, entries):
              f"  <title>{html.escape(title)}</title>", f'  <link href="{html.escape(link)}"/>',
              f"  <id>{html.escape(link)}</id>", f"  <updated>{updated}</updated>"]
     for e in entries:
-        unit_link = f"{SITE_URL}unit.html?unit={e['unit']}"
-        lines += ["  <entry>", f"    <title>{html.escape(e['unit'] + ': ' + KINDS[e['kind']] + ' (' + e['date'] + ')')}</title>",
-                  f'    <link href="{html.escape(unit_link)}"/>',
-                  f"    <id>{html.escape(unit_link + '#' + e['id'].replace('|', '/'))}</id>",
+        # the id keeps its first form (a unit-page address, even for a fleet or plant key) so feed
+        # readers don't show old entries as new; the link is where the event opens on the site
+        old_link = f"{SITE_URL}unit.html?unit={e['unit']}"
+        lines += ["  <entry>", f"    <title>{html.escape(event_label(e) + ': ' + KINDS[e['kind']] + ' (' + e['date'] + ')')}</title>",
+                  f'    <link href="{html.escape(event_link(e))}"/>',
+                  f"    <id>{html.escape(old_link + '#' + e['id'].replace('|', '/'))}</id>",
                   f"    <updated>{e['seen']}T00:00:00Z</updated>",
                   f"    <summary>{html.escape(e['title'])}</summary>",
                   "  </entry>"]

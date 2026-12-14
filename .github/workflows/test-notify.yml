@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - pipeline/notify.py
+      - pipeline/events.py
       - pipeline/test_notify.py
       - .github/workflows/test-notify.yml
   workflow_dispatch:
