@@ -3,7 +3,7 @@
   <title>ERCOT bid explorer: unit changes</title>
   <link href="https://ercotbids.currenttech.energy/"/>
   <id>https://ercotbids.currenttech.energy/</id>
-  <updated>2026-12-13T00:00:00Z</updated>
+  <updated>2026-12-14T00:00:00Z</updated>
   <entry>
     <title>REDGATE_AGR_D: Shut down despite a day-ahead award (2026-10-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D"/>
@@ -124,6 +124,13 @@
     <summary>Back from a 58-day outage</summary>
   </entry>
   <entry>
+    <title>SJS_SJS_G1: Bidding approach shifted (2026-10-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G1#SJS_SJS_G1/2026-10-09/bidding</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>Running without an offer curve: 0% to 100% of the day</summary>
+  </entry>
+  <entry>
     <title>PEARSAL2_AGR_D: Shut down despite a day-ahead award (2026-10-09)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_D"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_D#PEARSAL2_AGR_D/2026-10-09/shutdown_award</id>
@@ -136,13 +143,6 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_A#PEARSAL2_AGR_A/2026-10-09/shutdown_award</id>
     <updated>2026-12-08T00:00:00Z</updated>
     <summary>Shut down for 4 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>SJS_SJS_G1: Bidding approach shifted (2026-10-08)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G1#SJS_SJS_G1/2026-10-08/bidding</id>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Running without an offer curve: 0% to 100% of the day</summary>
   </entry>
   <entry>
     <title>REDGATE_AGR_D: Shut down despite a day-ahead award (2026-10-08)</title>
@@ -355,6 +355,13 @@
     <summary>Back from a 62-day outage</summary>
   </entry>
   <entry>
+    <title>SJS_SJS_G1: Bidding approach shifted (2026-10-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G1#SJS_SJS_G1/2026-10-02/bidding</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>Running without an offer curve: 100% to 0% of the day</summary>
+  </entry>
+  <entry>
     <title>PEARSAL2_AGR_D: Shut down despite a day-ahead award (2026-10-02)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_D"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_D#PEARSAL2_AGR_D/2026-10-02/shutdown_award</id>
@@ -437,13 +444,6 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1A#SKY1_SKY1A/2026-10-01/shutdown_award</id>
     <updated>2026-11-30T00:00:00Z</updated>
     <summary>Shut down for 3 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>SJS_SJS_G1: Bidding approach shifted (2026-10-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G1#SJS_SJS_G1/2026-10-01/bidding</id>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Running without an offer curve: 100% to 0% of the day</summary>
   </entry>
   <entry>
     <title>RAMBLER: Wind/solar: offer floor changed (2026-10-01)</title>
@@ -789,6 +789,13 @@
     <summary>Shut down for 7 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
+    <title>DCSES_CT10: Bidding approach shifted (2026-09-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=DCSES_CT10"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=DCSES_CT10#DCSES_CT10/2026-09-24/bidding</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>Offer price vs peer median: $21 to $132/MWh</summary>
+  </entry>
+  <entry>
     <title>STAGHORN_UNIT1: Outage ended (2026-09-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=STAGHORN_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STAGHORN_UNIT1#STAGHORN_UNIT1/2026-09-23/outage_end</id>
@@ -850,13 +857,6 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_A#PEARSAL2_AGR_A/2026-09-22/shutdown_award</id>
     <updated>2026-11-21T00:00:00Z</updated>
     <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>DCSES_CT10: Bidding approach shifted (2026-09-22)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=DCSES_CT10"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=DCSES_CT10#DCSES_CT10/2026-09-22/bidding</id>
-    <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Offer price vs peer median: $21 to $61/MWh</summary>
   </entry>
   <entry>
     <title>TIMPP_AGR8: Shut down despite a day-ahead award (2026-09-21)</title>
@@ -1157,7 +1157,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1#WHCCS_CC1/2026-09-13/outage_start</id>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (32 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (33 days so far)</summary>
   </entry>
   <entry>
     <title>GIDEON_GIDEONG2: Shut down after a long run (2026-09-13)</title>
@@ -1342,6 +1342,13 @@
     <summary>Offer price vs peer median: −$14 to $7/MWh</summary>
   </entry>
   <entry>
+    <title>CASL_GAP_ESR1: Battery size changed (2026-09-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CASL_GAP_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=CASL_GAP_ESR1#CASL_GAP_ESR1/2026-09-09/battery_size</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>Maximum state of charge 9 to 20 MWh</summary>
+  </entry>
+  <entry>
     <title>BRAUNIG_VHB6CT7: Outage ended (2026-09-09)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT7"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT7#BRAUNIG_VHB6CT7/2026-09-09/outage_end</id>
@@ -1375,13 +1382,6 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2#GRSES_UNIT2/2026-09-08/bidding</id>
     <updated>2026-11-17T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$4 to $46/MWh</summary>
-  </entry>
-  <entry>
-    <title>CASL_GAP_ESR1: Battery size changed (2026-09-08)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CASL_GAP_ESR1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=CASL_GAP_ESR1#CASL_GAP_ESR1/2026-09-08/battery_size</id>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Maximum state of charge 9 to 20 MWh</summary>
   </entry>
   <entry>
     <title>SKY1_SKY1B: Shut down despite a day-ahead award (2026-09-07)</title>

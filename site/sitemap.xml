@@ -143,6 +143,7 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/BIG_STAR_UNIT1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/BIG_STAR_UNIT2</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/BIRD_BES_ESR1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/BKBN_ESR_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/BKSL_ESS_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/BLACKJAK_UNIT1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/BLACKJAK_UNIT2</loc></url>
@@ -1281,6 +1282,7 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/TC_TCHP1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/TDWLPR_1_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/TDWLPR_1_ESR2</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/TDWLPR_1_ESR3</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/TEN_CC1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/TGCCS_CC1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/TGS_GT01</loc></url>
