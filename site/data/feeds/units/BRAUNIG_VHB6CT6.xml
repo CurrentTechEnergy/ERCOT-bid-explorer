@@ -3,7 +3,7 @@
   <title>BRAUNIG_VHB6CT6: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT6"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT6</id>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
   <entry>
     <title>BRAUNIG_VHB6CT6: Outage ended (2026-10-13)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT6"/>
@@ -24,6 +24,20 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT6#BRAUNIG_VHB6CT6/2026-10-02/shutdown_award</id>
     <updated>2026-12-01T00:00:00Z</updated>
     <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
+  </entry>
+  <entry>
+    <title>BRAUNIG_VHB6CT6: Day-ahead: minimum-energy offer stepped (2026-10-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT6"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT6#BRAUNIG_VHB6CT6/2026-10-02/dam_mingen_step</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $31 to $39/MWh (offer minus fuel cost: −$4 to $6/MWh)</summary>
+  </entry>
+  <entry>
+    <title>BRAUNIG_VHB6CT6: Day-ahead: minimum-energy offer stepped (2026-10-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT6"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=BRAUNIG_VHB6CT6#BRAUNIG_VHB6CT6/2026-10-02/dam_mingen_step</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $31 to $39/MWh (offer minus fuel cost: −$4 to $6/MWh)</summary>
   </entry>
   <entry>
     <title>BRAUNIG_VHB6: Day-ahead: minimum-energy offer stepped (2026-08-01)</title>

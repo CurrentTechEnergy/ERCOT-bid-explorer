@@ -3,7 +3,14 @@
   <title>HAYSEN_HAYSENG3: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3</id>
-  <updated>2026-11-05T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
+  <entry>
+    <title>HAYSEN_HAYSENG3: Shut down after a long run (2026-10-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3#HAYSEN_HAYSENG3/2026-10-16/shutdown_new</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Shut down for 14 h after 128 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>HAYSEN_HAYSENG3: Day-ahead: minimum-energy offer stepped (2026-07-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3"/>

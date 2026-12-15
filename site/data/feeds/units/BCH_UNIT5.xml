@@ -3,7 +3,14 @@
   <title>BCH_UNIT5: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT5"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT5</id>
-  <updated>2026-10-24T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
+  <entry>
+    <title>BCH_UNIT5: Outage started (2026-10-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT5"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT5#BCH_UNIT5/2026-10-09/outage_start</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (8 days so far)</summary>
+  </entry>
   <entry>
     <title>BCH_UNIT5: Outage ended (2026-04-07)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT5"/>
