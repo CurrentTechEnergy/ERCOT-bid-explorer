@@ -3,7 +3,14 @@
   <title>THREEW_S: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
+  <entry>
+    <title>THREEW_S: Wind/solar: short episode at a different floor (2026-10-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S#THREEW_S/2026-10-16/renew_episode</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Short episode: floor −$7/MWh, briefly −$12/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>THREEW_S: Wind/solar: offer floor changed (2026-08-12)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S"/>

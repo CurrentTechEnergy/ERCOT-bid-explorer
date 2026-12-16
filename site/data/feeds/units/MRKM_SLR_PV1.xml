@@ -3,7 +3,14 @@
   <title>MRKM_SLR_PV1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MRKM_SLR_PV1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MRKM_SLR_PV1</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
+  <entry>
+    <title>MRKM_SLR: Wind/solar: short episode at a different floor (2026-10-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MRKM_SLR"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MRKM_SLR#MRKM_SLR/2026-10-16/renew_episode</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Short episode: floor −$12/MWh, briefly −$33/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>MRKM_SLR: Wind/solar: short episode at a different floor (2026-04-08)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MRKM_SLR"/>

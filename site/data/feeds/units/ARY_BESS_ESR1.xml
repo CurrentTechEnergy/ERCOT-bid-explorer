@@ -3,13 +3,13 @@
   <title>ARY_BESS_ESR1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=ARY_BESS_ESR1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ARY_BESS_ESR1</id>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <entry>
-    <title>ARY_BESS_ESR1: Battery size changed (2026-09-07)</title>
+    <title>ARY_BESS_ESR1: Battery size changed (2026-09-11)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=ARY_BESS_ESR1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=ARY_BESS_ESR1#ARY_BESS_ESR1/2026-09-07/battery_size</id>
-    <updated>2026-12-12T00:00:00Z</updated>
-    <summary>Maximum state of charge 140 to 171 MWh</summary>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=ARY_BESS_ESR1#ARY_BESS_ESR1/2026-09-11/battery_size</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Maximum state of charge 142 to 176 MWh</summary>
   </entry>
   <entry>
     <title>ARY_BESS_ESR1: New battery (2026-06-29)</title>
