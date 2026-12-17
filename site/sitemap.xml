@@ -294,6 +294,7 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/CITYVICT_CTG02</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/CLO_ESR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/CLO_ESR2</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/CLO_ESR3</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/CMPD_SLR_SOLAR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/CMPD_SLR_SOLAR2</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/CMPD_SLR_SOLAR3</loc></url>
@@ -403,6 +404,8 @@
   <url><loc>https://ercotbids.currenttech.energy/unit/DOWGEN_DOW_ST84</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/DOWGEN_DOW_ST95</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/DPCRK_ESR1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/DRAK_ESS_ESR1</loc></url>
+  <url><loc>https://ercotbids.currenttech.energy/unit/DRAK_ESS_ESR2</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/DRCK_SLR_SOLAR1</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/DSKYWND1_UNIT_1A</loc></url>
   <url><loc>https://ercotbids.currenttech.energy/unit/DSKYWND1_UNIT_1B</loc></url>

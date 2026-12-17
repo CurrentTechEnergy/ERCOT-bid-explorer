@@ -3,7 +3,14 @@
   <title>ROW_UNIT2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROW_UNIT2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ROW_UNIT2</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
+  <entry>
+    <title>ROW: Wind/solar: offer started moving within the day (2026-10-07)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROW"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=ROW#ROW/2026-10-07/renew_moving_on</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Started moving within the day: was a floor of −$2/MWh</summary>
+  </entry>
   <entry>
     <title>ROW: Wind/solar: offer stopped moving within the day (2026-09-26)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROW"/>
@@ -206,12 +213,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ROW#ROW/2024-07-10/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to −$54/MWh</summary>
-  </entry>
-  <entry>
-    <title>ROW: Wind/solar: offer floor changed (2024-04-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROW"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=ROW#ROW/2024-04-19/renew_floor_new</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Floor moved: −$18/MWh to −$2/MWh</summary>
   </entry>
 </feed>

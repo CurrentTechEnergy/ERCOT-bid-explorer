@@ -3,7 +3,14 @@
   <title>GREASWOD: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=GREASWOD"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=GREASWOD</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
+  <entry>
+    <title>GREASWOD: Wind/solar: offer floor changed (2026-10-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GREASWOD"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=GREASWOD#GREASWOD/2026-10-10/renew_floor_new</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Floor moved: −$1/MWh to −$3/MWh</summary>
+  </entry>
   <entry>
     <title>GREASWOD: Wind/solar: offer floor changed (2026-08-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GREASWOD"/>

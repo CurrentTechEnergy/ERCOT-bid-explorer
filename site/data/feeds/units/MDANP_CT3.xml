@@ -3,13 +3,27 @@
   <title>MDANP_CT3: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3</id>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
   <entry>
     <title>MDANP_CT3: Shut down after a long run (2026-10-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3#MDANP_CT3/2026-10-16/shutdown_new</id>
     <updated>2026-12-15T00:00:00Z</updated>
     <summary>Shut down for 40 h after 34 days without a shutdown</summary>
+  </entry>
+  <entry>
+    <title>MDANP_CT3: Day-ahead: priced out (2026-10-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3#MDANP_CT3/2026-10-16/dam_priced_out</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Priced out of the day-ahead: minimum energy at $26/MWh against a usual $16/MWh, for 2 days</summary>
+  </entry>
+  <entry>
+    <title>MDANP_CT3: Day-ahead: priced out (2026-10-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3#MDANP_CT3/2026-10-16/dam_priced_out</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Priced out of the day-ahead: minimum energy at $26/MWh against a usual $16/MWh, for 2 days</summary>
   </entry>
   <entry>
     <title>MDANP_CT3: Shut down after a long run (2026-09-12)</title>
@@ -199,19 +213,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3#MDANP_CT3/2025-12-19/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $23 to $32/MWh (offer minus fuel cost: −$4 to $9/MWh)</summary>
-  </entry>
-  <entry>
-    <title>MDANP_CT3: Day-ahead: minimum-energy offer stepped (2025-12-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3#MDANP_CT3/2025-12-19/dam_mingen_step</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Minimum-energy offer stepped: $23 to $32/MWh (offer minus fuel cost: −$4 to $9/MWh)</summary>
-  </entry>
-  <entry>
-    <title>MDANP_CT3: Day-ahead: priced out (2025-12-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT3#MDANP_CT3/2025-12-10/dam_priced_out</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Priced out of the day-ahead: minimum energy at $38/MWh against a usual $16/MWh, for 3 days</summary>
   </entry>
 </feed>

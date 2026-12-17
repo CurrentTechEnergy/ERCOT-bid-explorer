@@ -3,7 +3,21 @@
   <title>TXCTY_CC1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=TXCTY_CC1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=TXCTY_CC1</id>
-  <updated>2026-10-24T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
+  <entry>
+    <title>TXCTY_CC1: Day-ahead: start-up cost changed (2026-10-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TXCTY_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=TXCTY_CC1#TXCTY_CC1/2026-10-10/dam_start_change</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Start-up cost changed: hot start $1,453 to $13,620</summary>
+  </entry>
+  <entry>
+    <title>TXCTY_CC1: Day-ahead: minimum-energy offer stepped (2026-10-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TXCTY_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=TXCTY_CC1#TXCTY_CC1/2026-10-10/dam_mingen_step</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $20 to $7/MWh (offer minus fuel cost: $9 to −$8/MWh)</summary>
+  </entry>
   <entry>
     <title>TXCTY_CC1: Day-ahead: start-up cost changed (2026-06-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=TXCTY_CC1"/>
