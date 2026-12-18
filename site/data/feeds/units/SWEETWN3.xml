@@ -3,7 +3,14 @@
   <title>SWEETWN3: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
+  <entry>
+    <title>SWEETWN3: Wind/solar: offer floor changed (2026-10-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3#SWEETWN3/2026-10-14/renew_floor_new</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Floor moved: −$37/MWh to −$35/MWh</summary>
+  </entry>
   <entry>
     <title>SWEETWN3: Wind/solar: short episode at a different floor (2026-09-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWN3"/>
