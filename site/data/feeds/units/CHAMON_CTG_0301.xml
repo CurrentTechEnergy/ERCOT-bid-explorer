@@ -3,7 +3,14 @@
   <title>CHAMON_CTG_0301: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CTG_0301"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CTG_0301</id>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <title>CHAMON_CTG_0301: Outage started (2026-10-13)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CTG_0301"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CTG_0301#CHAMON_CTG_0301/2026-10-13/outage_start</id>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (7 days so far)</summary>
+  </entry>
   <entry>
     <title>CHAMON_CTG_0301: Outage ended (2026-10-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CHAMON_CTG_0301"/>

@@ -3,7 +3,14 @@
   <title>PRO_UNIT5: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=PRO_UNIT5"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=PRO_UNIT5</id>
-  <updated>2026-11-21T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <title>PRO_UNIT5: Peaker: running at a new real-time price (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PRO_UNIT5"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=PRO_UNIT5#PRO_UNIT5/2026-10-01/rt_price</id>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Online 12% of its available hours at $50–$100/MWh real-time at its node in October, down from 69%</summary>
+  </entry>
   <entry>
     <title>PRO: Day-ahead: priced out (2026-09-20)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=PRO"/>

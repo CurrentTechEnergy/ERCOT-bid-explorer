@@ -3,13 +3,20 @@
   <title>NCARBIDE_NCARBIG3: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG3"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG3</id>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
   <entry>
     <title>NCARBIDE_NCARBIG3: Outage started (2026-10-11)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG3#NCARBIDE_NCARBIG3/2026-10-11/outage_start</id>
     <updated>2026-12-17T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (8 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (9 days so far)</summary>
+  </entry>
+  <entry>
+    <title>NCARBIDE_NCARBIG3: Peaker: running at a new real-time price (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG3#NCARBIDE_NCARBIG3/2026-10-01/rt_price</id>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Online 94% of its available hours at $15–$25/MWh real-time at its node in October, up from 4%</summary>
   </entry>
   <entry>
     <title>NCARBIDE_NCARBIG3: How often it turns off changed (2026-08-01)</title>

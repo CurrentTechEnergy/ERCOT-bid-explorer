@@ -3,7 +3,14 @@
   <title>JAD_UNIT7: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT7"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT7</id>
-  <updated>2026-11-25T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <title>JAD_UNIT7: Peaker: running at a new real-time price (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT7"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT7#JAD_UNIT7/2026-10-01/rt_price</id>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Online 52% of its available hours at $35–$50/MWh real-time at its node in October, up from 19%</summary>
+  </entry>
   <entry>
     <title>JAD_UNIT7: Day-ahead: minimum-energy offer stepped (2026-09-20)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT7"/>
