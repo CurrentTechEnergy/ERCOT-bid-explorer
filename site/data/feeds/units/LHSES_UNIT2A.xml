@@ -47,13 +47,6 @@
     <summary>Minimum-energy offer stepped: $62 to $0/MWh (offer minus fuel cost: $28 to −$33/MWh)</summary>
   </entry>
   <entry>
-    <title>LHSES_UNIT2A: Turn-off point moved (2026-10-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT2A"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT2A#LHSES_UNIT2A/2026-10-01/turnoff/1</id>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <summary>Turn-off point (award some hours) in October: −$195 to −$27 per MW of minimum output</summary>
-  </entry>
-  <entry>
     <title>LHSES_UNIT2A: Day-ahead: priced out (2026-09-29)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT2A"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT2A#LHSES_UNIT2A/2026-09-29/dam_priced_out</id>

@@ -3,7 +3,21 @@
   <title>JAD_UNIT5: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT5"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT5</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
+  <entry>
+    <title>JAD_UNIT5: Outage ended (2026-10-21)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT5"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT5#JAD_UNIT5/2026-10-21/outage_end</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Back from a 7-day outage</summary>
+  </entry>
+  <entry>
+    <title>JAD_UNIT5: Outage started (2026-10-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT5"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT5#JAD_UNIT5/2026-10-14/outage_start</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Outage began, lasting 7 days</summary>
+  </entry>
   <entry>
     <title>JAD: Day-ahead: minimum-energy offer stepped (2026-03-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
