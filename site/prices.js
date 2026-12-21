@@ -4,7 +4,7 @@
    reads and draws what the file holds. */
 const { tryJSON, showTip, hideTip, setCSV, css, esc, readHash, writeHash } = window.CX;
 const $ = (id) => document.getElementById(id);
-const S = { P: null, C: null, mkt: "rt", hub: "HB_HUBAVG", unit: "usd", zoom: "all", hod: "hod_p50", on: new Set() };
+const S = { P: null, C: null, mkt: "rt", hub: "HB_HUBAVG", unit: "usd", zoom: "all", hod: "hod_p50", rent: "all", rentM: "all", on: new Set() };
 const MIN_CHEAP = 15;      // a ride-through month needs this many cheap hours for a dot
 
 const years = () => S.P.years;
@@ -323,8 +323,55 @@ function drawCap() {
     "The cap's $2,000 low level applies only after generators' peaker net margin passes its yearly threshold, which has not happened since the cap moved to $5,000.";
 }
 
+// ==== Costliest transmission constraints =====================================================
+const RENT_N = 15, RENT_MISSING = 0.05;      // the panel waits until this share of its days or fewer is still to be read
+const monName = (k) => d3.timeFormat("%b %Y")(new Date(k + "-15T12:00:00"));
+const usdM = (v) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${d3.format(",.0f")(v / 1e3)}k`);
+function drawRent() {
+  const F = S.R, el = $("rent");
+  $("rent-panel").hidden = !F || F.missing > RENT_MISSING * (F.days + F.missing);
+  if ($("rent-panel").hidden) return;
+  const cheapOnly = S.rent === "cheap", inM = (k) => S.rentM === "all" || k === S.rentM, by = new Map();
+  F.rows.forEach(([k, c, rc, ro, hc, ho]) => {
+    if (!inM(k)) return;
+    const [name, a, b, kv] = F.constraints[c];
+    if (!by.has(c)) by.set(c, { name, ends: a ? `${a === b ? a : `${a}\u2013${b}`}${kv > 1 ? `, ${kv} kV` : ""}` : "area limit", rc: 0, ro: 0, hc: 0, ho: 0 });
+    const r = by.get(c); r.rc += rc; r.ro += ro; r.hc += hc; r.ho += ho;
+  });
+  const all = [...by.values()], tc = d3.sum(all, (r) => r.rc), to = d3.sum(all, (r) => r.ro);
+  const hc = d3.sum(F.hours, (r) => (inM(r[0]) ? r[1] : 0)), ho = d3.sum(F.hours, (r) => (inM(r[0]) ? r[2] : 0));
+  const total = (r) => r.rc + r.ro, key = (r) => (cheapOnly ? r.rc : total(r)), rows = all.filter((r) => key(r) > 0).sort((a, b) => key(b) - key(a)).slice(0, RENT_N);
+  const lim = `$${F.cheap}`, parts = [{ k: "rc", c: "--c1", n: `Hub average ${lim}/MWh or less` }, { k: "ro", c: "--c-other", n: `Hub average above ${lim}/MWh` }];
+  const dF = (d) => d3.timeFormat("%b %-d, %Y")(new Date(d + "T12:00:00")), pct = d3.format(".0%"), top = rows[0];
+  $("rent-note").textContent = `Where congestion cost the most in real time, ${S.rentM === "all" ? `${dF(F.from)} to ${dF(F.through)}` : monName(S.rentM)}, and whether power was cheap at the time. ` +
+    (tc + to > 0 ? `Hours with the real-time Hub average at ${lim}/MWh or less were ${pct(hc / (hc + ho))} of hours and ${pct(tc / (tc + to))} of the ${usdM(tc + to)} total. ` : "") +
+    (top ? `${top.name} (${top.ends}) cost the most${cheapOnly ? " in cheap hours" : ""}, ${usdM(key(top))}. ` : "") +
+    `The constraint data starts ${dF(F.from)}, and the controls at the top of the page do not apply here.`;
+  $("rent-legend").innerHTML = parts.map((p) => `<span><span class="sw" style="background:var(${p.c})"></span>${p.n}</span>`).join("");
+  if (!rows.length) { el.innerHTML = `<p class="empty">No congestion ${cheapOnly ? "in cheap hours " : ""}in this period.</p>`; return; }
+  // names sit left of the bars, or above them on a phone
+  const W = width(el), narrow = W < 620, rh = narrow ? 40 : 26, m = { l: narrow ? 0 : 290, r: cheapOnly ? 118 : 64, t: 4, b: 24 }, { g, w, h } = frame(el, W, rows.length * rh + m.t + m.b, m);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, total)]).nice(5).range([0, w]);
+  g.append("g").attr("class", "gridline").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).ticks(narrow ? 3 : 5).tickSize(-h).tickFormat(""));
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).ticks(narrow ? 3 : 5).tickFormat((v) => (v ? usdM(v).replace(".0M", "M") : "$0")).tickSizeOuter(0));
+  rows.forEach((r, i) => {
+    const top = i * rh, by0 = top + (narrow ? 19 : 4), bh = narrow ? 15 : 18;
+    const t = g.append("text").attr("class", "axis-title").attr("x", narrow ? 0 : -10).attr("y", narrow ? top + 13 : top + 17).attr("text-anchor", narrow ? "start" : "end").style("fill", css("--ink"));
+    t.append("tspan").text(r.name); t.append("tspan").style("fill", css("--muted")).text(` ${r.ends}`);
+    let x0 = 0;
+    parts.forEach((p) => { const wd = x(x0 + r[p.k]) - x(x0); if (wd > 0) g.append("rect").attr("x", x(x0)).attr("y", by0).attr("width", wd > 2 ? wd - 1 : wd).attr("height", bh).attr("fill", css(p.c)); x0 += r[p.k]; });
+    g.append("text").attr("class", "axis-title").attr("x", x(total(r)) + 6).attr("y", by0 + bh / 2 + 4).text(cheapOnly ? `${usdM(r.rc)} of ${usdM(total(r))}` : usdM(total(r)));
+    g.append("rect").attr("x", -m.l).attr("y", top).attr("width", W).attr("height", rh).attr("fill", "transparent")
+      .on("pointermove", (ev) => showTip(ev, `<h4>${esc(r.name)}</h4>${esc(r.ends)}` + tipRows([[css("--c1"), `Rent, hub ${lim} or less`, usdM(r.rc)], [css("--c-other"), `Rent, hub above ${lim}`, usdM(r.ro)],
+        [null, "Share of its rent in cheap hours", pct(r.rc / (r.rc + r.ro))], [null, "Cheap hours it was binding", `${d3.format(",")(r.hc)} of ${d3.format(",")(hc)}`], [null, "Other hours it was binding", `${d3.format(",")(r.ho)} of ${d3.format(",")(ho)}`]])))
+      .on("pointerleave", hideTip);
+  });
+  setCSV(el, ["constraint", "between", "rent_usd_hub_cheap", "rent_usd_hub_other", "hours_binding_hub_cheap", "hours_binding_hub_other"],
+    all.sort((a, b) => key(b) - key(a)).map((r) => [r.name, r.ends, r.rc, r.ro, r.hc, r.ho]), "Costliest transmission constraints");
+}
+
 // ==== controls ===============================================================================
-function drawAll() { drawPDC(); drawTails(); drawCap(); drawRide(); drawSpread(); drawHOD(); drawTable(); }
+function drawAll() { drawPDC(); drawTails(); drawCap(); drawRide(); drawSpread(); drawHOD(); drawRent(); drawTable(); }
 function seg(id, key, after) {
   const el = $(id);
   const mark = () => el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === S[key])));
@@ -344,7 +391,11 @@ const save = () => writeHash({ m: S.mkt, h: S.hub, u: S.unit });
   S.corrected = { rt: rtFixed, da: daFixed };
   if (!P) { $("status").textContent = "Price data is not available yet."; return; }
   S.P = P;
-  S.C = await tryJSON("data/price_cap.json.gz");
+  [S.C, S.R] = await Promise.all([tryJSON("data/price_cap.json.gz"), tryJSON("data/rent_rank.json.gz")]);
+  if (S.R) {
+    $("c-rent-m").innerHTML = `<option value="all">All months</option>` + S.R.hours.map((r) => r[0]).reverse().map((k) => `<option value="${k}">${monName(k)}</option>`).join("");
+    $("c-rent-m").addEventListener("change", (e) => { S.rentM = e.target.value; drawRent(); });
+  }
   const v = readHash() || {};
   if (["rt", "da"].includes(v.m)) S.mkt = v.m;
   if (P.hubs.includes(v.h)) S.hub = v.h;
@@ -362,7 +413,7 @@ const save = () => writeHash({ m: S.mkt, h: S.hub, u: S.unit });
   });
   const part = years().filter(partYear);
   if (part.length) yb.insertAdjacentHTML("beforeend", `<span class="yrs-note">* ${part.map((y) => esc(yrLabel(y))).join(", ")}</span>`);
-  seg("c-mkt", "mkt"); seg("c-unit", "unit"); seg("c-zoom", "zoom", drawPDC); seg("c-hod", "hod", drawHOD);
+  seg("c-mkt", "mkt"); seg("c-unit", "unit"); seg("c-zoom", "zoom", drawPDC); seg("c-hod", "hod", drawHOD); seg("c-rent", "rent", drawRent);
   // the table's footnote marks: the same note as a tooltip on hover, tap or focus
   const fnTip = (ev) => { const f = ev.target.closest?.(".fn"); if (f) showTip(ev.clientX != null ? ev : { clientX: f.getBoundingClientRect().right, clientY: f.getBoundingClientRect().bottom }, esc(f.dataset.tip)); };
   ["tbl", "cap-tbl"].forEach((id) => {

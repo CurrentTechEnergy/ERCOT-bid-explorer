@@ -586,6 +586,32 @@ def _shadow_checks(day):
         day.add("shadow", "warning" if bad else "ok", f"{len(bad)} problem(s), e.g. {bad[:4]}" if bad else f"{n} days")
 
 
+def _rent_rank_checks(day):
+    """Prices "Costliest transmission constraints" (pipeline/rent_rank.py): each month's rent the
+    same as the constraint month's, hours adding up, and a hub price for nearly every hour."""
+    from .rent_rank import PATH as RR_PATH
+    from .shadow import COLUMNS, DIR as SHADOW_DIR
+    f = read_json_gz(RR_PATH, default=None)
+    if f is None:
+        return
+    bad, ir = [], COLUMNS.index("rent")
+    hours = {m: (a, b) for m, a, b in f["hours"]}
+    for m, (a, b) in hours.items():
+        s = read_json_gz(SHADOW_DIR / f"{m}.json.gz", default=None) or {"rows": []}
+        full = set(s.get("full", []))
+        rows = [r for r in f["rows"] if r[0] == m]
+        want, got = sum(max(r[ir] or 0, 0) for r in s["rows"] if r[0] in full), sum(r[2] + r[3] for r in rows)
+        if abs(got - want) > max(1000, 1e-4 * want):
+            bad.append(f"{m}: rent ${got / 1e6:.2f}M, constraint file ${want / 1e6:.2f}M")
+        if a + b != 24 * len(full):
+            bad.append(f"{m}: {a + b} hours for {len(full)} days")
+        if any(r[4] > a or r[5] > b for r in rows):
+            bad.append(f"{m}: a constraint with more hours than the month")
+    if f["unpriced"] > 0.02 * 24 * f["days"]:
+        bad.append(f"{f['unpriced']} hours without a hub price")
+    day.add("rent_rank", "warning" if bad else "ok", f"{len(bad)} problem(s), e.g. {bad[:4]}" if bad else f"{f['from']} to {f['through']}, {f['days']} days")
+
+
 def _da_sold_checks(day):
     """Day-ahead offers "How the output was sold: day-ahead or real time" (pipeline/da_sold.py): known ways,
     bands and technologies, hours ending 1 to 24, no negative MW, a band's hours never more than all
@@ -834,6 +860,7 @@ def check_files(index):
     _lsl_floor_checks(day)
     _commit_mix_checks(day)
     _da_sold_checks(day)
+    _rent_rank_checks(day)
     _shadow_checks(day)
     _wear_checks(day)
     ui = read_json_gz(UNIT_INDEX_PATH, default=None)
