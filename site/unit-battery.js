@@ -1,5 +1,6 @@
 /* Unit page, batteries: one day by hour (base point against the day-ahead award, state of charge,
-   offer prices against the day-ahead price at its node) from data/storage/<date>.json.gz, and its
+   offer prices, real-time and from its day-ahead curve, against the day-ahead price at its node)
+   from data/storage/<date>.json.gz, and its
    history across days from data/storage/units.json.gz (pipeline/storage.py) and against a perfect
    battery from data/storage/bench_units.json.gz (pipeline/battery_bench.py). Shown only for
    storage; redraws on unit.js's "unitchange" event. */
@@ -98,6 +99,8 @@ async function drawDay(name) {
     { label: "Charging stops", color: "--c1", values: u.chg0 },
     { label: "Discharge starts", color: "--c7", values: u.dis0 },
     { label: "Half the discharge", color: "--c7", dash: "5 3", values: u.dis50 },
+    { label: "Day-ahead curve: charging stops", color: "--c1", dash: "1 3", width: 2.5, faint: true, values: u.da_chg0 },
+    { label: "Day-ahead curve: discharge starts", color: "--c7", dash: "1 3", width: 2.5, faint: true, values: u.da_dis0 },
     { label: "Day-ahead price at its node", color: "--c-other", width: 1.5, values: u.spp },
   ].filter((s) => s.values);
   legend($("batt-offer-legend"), offers);
