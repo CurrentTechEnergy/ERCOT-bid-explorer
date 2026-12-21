@@ -61,6 +61,13 @@ FILES_PER_DAY = 23          # hourly files a finished day has at least (23 on th
 BACKFILL_FROM = dt.date(2025, 11, 30)     # the first 60-day day on the site
 KEY = ["name", "cont", "frm", "to"]
 EMPTY_ZIP = b"PK\x05\x06" + bytes(18)       # a posting day without files
+# real-time congestion rent by month, $ million, that validate.py checks whole months against: the
+# market monitor's monthly report (Potomac Economics, November 2026), except June, which is from
+# ERCOT's congestion report because the monitor's figure (130.16) looks incomplete
+PUBLISHED_RENT = {
+    "2026-01": 224.98, "2026-02": 85.41, "2026-03": 219.53, "2026-04": 321.71, "2026-05": 153.28, "2026-06": 182.20,
+    "2026-07": 145.43, "2026-08": 200.98, "2026-09": 235.82, "2026-10": 197.95, "2026-11": 186.78,
+}
 COLUMNS = ["date", "he", "c", "sp", "sp_max", "runs", "limit", "viol", "flow", "rent"]
 
 

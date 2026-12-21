@@ -262,6 +262,8 @@ details.dl > summary:hover { color: var(--ink); border-color: var(--muted); }
 @media (max-width: 900px) { .headline { grid-template-columns: 1fr; } }
 .headline.headline-solo { grid-template-columns: minmax(0, 1fr); }
 #actual-panel .sparkwrap { margin-bottom: 14px; }
+#rent-panel { border-bottom: 1px solid var(--line); margin-bottom: 18px; padding-bottom: 14px; }
+#rent-legend { margin: 8px 0; }
 .lede { font: 600 28px/1.15 var(--font-head); letter-spacing: 0.005em; margin: 0; text-wrap: balance; }
 .lede .lvl { display: inline-block; padding: 0 10px; border-radius: 6px; color: #fff; }
 .lede-sub { margin: 6px 0 0; color: var(--ink-2); max-width: 62ch; }
