@@ -37,6 +37,9 @@ consistency:
   wear              run hours and starts by year (pipeline/wear.py), checked once per run under
                     the pseudo-day "events": hours add up, starts split into hot, intermediate
                     and cold
+  shadow            constraint months (pipeline/shadow.py), checked once per run under the
+                    pseudo-day "events" (warning): hours and runs in range, flow and rent on every
+                    row, no negative rent, and at least one area limit in every month
   unit_curves       thermal offer curves by hour (pipeline/unit_curves.py): every hourly index
                     points at a stored curve, each curve's prices and MW never fall, and the
                     unit-hours with a curve file entry are the thermal unit-hours online in the
@@ -552,6 +555,30 @@ def _commit_mix_checks(day):
             f"{len(bad)} problem(s), e.g. {bad[:4]}" if bad else f"{f.get('from')} to {f.get('through')}")
 
 
+def _shadow_checks(day):
+    """Constraint months (pipeline/shadow.py), days read with area limits: hours ending 1 to 24, no
+    negative rent, runs an hour in range, flow and rent on every row, and at least one area limit
+    in every month (they have blank stations, and were once dropped for it)."""
+    from .shadow import COLUMNS, DIR as SHADOW_DIR
+    bad, n = [], 0
+    for p in sorted(SHADOW_DIR.glob("*.json.gz")):
+        f = read_json_gz(p)
+        full = set(f.get("full", []))
+        if not full:
+            continue
+        n += len(full)
+        ix = {k: COLUMNS.index(k) for k in COLUMNS}
+        rows = [r for r in f["rows"] if r[0] in full]
+        for r in rows:
+            if (not 1 <= r[ix["he"]] <= 24 or not 1 <= r[ix["runs"]] <= 30 or r[ix["flow"]] is None
+                    or r[ix["rent"]] is None or r[ix["rent"]] < 0):
+                bad.append(f"{r[0]} HE{r[1]} {f['constraints'][r[2]][0]}")
+        if len(full) >= 7 and not any(c[2] == "" for c in f["constraints"]):
+            bad.append(f"{f['month']}: no area limit")
+    if n:
+        day.add("shadow", "warning" if bad else "ok", f"{len(bad)} problem(s), e.g. {bad[:4]}" if bad else f"{n} days")
+
+
 def _da_sold_checks(day):
     """Day-ahead offers "How the output was sold: day-ahead or real time" (pipeline/da_sold.py): known ways,
     bands and technologies, hours ending 1 to 24, no negative MW, a band's hours never more than all
@@ -800,6 +827,7 @@ def check_files(index):
     _lsl_floor_checks(day)
     _commit_mix_checks(day)
     _da_sold_checks(day)
+    _shadow_checks(day)
     _wear_checks(day)
     ui = read_json_gz(UNIT_INDEX_PATH, default=None)
     if ui is not None:
