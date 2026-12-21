@@ -22,7 +22,8 @@ consistency:
                     charge inside its min / max window; (recorded) how many batteries report a
                     state of charge and have DAM rows, and the DAM names without a SCED match;
                     (format 2) charging bids shrink and discharge offers grow as price rises,
-                    both inside the fleet's LSL and HSL
+                    both inside the fleet's LSL and HSL; (format 3) the same for the day-ahead
+                    curves, inside the DAM HSL of the batteries that filed
   operator          operator-informed day file (pipeline/models/operator_informed.py): a model and
                     version, every unit with 24 hours of chances between 0 and 1, awards and
                     COP plan 0 or 1 (plan null where none), the reasons' hour between 1 and 24
@@ -49,7 +50,8 @@ consistency:
                     site knows (or fleet:<tech> for the fuel kind, a battery in
                     storage/units.json.gz, or a unit or train in trends first_seen), every date a real date inside the loaded record (thermal
                     events inside the 60-day days), a first-seen date on every event; and storage/units.json.gz: one value
-                    per day for every field of every battery, no negative size or MWh; and
+                    per day for every field of every battery, no negative size or MWh, day-ahead
+                    coverage never above the output it covers; and
                     storage/bench.json.gz (battery_bench.py): one value per day per field, the
                     perfect battery at least zero (unless it ended the day net charging) and within one cycle a day, cycles per day
                     within 0 to 3, average prices within -$1,000 to $10,000, and the 1-, 2- and
@@ -582,7 +584,8 @@ def _shadow_checks(day):
 def _da_sold_checks(day):
     """Day-ahead offers "How the output was sold: day-ahead or real time" (pipeline/da_sold.py): known ways,
     bands and technologies, hours ending 1 to 24, no negative MW, a band's hours never more than all
-    hours, and the share of wind and solar output sold day-ahead in all hours between 1% and 60%."""
+    hours, the share of wind and solar output sold day-ahead in all hours between 1% and 60%, and no
+    energy-only share on battery charging (the DAM day files carry no energy-only bids)."""
     from collections import defaultdict
     from .da_sold import PATH as DS_PATH, WAYS, TECHS as DS_TECHS
     from .commit_mix import BANDS
@@ -598,6 +601,8 @@ def _da_sold_checks(day):
     for m, he, t, w, b, mw in f.get("rows", []):
         if t not in DS_TECHS or w not in WAYS or b not in BANDS or not 1 <= he <= 24 or mw < 0:
             bad.append(f"row {m} HE{he} {t} {w} {b}")
+        if t == "storage_chg" and w == "eo":
+            bad.append(f"row {m} HE{he} storage_chg eo")
         if b == "all" and t in ("wind", "solar") and w != "over":
             ren[w] += mw
     tot = ren["3p"] + ren["eo"] + ren["rt"]
@@ -695,6 +700,7 @@ def _storage_checks(day, st, gen, dam):
     else:
         day.add("storage_soc", "info", "no state of charge for this day (per-unit file predates format 7)")
     _storage_offer_checks(day, st)
+    _storage_da_checks(day, st)
 
 
 def _storage_offer_checks(day, st):
@@ -721,6 +727,32 @@ def _storage_offer_checks(day, st):
     day.add("storage_offers", "error" if problems else "ok",
             "; ".join(problems) if problems else
             f"offer prices for {sum(1 for u in st['units'].values() if u.get('dis0'))} batteries; charging and discharge MW by price consistent with the fleet limits")
+
+
+def _storage_da_checks(day, st):
+    """Day-ahead offer side of the battery day file (storage format 3): charging bids shrink and
+    discharge offers grow as price rises, the MW stay inside the DAM limits of the batteries that
+    filed, and the HSL of batteries with a DAM curve never exceeds every DAM battery's HSL."""
+    f = st["fleet"]
+    if not f.get("da_chg_ge"):
+        day.add("storage_da", "info" if not st.get("n_dam") else "error",
+                "no day-ahead battery offers in this day file" + (" though it has DAM battery rows" if st.get("n_dam") else ""))
+        return
+    prices = sorted(f["da_chg_ge"], key=float)
+    chg = np.array([_v(f["da_chg_ge"][p]) for p in prices])
+    dis = np.array([_v(f["da_dis_le"][p]) for p in prices])
+    da_hsl, dam_hsl = _v(f["da_hsl"]), _v(f["dam_hsl"])
+    tol = TOL["limit_mw"]
+    with np.errstate(invalid="ignore"):
+        bad_order = int((np.diff(chg, axis=0) > tol).sum() + (np.diff(dis, axis=0) < -tol).sum())
+        over_dis = np.nanmax(dis[-1] - da_hsl) if np.isfinite(dis).any() else 0.0
+        over_hsl = np.nanmax(da_hsl - dam_hsl)
+    problems = ([f"{bad_order} hour-price step(s) where day-ahead charging grows or discharge shrinks as price rises"] if bad_order else []) + \
+               ([f"day-ahead discharge offers {over_dis:.0f} MW above the HSL of the batteries that filed"] if over_dis > tol * 10 else []) + \
+               ([f"HSL with a DAM curve {over_hsl:.0f} MW above all DAM battery HSL"] if over_hsl > tol else [])
+    n = sum(1 for u in st["units"].values() if u.get("da_dis0") or u.get("da_chg0"))
+    day.add("storage_da", "error" if problems else "ok",
+            "; ".join(problems) if problems else f"day-ahead offers for {n} batteries, MW by price consistent")
 
 
 def _curve_checks(day, cv, uh):
@@ -811,8 +843,15 @@ def check_files(index):
         n = len(su.get("dates", []))
         bad = [u for u, r in su.get("units", {}).items() if set(r) != set(su.get("fields", [])) or any(len(v) != n for v in r.values())]
         neg = [u for u, r in su.get("units", {}).items() if any(v is not None and v < 0 for k in ("hsl", "soc_max", "dis", "chg") for v in r.get(k, []))]
+        # day-ahead coverage never above the output it covers, hours with a DAM curve 0 to 24
+        cov = [u for u, r in su.get("units", {}).items()
+               if any(c is not None and o is not None and c > o + 0.5 for k in ("dis", "chg")
+                      for c, o in zip(r.get(f"da_{k}_cov", []), r.get(f"out_{k}", [])))
+               or any(h is not None and not 0 <= h <= 25 for h in r.get("da_h", []))]
+        neg += cov
         day.add("storage_units", "error" if bad or neg else "ok",
-                f"{len(bad)} battery row(s) not one value per day per field, {len(neg)} with a negative size or MWh, "
+                f"{len(bad)} battery row(s) not one value per day per field, {len(neg)} with a negative size or MWh "
+                f"or day-ahead coverage above output, "
                 f"e.g. {(bad + neg)[:3]}" if bad or neg else f"{len(su.get('units', {}))} batteries, {n} days")
     _battery_bench_checks(day)
     _renew_years_checks(day)
