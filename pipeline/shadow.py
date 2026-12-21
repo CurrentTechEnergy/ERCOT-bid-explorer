@@ -44,6 +44,7 @@ Writes data/shadow/YYYY-MM.json.gz:
 import argparse
 import datetime as dt
 import io
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -224,7 +225,9 @@ def _yesterday(api, day: dt.date) -> list:
 
 
 def fetch_shadow(api, index: dict = None, today: dt.date = None) -> None:
-    today = today or dt.date.today()
+    # ERCOT's date, not the runner's (UTC): in the evening the UTC date is a day ahead, and a posting
+    # day still under way would be stored as if it were complete
+    today = today or dt.datetime.now(ZoneInfo("America/Chicago")).date()
     if not api.raw.enabled:
         print("shadow prices: the raw store is not set up, so nothing is downloaded")
         return
