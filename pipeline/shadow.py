@@ -11,22 +11,33 @@ Columns are matched loosely by name; a file whose columns are not recognised is 
 warning naming them.  A posting can repeat runs, so rows are de-duplicated on run timestamp,
 constraint, contingency and stations.  Rows in the repeated DST hour are dropped.
 
+Area limits (generic transmission constraints and interfaces such as WESTEX, EASTEX, NELRIO)
+cap the flow over a group of lines, so ERCOT leaves their stations blank and gives 0 kV.  They are
+kept with "" for both stations.  (Until Dec 2026 the blank stations were read as missing and the
+hourly grouping dropped every area limit.)
+
 A run's hour ending is its timestamp's hour + 1.  For each operating day, hour and constraint
 (name, contingency, from and to station) the store keeps the mean and the largest shadow price
-over the runs in which it bound, how many runs it bound in, the mean limit and the largest
-violated MW.  A constraint that did not bind in a run has no row for it, so "runs" is how often
-it bound, out of about 12 runs an hour.
+over the runs the constraint is listed in (a listed constraint with a $0 shadow price was watched
+but not binding), how many runs that was, the mean limit and flow, the largest violated MW and the
+congestion rent.  Rent is shadow price x flow x the run's length, added up run by run; a run lasts
+until the next one, at most MAX_RUN_MIN.
 
-Days from BACKFILL_FROM on are filled from the archive, oldest first, at most DAYS_PER_RUN a
-run (about 290 postings a day, downloaded in bulk), so the history arrives over a few updates.
-The last LOOKBACK_DAYS are re-read every run.
+Every file read is in the raw store (pipeline/raw_store.py) first: read from there when it is
+there, else downloaded from ERCOT and stored before it is parsed.  Without the store, or when it
+can't be asked or a file can't be stored, nothing more is downloaded.  ERCOT posts one CSV an
+hour, five minutes past, holding the hour before, so an operating day needs the files posted that
+day and the first one of the next.  Yesterday's come one document at a time
+(raw/np6-86-cd/<doc id>); older missing days come as one bulk zip per posting day
+(raw/np6-86-cd/day-YYYY-MM-DD, CSVs only), oldest first, at most DAYS_PER_RUN days a run.
 
 Writes data/shadow/YYYY-MM.json.gz:
   {"month", "dates": [operating days filled],
+   "full": [the days read with area limits, flow and rent; the others are read again],
    "constraints": [[name, contingency, from station, to station, from kV, to kV], ...],
-   "columns": ["date", "he", "c", "sp", "sp_max", "runs", "limit", "viol"],
+   "columns": COLUMNS,
    "rows": [[date, hour ending 1..24, index into constraints, mean $/MWh, max $/MWh,
-             runs bound, mean limit MW, max violated MW], ...]}
+             runs listed, mean limit MW, max violated MW, mean flow MW, rent $], ...]}
 
   python -m pipeline.shadow --sample      # parse the last few postings and print them (CI check)
 """
@@ -38,14 +49,18 @@ import pandas as pd
 
 from .config import DATA_DIR
 from .log import warn
+from .raw_days import _bulk, day_key
 from .store import iter_csvs, read_json_gz, write_json_gz
 
 DIR = DATA_DIR / "shadow"
 EMIL = "np6-86-cd"
-LOOKBACK_DAYS = 2
-DAYS_PER_RUN = 45
+DAYS_PER_RUN = 130
+MAX_RUN_MIN = 6             # SCED runs every 5 minutes; a longer gap is a run missing from the files
+FILES_PER_DAY = 23          # hourly files a finished day has at least (23 on the spring-forward day)
 BACKFILL_FROM = dt.date(2025, 11, 30)     # the first 60-day day on the site
 KEY = ["name", "cont", "frm", "to"]
+EMPTY_ZIP = b"PK\x05\x06" + bytes(18)       # a posting day without files
+COLUMNS = ["date", "he", "c", "sp", "sp_max", "runs", "limit", "viol", "flow", "rent"]
 
 
 def _norm(c) -> str:
@@ -76,7 +91,7 @@ def read_runs(csvs) -> pd.DataFrame:
 
         def text(*parts, exclude=()):
             c = _find(f.columns, *parts, exclude=exclude)
-            return f[c].astype(str).str.strip() if c else ""
+            return f[c].fillna("").astype(str).str.strip() if c else ""   # blank: an area limit's stations
 
         def num(*parts):
             c = _find(f.columns, *parts)
@@ -93,13 +108,18 @@ def read_runs(csvs) -> pd.DataFrame:
             "tkv": num("tostationkv"),
             "sp": pd.to_numeric(f[sp], errors="coerce"),
             "limit": num("limit"),
+            "flow": pd.to_numeric(f["Value"], errors="coerce") if "Value" in f else float("nan"),
             "viol": num("violatedmw"),
         })
         g["flag"] = g["flag"].astype(str).str.upper()
         frames.append(g[(g["flag"] != "Y") & g["ts"].notna() & g["sp"].notna()])
     if not frames:
-        return pd.DataFrame(columns=["date", "he", "ts"] + KEY + ["fkv", "tkv", "sp", "limit", "viol"])
+        return pd.DataFrame(columns=["date", "he", "ts"] + KEY + ["fkv", "tkv", "sp", "limit", "flow", "viol", "hours"])
     r = pd.concat(frames, ignore_index=True).drop_duplicates(subset=["ts"] + KEY)
+    runs = pd.Series(sorted(r["ts"].unique()))
+    gap = (runs.shift(-1) - runs).dt.total_seconds() / 60
+    mins = gap.where(gap <= MAX_RUN_MIN, 5.0)       # also the last run read, whose gap is unknown
+    r["hours"] = r["ts"].map(dict(zip(runs, mins / 60)))
     r["date"] = r["ts"].dt.strftime("%Y-%m-%d")
     r["he"] = r["ts"].dt.hour + 1
     return r.drop(columns="flag")
@@ -107,9 +127,10 @@ def read_runs(csvs) -> pd.DataFrame:
 
 def hourly(runs: pd.DataFrame) -> pd.DataFrame:
     """Runs -> one row per date, hour ending and constraint."""
-    g = runs.groupby(["date", "he"] + KEY, sort=True)
+    g = runs.assign(rent=runs["sp"] * runs["flow"] * runs["hours"]).groupby(["date", "he"] + KEY, sort=True)
     return g.agg(fkv=("fkv", "first"), tkv=("tkv", "first"), sp=("sp", "mean"), sp_max=("sp", "max"),
-                 runs=("ts", "nunique"), limit=("limit", "mean"), viol=("viol", "max")).reset_index()
+                 runs=("ts", "nunique"), limit=("limit", "mean"), viol=("viol", "max"),
+                 flow=("flow", "mean"), rent=("rent", "sum")).reset_index()
 
 
 def _r(x, nd=2):
@@ -121,7 +142,7 @@ def _merge_month(month: str, h: pd.DataFrame, dates: set) -> None:
     path = DIR / f"{month}.json.gz"
     store = read_json_gz(path, default=None) or {"month": month, "dates": [], "constraints": [], "rows": []}
     cons = [tuple(c) for c in store["constraints"]]
-    rows = [r for r in store["rows"] if r[0] not in dates]
+    rows = [r + [None] * (len(COLUMNS) - len(r)) for r in store["rows"] if r[0] not in dates]
     keep = sorted({r[2] for r in rows})        # drop constraints only the replaced days used
     remap = {old: new for new, old in enumerate(keep)}
     cons = [cons[i] for i in keep]
@@ -132,68 +153,114 @@ def _merge_month(month: str, h: pd.DataFrame, dates: set) -> None:
         if k not in pos:
             pos[k] = len(cons)
             cons.append(k + (_r(x.fkv, 0), _r(x.tkv, 0)))
-        rows.append([x.date, int(x.he), pos[k], _r(x.sp), _r(x.sp_max), int(x.runs), _r(x.limit, 1), _r(x.viol, 1)])
+        rows.append([x.date, int(x.he), pos[k], _r(x.sp), _r(x.sp_max), int(x.runs), _r(x.limit, 1), _r(x.viol, 1), _r(x.flow, 1), _r(x.rent, 0)])
     rows.sort(key=lambda r: (r[0], r[1], r[2]))
     store.update(constraints=[list(c) for c in cons], rows=rows,
-                 columns=["date", "he", "c", "sp", "sp_max", "runs", "limit", "viol"],
+                 columns=COLUMNS, full=sorted(set(store.get("full", [])) | dates),
                  dates=sorted(set(store["dates"]) | dates))
     write_json_gz(path, store)
 
 
 def filled_dates() -> set:
+    """The days read with area limits, flow and rent."""
     out = set()
     for p in DIR.glob("*.json.gz") if DIR.exists() else []:
-        out |= set((read_json_gz(p, default=None) or {}).get("dates", []))
+        out |= set((read_json_gz(p, default=None) or {}).get("full", []))
     return out
 
 
-def _docs(api, start: dt.date, end: dt.date) -> list:
-    """Archive postings for operating days start..end (a run is posted a few minutes after it)."""
-    since = dt.datetime.combine(start, dt.time())
-    until = dt.datetime.combine(end + dt.timedelta(days=1), dt.time(1))
-    docs = api.list_archives(EMIL, since, until)
+class NotStored(RuntimeError):
+    """The raw store can't be asked, read or written: stop rather than download a file unkept."""
+
+
+def _stored(api, key, fetch, doc) -> bytes:
+    """The file at raw/<EMIL>/<key>; when it isn't there, fetch() it from ERCOT and store it."""
+    have = api.raw.has(EMIL, key)
+    if have is None:
+        raise NotStored(f"the raw store can't be asked about {key}")
+    if have:
+        blob = api.raw.get(EMIL, key)
+        if blob is None:
+            raise NotStored(f"{key} is in the raw store but can't be read")
+        return blob
+    before = api.raw.stats["stored"]
+    blob = fetch()                  # a single document is stored by api.download itself
+    if blob:
+        if api.raw.stats["stored"] == before:
+            api.raw.put(EMIL, key, blob, doc)
+        if api.raw.stats["stored"] == before:
+            raise NotStored(f"{key} could not be stored")
+    return blob
+
+
+def _docs(api, start: dt.datetime, end: dt.datetime) -> list:
+    """The CSV postings in [start, end)."""
+    docs = api.list_archives(EMIL, start, end)
     return [x for x in docs if "xml" not in str(x.get("friendlyName", "")).lower()]
+
+
+def _posting_day(api, d: dt.date) -> bytes:
+    """The bulk zip of the CSVs posted on day d."""
+    def fetch():
+        t = dt.datetime.combine(d, dt.time())
+        docs = _docs(api, t, t + dt.timedelta(days=1))
+        return _bulk(api, EMIL, [x["docId"] for x in docs], d) if docs else b""
+    return _stored(api, day_key(d), fetch, {"friendlyName": f"bulk download of the CSVs posted {d}"})
+
+
+def _yesterday(api, day: dt.date) -> list:
+    """The CSVs holding operating day `day`, one document at a time; [] while some are not posted."""
+    t = dt.datetime.combine(day, dt.time())
+    # five past midnight's file holds the day before; the last file is posted five past the next midnight
+    docs = _docs(api, t + dt.timedelta(minutes=30), t + dt.timedelta(days=1, minutes=30))
+    if len(docs) < FILES_PER_DAY:
+        print(f"shadow prices {day}: {len(docs)} posting(s) so far, left for a later run")
+        return []
+    out = []
+    for x in docs:
+        blob = _stored(api, x["docId"], lambda: api.download(EMIL, x["docId"]), x)
+        out.extend(iter_csvs(blob, "x.zip"))
+    return out
 
 
 def fetch_shadow(api, index: dict = None, today: dt.date = None) -> None:
     today = today or dt.date.today()
+    if not api.raw.enabled:
+        print("shadow prices: the raw store is not set up, so nothing is downloaded")
+        return
     have = filled_dates()
-    recent = {(today - dt.timedelta(days=k)).isoformat() for k in range(1, LOOKBACK_DAYS + 1)}
-    span = [(BACKFILL_FROM + dt.timedelta(days=k)).isoformat() for k in range((today - BACKFILL_FROM).days)]
-    missing = [d for d in span if d not in have and d not in recent][:DAYS_PER_RUN]
-    batches = []
-    if missing:      # one listing for the oldest contiguous stretch of missing days
-        run = [missing[0]]
-        for d in missing[1:]:
-            if dt.date.fromisoformat(d) - dt.date.fromisoformat(run[-1]) == dt.timedelta(days=1):
-                run.append(d)
-            else:
-                break
-        batches.append(run)
-    batches.append(sorted(recent))
-    for days in batches:
-        start, end = dt.date.fromisoformat(days[0]), dt.date.fromisoformat(days[-1])
-        try:
-            docs = _docs(api, start, end)
+    span = [BACKFILL_FROM + dt.timedelta(days=k) for k in range((today - BACKFILL_FROM).days)]
+    missing = [d for d in span if d.isoformat() not in have]
+    yesterday = today - dt.timedelta(days=1)
+    parts = {}
+    try:
+        if yesterday in missing:
+            csvs = _yesterday(api, yesterday)
+            if csvs:
+                parts[yesterday] = read_runs(csvs)
+        zips = {}
+        for d in [d for d in missing if d < yesterday][:DAYS_PER_RUN]:
             csvs = []
-            for blob in api.download_many(EMIL, [x["docId"] for x in docs]) if docs else []:
-                csvs.extend(iter_csvs(blob, "x.zip"))
-            runs = read_runs(csvs)
-        except Exception as e:
-            warn(f"shadow prices {days[0]} to {days[-1]}: failed: {type(e).__name__}: {e}")
-            continue
-        if not docs:
-            print(f"shadow prices: no postings for {days[0]} to {days[-1]}")
-            continue
-        h = hourly(runs[runs["date"].isin(days)])
-        # a day counts as filled once its postings were read, even if nothing bound in it
-        done = {d for d in days if d < today.isoformat()}
-        for month in sorted({d[:7] for d in done}):
-            _merge_month(month, h[h["date"].str.startswith(month)], {d for d in done if d.startswith(month)})
-        print(f"shadow prices: {len(docs)} posting(s), {days[0]} to {days[-1]}: "
-              f"{h['name'].nunique() if len(h) else 0} constraint(s), {len(h)} constraint-hour(s)")
+            for p in (d, d + dt.timedelta(days=1)):
+                if p not in zips:
+                    zips[p] = list(iter_csvs(_posting_day(api, p) or EMPTY_ZIP, "x.zip"))
+                csvs += zips[p]
+            zips.pop(d, None)
+            if len(csvs) < FILES_PER_DAY:
+                warn(f"shadow prices {d}: only {len(csvs)} file(s) posted; left for a later run")
+                continue
+            parts[d] = read_runs(csvs)
+    except Exception as e:          # keep the days already read
+        warn(f"shadow prices: stopped: {type(e).__name__}: {e}")
+    for month in sorted({d.isoformat()[:7] for d in parts}):
+        days = {d.isoformat(): r for d, r in parts.items() if d.isoformat().startswith(month)}
+        runs = pd.concat([r[r["date"] == d] for d, r in days.items()], ignore_index=True)
+        h = hourly(runs)
+        _merge_month(month, h, set(days))
+        print(f"shadow prices: {month}: {len(days)} day(s) read, {h['name'].nunique()} constraint(s), "
+              f"rent ${h['rent'].sum() / 1e6:.1f}M, area limits {sorted(set(h.loc[h['frm'] == '', 'name']))}")
     have = filled_dates()
-    left = [d for d in span if d not in have]
+    left = [d for d in span if d.isoformat() not in have]
     print(f"shadow prices: {len(have)} day(s) held" + (f" ({min(have)} to {max(have)})" if have else "")
           + (f", {len(left)} still to fill" if left else ""))
 
@@ -212,7 +279,12 @@ def sample(api, hours=12):
     f = pd.read_csv(io.BytesIO(csvs[0][1]))
     print("  columns:", list(f.columns))
     print(f.head(3).to_string())
-    h = hourly(read_runs(csvs))
+    runs = read_runs(csvs)
+    h = hourly(runs)
+    print(f"  area limits: {sorted(set(h.loc[h['frm'] == '', 'name']))}; rent ${h['rent'].sum():,.0f}")
+    lost = set(f[_find(f.columns, "constraintname")].astype(str).str.strip()) - set(h["name"])
+    if lost and not (f[_find(f.columns, "repeatedhour")].astype(str).str.upper() == "Y").any():
+        raise SystemExit(f"{EMIL}: constraints in the file but not in the hourly rows: {sorted(lost)}")
     print(h.sort_values("sp", ascending=False).head(10).to_string())
     old = dt.datetime.combine(BACKFILL_FROM, dt.time())
     print(f"{EMIL}: {len(api.list_archives(EMIL, old, old + dt.timedelta(hours=2)))} posting(s) "
