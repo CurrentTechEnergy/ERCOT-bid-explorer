@@ -39,7 +39,7 @@ from pathlib import Path
 import requests
 
 from .config import DATA_DIR, SITE_URL
-from .events import KINDS, PATH as EVENTS_PATH
+from .events import KINDS, PATH as EVENTS_PATH, event_label, event_link, unit_url
 from .log import warn, write_summary
 from .share_pages import unit_labels
 from .store import read_json_gz
@@ -86,7 +86,7 @@ def read_follows(token):
 
 # ------------------------------------------------------------------ content ---
 def _unit_link(unit):
-    return f"{SITE_URL}unit.html?unit={unit}"
+    return unit_url(unit)
 
 
 def _kind(e):
@@ -127,14 +127,20 @@ def build_email(today, sections, worker, tokens, labels=None):
 def build_owner_email(today, todo, followers, sent_to, skipped, labels=None):
     """Every unit with a change today, and every followed unit that changed (a configuration or
     plant follow can differ from the event's unit), with follower and event counts."""
-    name = lambda u: (labels or {}).get(u, u)
+    # an event's key can be a fleet ("fleet:gas_steam") or a plant prefix ("LGW"), neither of which
+    # has a Unit page: those are named and linked from the event (events.event_label, event_link)
+    first = {}
+    for e in todo:
+        first.setdefault(e["unit"], e)
+    name = lambda u: event_label(first[u], labels) if u in first else (labels or {}).get(u, u)
+    link = lambda u: event_link(first[u]) if u in first else _unit_link(u)
     subject = f"ERCOT bid explorer: owner's digest ({today})"
     units = sorted({e["unit"] for e in todo} | set(followers))
     rows = [(u, followers.get(u, 0), sum(1 for e in todo if matches(e, u))) for u in units]
     head = (f"{len(todo)} event(s) on {len({e['unit'] for e in todo})} unit(s) were found today. "
             f"{sent_to} follower email(s) went out" + (f"; {skipped} waited for tomorrow (daily cap)" if skipped else "") + ".")
     h = [f"<p>{html.escape(head)}</p>", "<table><tr><th align=left>Unit</th><th>Followers</th><th>Events</th></tr>"]
-    h += [f'<tr><td><a href="{html.escape(_unit_link(u))}">{html.escape(name(u))}</a></td><td align=right>{f}</td><td align=right>{n}</td></tr>' for u, f, n in rows]
+    h += [f'<tr><td><a href="{html.escape(link(u))}">{html.escape(name(u))}</a></td><td align=right>{f}</td><td align=right>{n}</td></tr>' for u, f, n in rows]
     h.append("</table>")
     t = [head, ""] + [f"{name(u)}: {f} follower(s), {n} event(s)" for u, f, n in rows]
     return subject, "\n".join(h), "\n".join(t)
