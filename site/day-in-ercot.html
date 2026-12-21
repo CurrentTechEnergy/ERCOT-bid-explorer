@@ -76,6 +76,13 @@
       <div class="chart chart-short" id="spark"></div>
       <p class="note" id="spark-note"></p>
     </div>
+    <div class="sub-panel" id="rent-panel" hidden>
+      <h3>Congestion rent by constraint ($ thousand per hour)</h3>
+      <p class="note" id="rent-sub"></p>
+      <div class="legend legend-static" id="rent-legend"></div>
+      <div class="chart" id="rent-chart" data-csv></div>
+      <details class="how"><summary>How it's built</summary><p class="note">Congestion rent is what a transmission limit costs the market: the constraint's shadow price ($/MWh) times the power flowing on it, added up over every real-time dispatch run in the hour. It comes from ERCOT's file of binding constraints (NP6-86-CD) and is an estimate; settled congestion rent differs a little. A constraint is one line or transformer, named by the stations at its ends, or an <b>area limit</b> such as WESTEX, which caps the flow over a group of lines out of a region. A line limited under several contingencies is shown as one constraint. High rent means congestion was expensive, not that power was cheap: rent is often highest when prices are.</p></details>
+    </div>
     <div class="legend" id="actual-legend"></div>
     <div class="chart" id="actual-chart"></div>
     <div class="sub-panel" id="mix-panel">

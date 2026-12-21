@@ -1,6 +1,7 @@
 /* A day in ERCOT: what ran on a day, from ERCOT's own reports. Reads the day's real-time prices
    (data/prices/<date>.json.gz), the day-ahead system lambda (dam_lambda.json.gz), the 2-day
-   generation summary (data/2dgen/<date>.json.gz) and, once the day is in the 60-day disclosure,
+   generation summary (data/2dgen/<date>.json.gz), the month's transmission constraints
+   (data/shadow/<month>.json.gz) and, once the day is in the 60-day disclosure,
    its per-unit hours (data/60d-units/<date>.json.gz) with each unit's group (groups_60d.json.gz).
    The page sums and takes shares; nothing on it is a forecast. */
 (() => {
@@ -64,7 +65,7 @@ const ECON = {
 // ---------------------------------------------------------------- state ---
 const S = {
   index: null, dalam: null, groups: null, days: [],
-  date: null, gen: null, units60: null, unitHours: null, prices: null, a60: null, dam: null, rtNodes: null, fuelCost: null, gasHH: null,
+  date: null, gen: null, units60: null, unitHours: null, prices: null, a60: null, dam: null, rtNodes: null, shadow: null, fuelCost: null, gasHH: null,
   limBy: "group", hour: 12, unitView: "day", unitTech: "all", unitSearch: "", unitSort: { key: "hsl", dir: -1 }, unitShowAll: false,
   hidden: new Set(),
 };
@@ -311,6 +312,68 @@ function drawSpark() {
   el.replaceChildren(svg.node());
   setCSV(el, ["hour_ending", "rt_lambda", "da_lambda"], HRS.map((h) => [h + 1, rt ? rt[h] : null, da ? da[h] : null]), `System lambda ${S.date}`);
   $("spark-note").textContent = `Shaded hours: ${rt ? "real-time" : "day-ahead"} system lambda at ${fmtPrice0(CHEAP)}/MWh or less.` + (rt && da ? " The dashed line is the day-ahead system lambda, as cleared the day before." : "");
+}
+
+// ---------------------------------------------------------------- congestion rent by hour ---
+// the day's rent ($) by constraint and hour, from the month's constraint file (pipeline/shadow.py):
+// the RENT_TOP costliest on their own, the rest together. null when the file has not been read in full
+// for the day (area limits missing), so a partial total is never drawn.
+const RENT_TOP = 5, RENT_COLORS = ["--c1", "--c2", "--c3", "--c4", "--c5"];
+function dayRent() {
+  const f = S.shadow;
+  if (!f || !(f.full || []).includes(S.date)) return null;
+  const c = Object.fromEntries(f.columns.map((k, i) => [k, i])), by = new Map();
+  f.rows.forEach((r) => {
+    if (r[c.date] !== S.date || !(r[c.rent] > 0)) return;
+    const [name, , from, to, kv] = f.constraints[r[c.c]], ends = [from, to].sort(), id = [name, ...ends].join("|");
+    if (!by.has(id)) by.set(id, { id, label: from ? `${name} (${from === to ? from : `${from}–${to}`}${kv > 1 ? `, ${kv} kV` : ""})` : `${name} (area limit)`, vals: HRS.map(() => 0) });
+    by.get(id).vals[r[c.he] - 1] += r[c.rent];
+  });
+  const all = [...by.values()].map((s) => ({ ...s, total: d3.sum(s.vals) })).sort((a, b) => b.total - a.total);
+  const series = all.slice(0, RENT_TOP).map((s, i) => ({ ...s, color: RENT_COLORS[i] })), rest = all.slice(RENT_TOP);
+  if (rest.length) series.push({ id: "other", label: `${rest.length} other constraint${rest.length > 1 ? "s" : ""}`, color: "--c-other", vals: HRS.map((h) => d3.sum(rest, (s) => s.vals[h])) });
+  return { all, series, tot: HRS.map((h) => d3.sum(all, (s) => s.vals[h])) };
+}
+const fmtRent = (v) => (v >= 1e6 ? `$${d3.format(",.1f")(v / 1e6)} million` : `$${d3.format(",.0f")(v / 1000)} thousand`);
+function drawRent() {
+  const el = $("rent-chart"), R = dayRent();
+  $("rent-panel").hidden = !R;
+  if (!R) return;
+  if (!R.all.length) { $("rent-legend").innerHTML = ""; $("rent-sub").textContent = ""; return emptyMsg(el, "No transmission constraint was binding."); }
+  const { ref } = dayPrices(), hi = d3.greatest(HRS, (h) => R.tot[h]), first = R.all[0], total = d3.sum(R.tot);
+  $("rent-sub").textContent = `Congestion cost ${fmtRent(total)} over the day, most in ${heLabel(hi)} (${fmtRent(R.tot[hi])}${ref && ref[hi] != null ? `, system lambda ${fmtPrice0(ref[hi])}/MWh` : ""}). ` +
+    `The costliest constraint was ${first.label}, with ${fmtPct(first.total / total)} of the total.`;
+  $("rent-legend").innerHTML = R.series.map((s) => `<span><span class="sw" style="background:var(${s.color})"></span>${esc(s.label)}</span>`).join("");
+  // each bar is centered on its hour's point in the chart above
+  const w = size(el), Hh = 230, m = { t: 12, r: 16, b: 26, l: 56 }, x = d3.scaleLinear().domain([1, 24]).range([m.l, w - m.r]);
+  const bw = (x(2) - x(1)) * 0.8, left = (h) => Math.max(m.l, x(h + 1) - bw / 2), right = (h) => Math.min(w - m.r, x(h + 1) + bw / 2);
+  const y = d3.scaleLinear().domain([0, d3.max(R.tot)]).nice().range([Hh - m.b, m.t]);
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${Hh}`).attr("role", "img").attr("aria-label", "Congestion rent by hour, stacked by constraint");
+  cheapRuns().forEach((r) => svg.append("rect").attr("class", "price-band").attr("x", x(r.from + 1) - 4).attr("width", x(r.to + 1) - x(r.from + 1) + 8).attr("y", m.t).attr("height", Hh - m.t - m.b));
+  svg.append("g").attr("class", "gridline").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(""));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => d3.format("$,")(v / 1000)).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).tickValues([1, 4, 8, 12, 16, 20, 24]).tickFormat((d) => "HE" + d).tickSizeOuter(0));
+  HRS.forEach((h) => {
+    let y0 = 0;
+    R.series.forEach((s) => {
+      const v = s.vals[h], px = y(y0) - y(y0 + v);
+      if (v > 0) svg.append("rect").attr("x", left(h)).attr("width", right(h) - left(h)).attr("y", y(y0 + v)).attr("height", px > 2 ? px - 1 : px).attr("fill", css(s.color));
+      y0 += v;
+    });
+  });
+  svg.append("line").attr("class", "crosshair pin-mark").attr("x1", x(S.hour + 1)).attr("x2", x(S.hour + 1)).attr("y1", m.t).attr("y2", Hh - m.b);
+  const at = (ev) => Math.max(0, Math.min(23, Math.round(x.invert(d3.pointer(ev)[0])) - 1));
+  const color = Object.fromEntries(R.series.map((s) => [s.id, s.color]));
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", Hh - m.t - m.b).attr("fill", "transparent").style("cursor", "pointer")
+    .on("pointermove", (ev) => {
+      const h = at(ev), on = R.all.filter((s) => s.vals[h] > 0).sort((a, b) => b.vals[h] - a.vals[h]);
+      showTip(ev, `<h4>${heLabel(h)} · system lambda ${ref ? `${fmtPrice(ref[h])}/MWh` : "–"}</h4><table>` +
+        on.slice(0, 5).map((s) => `<tr><td><span class="sw" style="background:var(${color[s.id] || "--c-other"})"></span></td><td>${esc(s.label)}</td><td class="n">${fmtRent(s.vals[h])}</td></tr>`).join("") +
+        (on.length > 5 ? `<tr><td></td><td>${on.length - 5} more</td><td class="n">${fmtRent(d3.sum(on.slice(5), (s) => s.vals[h]))}</td></tr>` : "") +
+        `<tr><td></td><td><b>Total</b></td><td class="n"><b>${fmtRent(R.tot[h])}</b></td></tr></table>`);
+    }).on("pointerleave", hideTip).on("click", (ev) => pickHour(at(ev)));
+  el.replaceChildren(svg.node());
+  setCSV(el, ["hour_ending", "constraint", "rent_usd"], R.all.flatMap((s) => HRS.filter((h) => s.vals[h] > 0).map((h) => [h + 1, s.label, Math.round(s.vals[h])])), `Congestion rent ${S.date}`);
 }
 
 // ---------------------------------------------------------------- what ran by hour ---
@@ -794,7 +857,8 @@ function unitProfit() {
 // ---------------------------------------------------------------- render ---
 function render() {
   $("hour-out").textContent = `${heLabel(S.hour)} · ${String(S.hour).padStart(2, "0")}:00–${String(S.hour + 1).padStart(2, "0")}:00`;
-  drawSource(); drawHeadline(); drawSpark(); drawActual(); drawActualBars(); drawLimits(); drawMix(); drawUnits(); drawOffersLinks();
+  drawSource(); drawHeadline(); drawActual(); drawSpark(); drawRent(); drawActualBars();   // drawActual shows the panel, which the two charts above it need for their width
+  drawLimits(); drawMix(); drawUnits(); drawOffersLinks();
   saveView();
 }
 // a click on an hourly chart picks the hour for the generation mix and the units table
@@ -803,21 +867,22 @@ function pickHour(h) {
 }
 function renderHour() {
   $("hour-out").textContent = `${heLabel(S.hour)} · ${String(S.hour).padStart(2, "0")}:00–${String(S.hour + 1).padStart(2, "0")}:00`;
-  drawSpark(); drawActual(); drawMix(); drawOffersLinks(); if (S.unitView === "hour") drawUnits();
+  drawActual(); drawSpark(); drawRent(); drawMix(); drawOffersLinks(); if (S.unitView === "hour") drawUnits();
   saveView();
 }
 async function loadDay() {
   const d = S.date;
-  const [gen, units60, prices, dam, rtNodes, corr] = await Promise.all([
+  const [gen, units60, prices, dam, rtNodes, corr, shadow] = await Promise.all([
     has("2dgen") ? tryJSON(`data/2dgen/${d}.json.gz`) : null,
     has("60d") ? tryJSON(`data/60d-units/${d}.json.gz`) : null,
     has("prices") ? tryJSON(`data/prices/${d}.json.gz`) : null,
     has("60d") && has("dam") ? tryJSON(`data/dam/${d}.json.gz`) : null,
     has("60d") ? tryJSON(`data/rt-nodes/${d}.json.gz`) : null,
     window.CX.priceCorrection(d),
+    S.shadow && S.shadow.month === d.slice(0, 7) ? S.shadow : tryJSON(`data/shadow/${d.slice(0, 7)}.json.gz`),
   ]);
   if (d !== S.date) return;    // a newer pick took over
-  S.corr = corr;
+  S.corr = corr; S.shadow = shadow;
   S.gen = gen; S.units60 = window.CX.trainHours(units60); S.prices = prices; S.dam = dam; S.rtNodes = rtNodes;
   S.a60 = actual60(); S.off60 = S.a60 ? offline60() : null;
   unitProfit();
