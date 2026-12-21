@@ -3,7 +3,14 @@
   <title>EBELLSLR: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=EBELLSLR"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=EBELLSLR</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
+  <entry>
+    <title>EBELLSLR: Wind/solar: offer floor changed (2026-10-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=EBELLSLR"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=EBELLSLR#EBELLSLR/2026-10-17/renew_floor_new</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Floor moved: −$30/MWh to −$24/MWh</summary>
+  </entry>
   <entry>
     <title>EBELLSLR: Wind/solar: offer floor changed (2025-12-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=EBELLSLR"/>

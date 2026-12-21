@@ -3,7 +3,14 @@
   <title>VICTPORT_CTG02: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG02"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG02</id>
-  <updated>2026-10-24T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
+  <entry>
+    <title>VICTPORT_CTG02: Bidding approach shifted (2026-10-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG02"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG02#VICTPORT_CTG02/2026-10-15/bidding</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Offer price vs peer median: −$0 to $10/MWh</summary>
+  </entry>
   <entry>
     <title>VICTPORT_CT: Day-ahead: minimum-energy offer stepped (2026-08-20)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CT"/>

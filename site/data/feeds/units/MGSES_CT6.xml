@@ -3,13 +3,20 @@
   <title>MGSES_CT6: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT6"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT6</id>
-  <updated>2026-12-14T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <entry>
     <title>MGSES_CT6: Outage ended (2026-10-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT6"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT6#MGSES_CT6/2026-10-15/outage_end</id>
     <updated>2026-12-14T00:00:00Z</updated>
     <summary>Back from a 21-day outage</summary>
+  </entry>
+  <entry>
+    <title>MGSES_CT6: How often it turns off changed (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT6"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT6#MGSES_CT6/2026-10-01/group</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Off for days at a time (September 2026) to Off for a week or more at a time (October 2026)</summary>
   </entry>
   <entry>
     <title>MGSES_CT6: Outage started (2026-09-24)</title>

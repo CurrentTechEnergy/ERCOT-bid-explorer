@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>GAMBIT_ESR1: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=GAMBIT_ESR1"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=GAMBIT_ESR1</id>
+  <updated>2026-12-21T00:00:00Z</updated>
+  <entry>
+    <title>GAMBIT_ESR1: Battery size changed (2026-09-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GAMBIT_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=GAMBIT_ESR1#GAMBIT_ESR1/2026-09-16/battery_size</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Maximum output 100 to 80 MW; Maximum state of charge 149 to 113 MWh</summary>
+  </entry>
+</feed>
