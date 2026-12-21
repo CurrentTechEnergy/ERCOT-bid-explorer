@@ -876,6 +876,26 @@ def _battery_bench_checks(day):
     day.add("bench_spreads", "error" if tb_bad else "ok",
             f"{len(tb_bad)} day(s) where the 1-, 2- and 4-hour spreads don't fall in order or go below zero, e.g. {tb_bad[:3]}" if tb_bad
             else "1-hour >= 2-hour >= 4-hour >= 0 every day")
+    # the spread on offer ($, duration-matched, one cycle, no losses): never below zero, and the
+    # fleet's monthly capture of it (By month panel) between -20% and 120%
+    if "tb_usd_rt" in f:
+        from collections import defaultdict
+        mo = defaultdict(lambda: [0.0, 0.0, 0.0])
+        usd_bad = []
+        for i, d in enumerate(bb["dates"]):
+            a, rt, da = f["actual"][i], f["tb_usd_rt"][i], f["tb_usd_da"][i]
+            if a is None or rt is None:
+                continue
+            if rt < 0 or (da is not None and da < 0):
+                usd_bad.append(d)
+            m = mo[d[:7]]
+            m[0] += a
+            m[1] += rt
+            m[2] += da or 0
+        cap_bad = [k for k, (a, rt, da) in mo.items() if any(t > 0 and not -0.2 <= a / t <= 1.2 for t in (rt, da))]
+        day.add("bench_capture", "error" if usd_bad or cap_bad else "ok",
+                f"{len(usd_bad)} day(s) with a negative spread on offer, {len(cap_bad)} month(s) with capture outside -20% to 120%, "
+                f"e.g. {(usd_bad + cap_bad)[:3]}" if usd_bad or cap_bad else f"spread on offer >= 0; monthly capture in range over {len(mo)} months")
 
 
 def _thermal_years_checks(day):
