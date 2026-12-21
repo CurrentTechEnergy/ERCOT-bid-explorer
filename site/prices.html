@@ -105,6 +105,16 @@
     <div class="chart" id="hod"></div>
   </section>
 
+  <section class="panel panel-wide" id="rent-panel" hidden>
+    <div class="panel-head">
+      <div><h2>Costliest transmission constraints</h2><p class="note" id="rent-note"></p></div>
+      <div class="panel-tools"><div class="seg seg-sm" role="radiogroup" aria-label="Rank by" id="c-rent"><button type="button" role="radio" data-v="all">All hours</button><button type="button" role="radio" data-v="cheap">Cheap hours</button></div><select id="c-rent-m" aria-label="Period"></select></div>
+    </div>
+    <div class="legend legend-static" id="rent-legend"></div>
+    <div class="chart" id="rent"></div>
+    <details class="how"><summary>How it's built</summary><p class="note">Congestion rent is a constraint's shadow price ($/MWh) times the power flowing on it, added up over every real-time dispatch run, from ERCOT's file of binding constraints (NP6-86-CD). It is an estimate; settled congestion rent differs a little. A constraint is one line or transformer, named by the stations at its ends, or an <b>area limit</b> such as WESTEX, which caps the flow over a group of lines out of a region. Rent is why node and zone prices split from the hub. It measures what congestion cost, so a constraint can rank high from a few expensive hours; the cheap-hours view ranks the ones that bind when power is cheap.</p></details>
+  </section>
+
   <section class="panel panel-wide" id="table-panel">
     <div class="panel-head"><div><h2>Year by year</h2><p class="note" id="table-note"></p></div></div>
     <div class="table-wrap"><table class="data" id="tbl" data-csv></table></div>
@@ -113,7 +123,7 @@
 </main>
 
 <footer class="foot">
-  <p>Source: ERCOT EMIL products NP6-905-CD (Settlement Point Prices at Resource Nodes, Hubs and Load Zones), NP4-190-CD (DAM Settlement Point Prices), NP6-785-ER and NP4-180-ER (yearly hub and load zone prices, for the price cap before the site's own data), NP3-965-ER (60-Day SCED Disclosure) and the Capacity, Demand and Reserves report (December 2025), Jan 2019 on; Henry Hub from EIA; gas at Houston Ship Channel from OilPriceAPI daily prices, which are licensed and not published here (only 7-day, monthly and yearly averages and price divided by gas). Real-time prices are hourly means of the 15-minute hub prices, except in the price cap panel, which counts 15-minute intervals. Updated with every data run; earlier years are rebuilt weekly.</p>
+  <p>Source: ERCOT EMIL products NP6-905-CD (Settlement Point Prices at Resource Nodes, Hubs and Load Zones), NP4-190-CD (DAM Settlement Point Prices), NP6-785-ER and NP4-180-ER (yearly hub and load zone prices, for the price cap before the site's own data), NP3-965-ER (60-Day SCED Disclosure), NP6-86-CD (SCED Shadow Prices and Binding Transmission Constraints) and the Capacity, Demand and Reserves report (December 2025), Jan 2019 on; Henry Hub from EIA; gas at Houston Ship Channel from OilPriceAPI daily prices, which are licensed and not published here (only 7-day, monthly and yearly averages and price divided by gas). Real-time prices are hourly means of the 15-minute hub prices, except in the price cap panel, which counts 15-minute intervals. Updated with every data run; earlier years are rebuilt weekly.</p>
   <p>Hours are ERCOT hour ending in Central prevailing time: HE 13 is noon to 1 pm. Dates are operating days.</p>
   <p>Made by <a href="https://currenttech.energy">currenttech.energy</a> · <a href="contact.html">Contact</a></p>
   <p>Not affiliated with or endorsed by ERCOT. ERCOT is a registered trademark of the Electric Reliability Council of Texas, Inc.</p>

@@ -82,6 +82,7 @@ from . import price_cap
 from .reserve_prices import fetch_reserve_prices
 from . import lsl_floor
 from . import commit_mix
+from . import rent_rank
 from . import da_sold
 from . import coal_years
 from . import wear
@@ -699,6 +700,10 @@ def main(argv=None):
         price_cap.build()          # Prices page "Hours at the price cap", from the yearly workbooks and the site's own prices
     except Exception as e:
         warn(f"price_cap: failed: {e!r}; price_cap.json.gz left as it is")
+    try:
+        rent_rank.build()          # Prices page "Costliest transmission constraints", from the constraint months and hub prices
+    except Exception as e:
+        warn(f"rent_rank: failed: {e!r}; rent_rank.json.gz left as it is")
     try:
         lsl_floor.build()          # Turn-ons and Turn-offs "Daily minimum floor"; 2019 to Nov 2025 come from the Goal workflow's --full
     except Exception as e:
