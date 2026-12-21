@@ -108,11 +108,11 @@
   <section class="panel panel-wide" id="rent-panel" hidden>
     <div class="panel-head">
       <div><h2>Costliest transmission constraints</h2><p class="note" id="rent-note"></p></div>
-      <div class="panel-tools"><div class="seg seg-sm" role="radiogroup" aria-label="Rank by" id="c-rent"><button type="button" role="radio" data-v="all">All hours</button><button type="button" role="radio" data-v="cheap">Cheap hours</button></div><select id="c-rent-m" aria-label="Period"></select></div>
+      <div class="panel-tools"><div class="seg seg-sm" role="radiogroup" aria-label="Rank by" id="c-rent"><button type="button" role="radio" data-v="all">Sort by total</button><button type="button" role="radio" data-v="cheap">Sort by cheap hours</button></div><select id="c-rent-m" aria-label="Period"></select></div>
     </div>
     <div class="legend legend-static" id="rent-legend"></div>
     <div class="chart" id="rent"></div>
-    <details class="how"><summary>How it's built</summary><p class="note">Congestion rent is a constraint's shadow price ($/MWh) times the power flowing on it, added up over every real-time dispatch run, from ERCOT's file of binding constraints (NP6-86-CD). It is an estimate; settled congestion rent differs a little. A constraint is one line or transformer, named by the stations at its ends, or an <b>area limit</b> such as WESTEX, which caps the flow over a group of lines out of a region. Rent is why node and zone prices split from the hub. It measures what congestion cost, so a constraint can rank high from a few expensive hours; the cheap-hours view ranks the ones that bind when power is cheap.</p></details>
+    <details class="how"><summary>How it's built</summary><p class="note">Congestion rent is a constraint's shadow price ($/MWh) times the power flowing on it, added up over every real-time dispatch run, from ERCOT's file of binding constraints (NP6-86-CD). It is an estimate; settled congestion rent differs a little. A constraint is one line or transformer, named by the stations at its ends, or an <b>area limit</b> such as WESTEX, which caps the flow over a group of lines out of a region. Rent is why node and zone prices split from the hub. It measures what congestion cost, so a constraint can rank high from a few expensive hours; sorting by cheap hours puts first the ones that cost the most when power is cheap.</p></details>
   </section>
 
   <section class="panel panel-wide" id="table-panel">

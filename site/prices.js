@@ -340,8 +340,8 @@ function drawRent() {
   });
   const all = [...by.values()], tc = d3.sum(all, (r) => r.rc), to = d3.sum(all, (r) => r.ro);
   const hc = d3.sum(F.hours, (r) => (inM(r[0]) ? r[1] : 0)), ho = d3.sum(F.hours, (r) => (inM(r[0]) ? r[2] : 0));
-  const key = (r) => (cheapOnly ? r.rc : r.rc + r.ro), rows = all.filter((r) => key(r) > 0).sort((a, b) => key(b) - key(a)).slice(0, RENT_N);
-  const lim = `$${F.cheap}`, parts = [{ k: "rc", c: "--c1", n: `Hub average ${lim}/MWh or less` }, ...(cheapOnly ? [] : [{ k: "ro", c: "--c-other", n: `Hub average above ${lim}/MWh` }])];
+  const total = (r) => r.rc + r.ro, key = (r) => (cheapOnly ? r.rc : total(r)), rows = all.filter((r) => key(r) > 0).sort((a, b) => key(b) - key(a)).slice(0, RENT_N);
+  const lim = `$${F.cheap}`, parts = [{ k: "rc", c: "--c1", n: `Hub average ${lim}/MWh or less` }, { k: "ro", c: "--c-other", n: `Hub average above ${lim}/MWh` }];
   const dF = (d) => d3.timeFormat("%b %-d, %Y")(new Date(d + "T12:00:00")), pct = d3.format(".0%"), top = rows[0];
   $("rent-note").textContent = `Where congestion cost the most in real time, ${S.rentM === "all" ? `${dF(F.from)} to ${dF(F.through)}` : monName(S.rentM)}, and whether power was cheap at the time. ` +
     (tc + to > 0 ? `Hours with the real-time Hub average at ${lim}/MWh or less were ${pct(hc / (hc + ho))} of hours and ${pct(tc / (tc + to))} of the ${usdM(tc + to)} total. ` : "") +
@@ -350,8 +350,8 @@ function drawRent() {
   $("rent-legend").innerHTML = parts.map((p) => `<span><span class="sw" style="background:var(${p.c})"></span>${p.n}</span>`).join("");
   if (!rows.length) { el.innerHTML = `<p class="empty">No congestion ${cheapOnly ? "in cheap hours " : ""}in this period.</p>`; return; }
   // names sit left of the bars, or above them on a phone
-  const W = width(el), narrow = W < 620, rh = narrow ? 40 : 26, m = { l: narrow ? 0 : 290, r: 64, t: 4, b: 24 }, { g, w, h } = frame(el, W, rows.length * rh + m.t + m.b, m);
-  const x = d3.scaleLinear().domain([0, d3.max(rows, key)]).nice(5).range([0, w]);
+  const W = width(el), narrow = W < 620, rh = narrow ? 40 : 26, m = { l: narrow ? 0 : 290, r: cheapOnly ? 118 : 64, t: 4, b: 24 }, { g, w, h } = frame(el, W, rows.length * rh + m.t + m.b, m);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, total)]).nice(5).range([0, w]);
   g.append("g").attr("class", "gridline").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).ticks(narrow ? 3 : 5).tickSize(-h).tickFormat(""));
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).ticks(narrow ? 3 : 5).tickFormat((v) => (v ? usdM(v).replace(".0M", "M") : "$0")).tickSizeOuter(0));
   rows.forEach((r, i) => {
@@ -360,7 +360,7 @@ function drawRent() {
     t.append("tspan").text(r.name); t.append("tspan").style("fill", css("--muted")).text(` ${r.ends}`);
     let x0 = 0;
     parts.forEach((p) => { const wd = x(x0 + r[p.k]) - x(x0); if (wd > 0) g.append("rect").attr("x", x(x0)).attr("y", by0).attr("width", wd > 2 ? wd - 1 : wd).attr("height", bh).attr("fill", css(p.c)); x0 += r[p.k]; });
-    g.append("text").attr("class", "axis-title").attr("x", x(key(r)) + 6).attr("y", by0 + bh / 2 + 4).text(usdM(key(r)));
+    g.append("text").attr("class", "axis-title").attr("x", x(total(r)) + 6).attr("y", by0 + bh / 2 + 4).text(cheapOnly ? `${usdM(r.rc)} of ${usdM(total(r))}` : usdM(total(r)));
     g.append("rect").attr("x", -m.l).attr("y", top).attr("width", W).attr("height", rh).attr("fill", "transparent")
       .on("pointermove", (ev) => showTip(ev, `<h4>${esc(r.name)}</h4>${esc(r.ends)}` + tipRows([[css("--c1"), `Rent, hub ${lim} or less`, usdM(r.rc)], [css("--c-other"), `Rent, hub above ${lim}`, usdM(r.ro)],
         [null, "Share of its rent in cheap hours", pct(r.rc / (r.rc + r.ro))], [null, "Cheap hours it was binding", `${d3.format(",")(r.hc)} of ${d3.format(",")(hc)}`], [null, "Other hours it was binding", `${d3.format(",")(r.ho)} of ${d3.format(",")(ho)}`]])))
