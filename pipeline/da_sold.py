@@ -1,5 +1,5 @@
 """The Day-ahead offers page's "How the output was sold: day-ahead or real time" panel: each hour's real-time
-output of thermal, wind and solar units, split by how much of it was sold in the day-ahead market.
+output of thermal, wind, solar and battery units, split by how much of it was sold in the day-ahead market.
 Writes data/da_sold.json.gz.
 
 Each unit-hour's output (telemetered, the 60-day SCED average) is split three ways, in this order:
@@ -10,6 +10,15 @@ Each unit-hour's output (telemetered, the 60-day SCED average) is split three wa
        three-part award, and capped at it
   rt   the rest: output with no day-ahead sale visible at the plant, settled at the real-time price
        (it may still be hedged at a hub, bilaterally or through a PPA, none of which ERCOT shows)
+Batteries ("storage") are split the same way on their discharging (output and award above zero).
+Their charging is a second technology, "storage_chg": charging MW (output below zero, as a positive
+number) split into
+  3p   covered by the battery's own DAM charging award (the award below zero, capped at the charging)
+  rt   the rest, bought at the real-time price
+  over a DAM charging award beyond what it charged
+Energy-only bids at the node (a QSE buying day-ahead there) are not in the DAM day files, so the
+charging side has no "eo" share.
+
 and, beside them, not part of the stack:
   over day-ahead sales beyond the output (an award or own energy-only sale the unit did not
        produce), bought back at the real-time price; energy-only sales the point's output could not
@@ -44,7 +53,8 @@ from .commit_mix import BANDS, _bands
 from .store import read_json_gz, write_json_gz
 
 PATH = DATA_DIR / "da_sold.json.gz"
-TECHS = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar")
+TECHS = ("nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar", "storage", "storage_chg")
+CHG = "storage_chg"         # battery charging, drawn below zero on the page
 WAYS = ("3p", "eo", "rt", "over")
 MIN_FORMAT = 4
 
@@ -123,6 +133,15 @@ def build():
         for (sp, he), us in at.items():
             own = nodes.get(sp)
             res = split_hour(us, (own[0][he - 1] if own and he - 1 < len(own[0]) else 0.0))
+            for nm, o, a, _ in us:
+                if tech_of[nm] != "storage":
+                    continue
+                c, ac = max(-(o or 0.0), 0.0), max(-(a or 0.0), 0.0)
+                p3 = min(c, ac)
+                for b in bands[he - 1]:
+                    for w, x in (("3p", p3), ("rt", c - p3), ("over", ac - p3)):
+                        if x:
+                            agg[(month, he, CHG, w, b)] += x
             for nm, v in res.items():
                 t = tech_of[nm]
                 if t not in TECHS:

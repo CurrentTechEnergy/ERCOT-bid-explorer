@@ -157,10 +157,12 @@ pipeline/
                    (data/storage/): fleet and per-battery charging, discharging, limits, headroom,
                    state of charge, AS awards and capability, DAM energy and AS awards, and the
                    offer prices from the submitted curves (where discharge starts, where charging
-                   stops, MW bid to charge and offered to discharge at set prices); plus
+                   stops, MW bid to charge and offered to discharge at set prices), real-time
+                   and, from the DAM curves, day-ahead; plus
                    data/storage/series.json.gz, every day's fleet block for date-range charts,
                    and units.json.gz, one row a day per battery for the Unit page and the
-                   battery events (no downloads)
+                   battery events, with its day-ahead against real-time offers and the share of
+                   its output its DAM award covered (no downloads)
   trends.py        per-unit day files -> daily trends, starts, bidding changes (no downloads)
   events.py        decisions, groups, trends, renew_changes, dam_offers, operator turn-off points and the battery
                    daily rows -> one list of unit
