@@ -1,4 +1,5 @@
-/* Batteries: the fleet's charging and discharging by hour against its day-ahead awards, state of
+/* Batteries: the fleet's charging and discharging by hour against its day-ahead awards, the same
+   hours sorted by hub price (a price duration view), state of
    charge, offer prices, MW bid to charge (or offered to discharge) at set prices, unused room, and
    the same across days.  Reads data/storage/series.json.gz (pipeline/storage.py: every day's
    fleet block, [day][24] per field), data/hourly_context_60d.json.gz (real-time hub price) and
@@ -10,7 +11,7 @@
 
 const { tryJSON, showTip, hideTip, setCSV, tickFormat, fmtKind, axisFmt, css } = window.CX;
 const $ = (id) => document.getElementById(id);
-const S = { B: null, H: null, D: null, BB: null, day: null, win: "1", side: "chg" };
+const S = { B: null, H: null, D: null, BB: null, day: null, win: "1", side: "chg", pdc: "da" };
 const HUB = "HB_HUBAVG";
 const fmtMW = d3.format(",.0f");
 const fmtGW = d3.format(",.1f");
@@ -158,6 +159,107 @@ function drawFlow() {
   $("flow-sum").textContent = `The fleet charged ${fmtGW(gwh(chg))} GWh and discharged ${fmtGW(gwh(dis))} GWh${per}` +
     (dDis.some((v) => v != null) ? `; only ${fmtGW(gwh(dChg))} GWh of the charging and ${fmtGW(gwh(dDis))} GWh of the discharging was awarded day-ahead, and the rest was bought and sold in real time` : "") +
     (hc >= 0 && hd >= 0 ? `. Charging peaked in ${heLabel(hc)} (${fmtGW(Math.abs(chg[hc]))} GW) and discharging in ${heLabel(hd)} (${fmtGW(dis[hd])} GW).` : ".");
+}
+
+// ---- charging and discharging by price (a price duration view) -----------------------------
+// every hour of the chosen days, sorted by the hub price (day-ahead or real-time), with the
+// fleet's real-time discharging and charging (filled) and its day-ahead awards (dashed)
+function pdcHours() {
+  const rtAt = S.H ? new Map(S.H.dates.map((d, i) => [d, S.H.hub[i]])) : new Map();
+  const f = S.B.fleet, out = [];
+  dayIdx().forEach((i) => {
+    const d = S.B.dates[i], pr = S.pdc === "rt" ? rtAt.get(d) : (S.D && S.D.days[d] || {})[HUB];
+    if (!pr) return;
+    HOURS.forEach((h) => {
+      const p = pr[h], dis = f.dis[i] && f.dis[i][h], chg = f.chg[i] && f.chg[i][h];
+      if (p == null || dis == null || chg == null) return;
+      const dd = f.dam_dis[i] && f.dam_dis[i][h], dc = f.dam_chg[i] && f.dam_chg[i][h];
+      out.push({ d, h, p, dis: dis / 1000, chg: -chg / 1000, ddis: dd == null ? null : dd / 1000, dchg: dc == null ? null : -dc / 1000 });
+    });
+  });
+  return out.sort((a, b) => a.p - b.p);
+}
+// centred moving mean over k points either side (nulls skipped)
+const smooth = (a, k) => (k < 1 ? a : a.map((_, i) => {
+  const v = a.slice(Math.max(0, i - k), i + k + 1).filter((x) => x != null);
+  return v.length ? d3.mean(v) : null;
+}));
+
+function drawPdc() {
+  const el = $("pdc-chart");
+  $("pdc-note").textContent = winLabel();
+  const rows = pdcHours(), n = rows.length;
+  const which = S.pdc === "rt" ? "real-time" : "day-ahead";
+  if (n < 2) { $("pdc-sum").textContent = ""; staticLegend($("pdc-legend"), []); return emptyMsg(el, `No ${which} hub prices for these days.`); }
+  const k = n > 240 ? Math.round(n / 100) : 0;
+  // smoothed curves sit at each hour's middle; with few hours each is a step across its own share
+  const pct = rows.map((_, i) => ((k ? i + 0.5 : i) / n) * 100);
+  const xs = k ? pct : [...pct, 100];
+  const ext = (a) => (k ? a : [...a, a.at(-1)]);
+  const ser = [
+    { key: "dis", label: "Discharging (real time)", color: "--c7", area: true },
+    { key: "chg", label: "Charging (real time)", color: "--c7-soft", area: true },
+    { key: "ddis", label: "Day-ahead discharge award", color: "--c2", dash: "5 3" },
+    { key: "dchg", label: "Day-ahead charging award", color: "--c1", dash: "5 3" },
+  ];
+  ser.forEach((s) => { s.values = smooth(rows.map((r) => r[s.key]), k); });
+  staticLegend($("pdc-legend"), ser);
+
+  const w = Math.max(280, el.clientWidth || 600), m = { t: 18, r: 14, b: 30, l: 64 }, H1 = 150, gap = 26, H2 = 270, H = H1 + gap + H2;
+  const x = d3.scaleLinear().domain([0, 100]).range([m.l, w - m.r]);
+  const ps = rows.map((r) => r.p);
+  const yp = d3.scaleSymlog().constant(10).domain([Math.min(-10, d3.min(ps)), Math.max(100, d3.max(ps))]).range([H1, m.t]);
+  const pTicks = [-250, -50, -10, 0, 10, 25, 50, 100, 250, 1000, 5000].filter((v) => v >= yp.domain()[0] && v <= yp.domain()[1]);
+  const vals = ser.flatMap((s) => s.values).filter((v) => v != null);
+  const yg = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(0.5, d3.max(vals))]).nice().range([H - m.b, H1 + gap + 4]);
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${H}`);
+  const axisY = (y, ticks, fmt) => {
+    svg.append("g").attr("class", "gridline").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(-(w - m.l - m.r)).tickFormat(""));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickFormat(fmt).tickSizeOuter(0));
+  };
+  axisY(yp, pTicks, (v) => d3.format("$,")(v));
+  axisY(yg, yg.ticks(6), (v) => fmtGW(v));
+  svg.append("text").attr("class", "axis-title").attr("x", m.l).attr("y", 10).text(w < 560 ? `Hub price, ${which} ($/MWh)` : `Hub average price, ${which} ($/MWh, log scale above $10)`);
+  svg.append("text").attr("class", "axis-title").attr("x", m.l).attr("y", H1 + gap - 2).text(w < 560 ? "Fleet GW (charging below zero)" : "Fleet discharging and charging in those hours, GW (charging below zero)");
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(w < 560 ? [0, 25, 50, 75, 100] : [0, 10, 25, 50, 75, 90, 100]).tickFormat((v) => `${v}%`).tickSizeOuter(0));
+  svg.append("text").attr("class", "axis-title").attr("x", w - m.r).attr("y", H - 2).attr("text-anchor", "end").text("Share of hours, cheapest first");
+  [10, 90].forEach((q) => {
+    const xq = x(q), pq = d3.quantile(ps, q / 100);
+    svg.append("line").attr("class", "gridline-v").attr("x1", xq).attr("x2", xq).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", css("--line")).attr("stroke-dasharray", "2 3");
+    svg.append("text").attr("class", "axis-title").attr("x", q < 50 ? xq + 4 : xq - 4).attr("text-anchor", q < 50 ? "start" : "end").attr("y", m.t + 12).text(`${q}%: ${fmtPrice(pq)}`);
+  });
+  svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", w - m.r).attr("y1", yp(0)).attr("y2", yp(0));
+  svg.append("path").attr("fill", "none").attr("stroke", css("--ink-2")).attr("stroke-width", 2)
+    .attr("d", d3.line().curve(k ? d3.curveLinear : d3.curveStepAfter).x((_, i) => x(xs[i])).y((v) => yp(v))(ext(ps)));
+  ser.filter((s) => s.area).forEach((s) => svg.append("path").attr("fill", css(s.color)).attr("stroke", "none")
+    .attr("d", d3.area().defined((v) => v != null).curve(k ? d3.curveLinear : d3.curveStepAfter).x((_, i) => x(xs[i])).y0(yg(0)).y1((v) => yg(v))(ext(s.values))));
+  ser.filter((s) => !s.area).forEach((s) => svg.append("path").attr("fill", "none").attr("stroke", css(s.color)).attr("stroke-width", 2).attr("stroke-dasharray", s.dash)
+    .attr("d", d3.line().defined((v) => v != null).curve(k ? d3.curveLinear : d3.curveStepAfter).x((_, i) => x(xs[i])).y((v) => yg(v))(ext(s.values))));
+  svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", w - m.r).attr("y1", yg(0)).attr("y2", yg(0));
+  const cross = svg.append("line").attr("class", "crosshair").attr("y1", m.t).attr("y2", H - m.b).style("display", "none");
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+    .on("pointermove", (ev) => {
+      const i = Math.max(0, Math.min(n - 1, Math.floor((x.invert(d3.pointer(ev)[0]) / 100) * n))), r = rows[i];
+      cross.style("display", null).attr("x1", x(((i + 0.5) / n) * 100)).attr("x2", x(((i + 0.5) / n) * 100));
+      showTip(ev, `<h4>${fmtPct(i / n)} of hours were cheaper</h4><p class="tip-body">${fmtDate(parseDate(r.d))}, ${heLabel(r.h)}: ${which} hub ${fmtPrice(r.p)}</p><table>` +
+        ser.filter((s) => s.values[i] != null).map((s) => `<tr><td><span class="sw" style="background:var(${s.color})"></span></td><td>${s.label}</td><td class="n">${fmtGW(Math.abs(s.values[i]))} GW</td></tr>`).join("") +
+        `</table>${k ? '<p class="tip-body">GW smoothed over nearby hours.</p>' : ""}`);
+    })
+    .on("pointerleave", () => { cross.style("display", "none"); hideTip(); });
+  el.replaceChildren(svg.node());
+  setCSV(el, ["date", "hour_ending", `${which}_hub_price`, "discharging_gw", "charging_gw", "da_discharge_award_gw", "da_charging_award_gw"],
+    rows.map((r) => [r.d, r.h + 1, r.p, r.dis, -r.chg, r.ddis, r.dchg == null ? null : -r.dchg]), `Battery charging and discharging by ${which} price ${S.day}${S.win === "1" ? "" : ` (${S.win} days)`}`);
+
+  // the cheapest and dearest tenth of hours, unsmoothed
+  const tenth = Math.max(1, Math.round(n / 10)), lo = rows.slice(0, tenth), hi = rows.slice(n - tenth);
+  const share = (a, num, den) => { const d = d3.sum(a, (r) => Math.abs(r[den])); return d > 0 ? d3.sum(a, (r) => Math.abs(r[num] || 0)) / d : null; };
+  const sl = share(lo, "dchg", "chg"), sh = share(hi, "ddis", "dis");
+  $("pdc-sum").textContent = (n <= 24 ? "One day has only 24 hours; pick 30 days or All days for the full curve. " : "") +
+    `In the cheapest tenth of hours (${which} hub up to ${fmtPrice(d3.quantile(ps, 0.1))}) the fleet charged ${fmtGW(d3.mean(lo, (r) => -r.chg))} GW on average` +
+    (sl == null ? "" : `, ${fmtPct(sl)} of it bought day-ahead`) +
+    `. In the dearest tenth (from ${fmtPrice(d3.quantile(ps, 0.9))}) it discharged ${fmtGW(d3.mean(hi, (r) => r.dis))} GW` +
+    (sh == null ? "." : `, ${fmtPct(sh)} of it sold day-ahead.`);
 }
 
 function drawSoc() {
@@ -361,14 +463,14 @@ function drawDays() {
     (pc > ppc && pd < ppd ? `: they bought ${pc - ppc > ppd - pd ? "well" : "a little"} too high and sold ${ppd - pd > pc - ppc ? "well" : "a little"} below the peak.` : ".");
 }
 
-const VIEW_KEYS = { date: "day", win: "win", side: "side", tb: "tb" };
+const VIEW_KEYS = { date: "day", win: "win", side: "side", tb: "tb", pdc: "pdc" };
 function saveView() { window.CX.writeHash({ ...window.CX.readHash(), day: null, ...Object.fromEntries(Object.entries(VIEW_KEYS).map(([k, sk]) => [k, S[sk]])) }); }
 // links from before the shared day picker carry the day as day
 function loadView() { const v = window.CX.readHash(); if (v.day && !v.date) v.date = v.day; Object.entries(VIEW_KEYS).forEach(([k, sk]) => { if (v[k] != null) S[sk] = v[k]; }); }
 // d: a picker day, or any day of the series (a chart click); the picker settles it on a listed day
 function setDay(d) { S.day = S.picker.set(d); drawAll(); saveView(); }
 
-function drawAll() { ["offer-note", "bid-note", "head-note"].forEach((id) => { $(id).textContent = winLabel(); }); drawFlow(); drawSoc(); drawOffers(); drawBids(); drawHeadroom(); drawDays(); }
+function drawAll() { ["offer-note", "bid-note", "head-note"].forEach((id) => { $(id).textContent = winLabel(); }); drawFlow(); drawPdc(); drawSoc(); drawOffers(); drawBids(); drawHeadroom(); drawDays(); }
 
 async function boot() {
   [S.B, S.H, S.D, S.BB] = await Promise.all([tryJSON("data/storage/series.json.gz"), tryJSON("data/hourly_context_60d.json.gz"), tryJSON("data/dam_hubs.json.gz"), tryJSON("data/storage/bench.json.gz")]);
@@ -389,6 +491,7 @@ async function boot() {
   if (!["1", "7", "30", "all"].includes(S.win)) S.win = "1";
   if (!["chg", "dis"].includes(S.side)) S.side = "chg";
   if (!["rt", "da"].includes(S.tb)) S.tb = "rt";
+  if (!["rt", "da"].includes(S.pdc)) S.pdc = "da";
   S.picker = CX.dayPicker("bday", { days: dates, main: true, value: dates.includes(S.day) ? S.day : await CX.latest60(), onChange: setDay });
   S.day = S.picker.get();
   setSeg("bwin", S.win);
@@ -396,6 +499,8 @@ async function boot() {
   bindSeg("bside", "side", drawBids);
   setSeg("tbm", S.tb);
   bindSeg("tbm", "tb", drawDays);
+  setSeg("pdcm", S.pdc);
+  bindSeg("pdcm", "pdc", drawPdc);
   drawAll();
   window.CX.init();
   saveView();
