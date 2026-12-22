@@ -91,7 +91,7 @@
         <h2>Charging and discharging by price <span class="h-note" id="pdc-note"></span></h2>
         <p class="note">The same hours as above, sorted from the cheapest hub price to the dearest, with what the fleet did in each and how much of it was settled day-ahead. Cheap hours sit on the left, where batteries charge; the peak sits on the right, where they discharge.</p>
         <p class="note" id="pdc-sum"></p>
-        <details class="how"><summary>How it's built</summary><p class="note">Every hour of the days chosen above, sorted by the hub average price (day-ahead or real-time, picked below). The top chart is that price; the bottom one is the fleet's discharging (above zero) and charging (below zero) in the same hours, from SCED base points (filled), with its own day-ahead energy awards as dashed lines. With more than 240 hours the bottom chart is smoothed over about 1% of the hours so it reads as a curve. Day-ahead AS awards are not included.</p></details>
+        <details class="how"><summary>How it's built</summary><p class="note">Every hour of the days chosen above, sorted by the hub average price (day-ahead or real-time, picked below). The top chart is that price; the bottom one is the fleet's discharging (above zero) and charging (below zero) in the same hours, from SCED base points (purple), with its own day-ahead energy awards drawn over them in teal, the site's colour for day-ahead awards. Where the award is larger than what the fleet did, only teal shows. With more than 240 hours the bottom chart is smoothed over about 1% of the hours so it reads as a curve. Day-ahead AS awards are not included.</p></details>
       </div>
     </div>
     <div class="ctl-row">

@@ -163,7 +163,7 @@ function drawFlow() {
 
 // ---- charging and discharging by price (a price duration view) -----------------------------
 // every hour of the chosen days, sorted by the hub price (day-ahead or real-time), with the
-// fleet's real-time discharging and charging (filled) and its day-ahead awards (dashed)
+// fleet's real-time discharging and charging and its day-ahead awards drawn over them
 function pdcHours() {
   const rtAt = S.H ? new Map(S.H.dates.map((d, i) => [d, S.H.hub[i]])) : new Map();
   const f = S.B.fleet, out = [];
@@ -197,13 +197,15 @@ function drawPdc() {
   const xs = k ? pct : [...pct, 100];
   const ext = (a) => (k ? a : [...a, a.at(-1)]);
   const ser = [
-    { key: "dis", label: "Discharging (real time)", color: "--c7", area: true },
-    { key: "chg", label: "Charging (real time)", color: "--c7-soft", area: true },
-    { key: "ddis", label: "Day-ahead discharge award", color: "--c2", dash: "5 3" },
-    { key: "dchg", label: "Day-ahead charging award", color: "--c1", dash: "5 3" },
+    // battery purples as in the flow chart above; the day-ahead award in the site's award teal
+    // (style.css: one meaning, one color), drawn over the real-time area
+    { key: "dis", label: "Discharged in real time", color: "--c7" },
+    { key: "chg", label: "Charged in real time", color: "--c7-soft" },
+    { key: "ddis", label: "Day-ahead award (sold or bought)", color: "--award" },
+    { key: "dchg", label: "Day-ahead charging award", color: "--award", noKey: true },
   ];
   ser.forEach((s) => { s.values = smooth(rows.map((r) => r[s.key]), k); });
-  staticLegend($("pdc-legend"), ser);
+  staticLegend($("pdc-legend"), ser.filter((s) => !s.noKey));
 
   const w = Math.max(280, el.clientWidth || 600), m = { t: 18, r: 14, b: 30, l: 64 }, H1 = 150, gap = 26, H2 = 270, H = H1 + gap + H2;
   const x = d3.scaleLinear().domain([0, 100]).range([m.l, w - m.r]);
@@ -232,10 +234,8 @@ function drawPdc() {
   svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", w - m.r).attr("y1", yp(0)).attr("y2", yp(0));
   svg.append("path").attr("fill", "none").attr("stroke", css("--ink-2")).attr("stroke-width", 2)
     .attr("d", d3.line().curve(k ? d3.curveLinear : d3.curveStepAfter).x((_, i) => x(xs[i])).y((v) => yp(v))(ext(ps)));
-  ser.filter((s) => s.area).forEach((s) => svg.append("path").attr("fill", css(s.color)).attr("stroke", "none")
+  ser.forEach((s) => svg.append("path").attr("fill", css(s.color)).attr("stroke", "none")
     .attr("d", d3.area().defined((v) => v != null).curve(k ? d3.curveLinear : d3.curveStepAfter).x((_, i) => x(xs[i])).y0(yg(0)).y1((v) => yg(v))(ext(s.values))));
-  ser.filter((s) => !s.area).forEach((s) => svg.append("path").attr("fill", "none").attr("stroke", css(s.color)).attr("stroke-width", 2).attr("stroke-dasharray", s.dash)
-    .attr("d", d3.line().defined((v) => v != null).curve(k ? d3.curveLinear : d3.curveStepAfter).x((_, i) => x(xs[i])).y((v) => yg(v))(ext(s.values))));
   svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", w - m.r).attr("y1", yg(0)).attr("y2", yg(0));
   const cross = svg.append("line").attr("class", "crosshair").attr("y1", m.t).attr("y2", H - m.b).style("display", "none");
   svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
