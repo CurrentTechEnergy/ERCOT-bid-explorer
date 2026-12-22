@@ -1,5 +1,5 @@
 """Ancillary services (AS) for the Ancillary services page: what each technology offers, what it is
-awarded and what that pays, day-ahead and in real time, since RTC+B (DAM of Dec 6, 2025), and who
+awarded and what that pays, day-ahead and in real time, since RTC+B (Dec 7, 2025), and who
 held AS by month since 2019.
 
 Sources, all read from the raw store only (never asked of ERCOT here; the update run has already
@@ -76,7 +76,8 @@ from .store import read_json_gz, write_json_gz
 FORMAT = 1
 DAY_DIR = DATA_DIR / "as"
 PATH, HIST = DATA_DIR / "as.json.gz", DATA_DIR / "as_hist.json.gz"
-START = "2025-12-06"            # first day-ahead market under RTC+B
+START = "2025-12-07"            # RTC+B began Dec 5, 2025, but the Dec 6 SCED file's battery Reg Up and Reg Down award
+                                # columns hold other fields (limits and offer prices), so its awards are unusable
 LAG, SLACK = 60, 3
 MAX_DAYS = 12                   # days built in a normal run (about 15 seconds each); the update workflow's as_days asks for more
 CHEAP = 10.0
@@ -353,6 +354,9 @@ def sced_day(blob: bytes) -> tuple:
                     v = np.nanmax(np.column_stack([np.nan_to_num(_num(f[c])) for c in cols]), axis=1) * RAMP_MIN.get(svc, 1)
             v = np.where(status == "OUT", 0.0, np.nan_to_num(v))
             cap.update(((s, u, svc), x) for s, u, x in zip(slot, unit, v) if x > 0)
+    bad = sorted({f"{svc} {t}" for svc, by in award.items() for t, v in by.items() if v.min() < -1})
+    if bad:         # an award can't be negative: the file's columns hold something else
+        raise ValueError(f"negative AS awards for {bad}")
     o = _offer_lines(zf, runs)
     unit = _names(o["Resource Name"])
     ok = np.array([u in tech_of for u in unit], bool)
@@ -528,7 +532,10 @@ def _energy(months, used) -> dict:
 def build(index: dict | None = None) -> dict | None:
     """data/as.json.gz from the monthly history and the day files."""
     hist = read_json_gz(HIST, default=None)
-    days = [d for d in day_files() if d >= START]
+    for d in day_files():
+        if d < START:
+            (DAY_DIR / f"{d}.json.gz").unlink()
+    days = day_files()
     if hist is None and not days:
         warn("ancillary services: no history and no day files; as.json.gz left as it is")
         return None
