@@ -16,7 +16,9 @@ git fetch --unshallow origin "$branch" 2>/dev/null || git fetch origin "$branch"
 
 for attempt in 1 2 3 4 5; do
   git fetch origin "$branch"
-  if ! git rebase "origin/$branch"; then
+  # --autostash: a run can leave a generated file changed outside its data commit; without it
+  # git refuses to rebase at all whenever main moved during the run (Goal run, Dec 21 2026)
+  if ! git rebase --autostash "origin/$branch"; then
     conflicted=$(git diff --name-only --diff-filter=U)
     if [ -z "$conflicted" ]; then
       echo "::warning::Rebase failed without a file conflict; backing out"
