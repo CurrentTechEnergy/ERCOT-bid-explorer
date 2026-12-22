@@ -283,6 +283,7 @@ jobs:
             done
           fi
           git reset -q        # leave the files in the work tree; "Commit new data" adds them
+          python -m pipeline.ancillary        # as.json.gz comes from the day files in seconds: build it with the current code
           echo "Held data from $(git log -1 --format='%s (%h)' "$held")"
 
       # Compares each new or changed day with ERCOT's own aggregates and checks it for internal
