@@ -604,7 +604,7 @@ def build(index: dict | None = None) -> dict | None:
                 by_hour["price"].setdefault(k, {})[key[1]] = [[round(n / c, 2) if c else None for n, c in zip(*r)] for r in zip(a[0], a[1])]
     energy = _energy(new, set(used))
     n_h = 24 * len(used)
-    out = {"from": used[0] if used else None, "through": used[-1] if used else None, "days": len(used), "services": SERVICES,
+    out = {"from": used[0] if used else None, "through": used[-1] if used else None, "days": len(used), "day_list": days, "services": SERVICES,
            "cheap": CHEAP, "cheap_hours": cheap_h, "months": months, "hours": hours, "held": held, "price": price, "by_hour": by_hour,
            "pay": {"months": new, "days": n_days.astype(int).tolist(),
                    **{t: {"as_da": np.round(p["as_da"]).tolist(), "as_rt": np.round(p["as_rt"]).tolist(), "energy": energy.get(t),
