@@ -561,7 +561,7 @@ def _shadow_checks(day):
     """Constraint months (pipeline/shadow.py), days read with area limits: hours ending 1 to 24, no
     negative rent, runs an hour in range, flow and rent on every row, at least one area limit in
     every month (they have blank stations, and were once dropped for it), and a whole month's rent
-    within 10% of the published figure where there is one."""
+    within 2% of the published figure where there is one."""
     from calendar import monthrange
     from .shadow import COLUMNS, DIR as SHADOW_DIR, PUBLISHED_RENT
     bad, n = [], 0
@@ -582,7 +582,7 @@ def _shadow_checks(day):
         pub = PUBLISHED_RENT.get(f["month"])
         if pub and len(full) == monthrange(*map(int, f["month"].split("-")))[1]:
             got = sum(r[ix["rent"]] or 0 for r in rows) / 1e6
-            if abs(got / pub - 1) > 0.10:
+            if abs(got / pub - 1) > 0.02:
                 bad.append(f"{f['month']}: rent ${got:.1f}M, published ${pub:.1f}M")
     if n:
         day.add("shadow", "warning" if bad else "ok", f"{len(bad)} problem(s), e.g. {bad[:4]}" if bad else f"{n} days")
