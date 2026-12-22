@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ancillary services: offers, holders, prices · ERCOT Bids</title>
+<meta name="description" content="ERCOT ancillary services (Reg Up, Reg Down, RRS, ECRS, Non-Spin): offer curves by technology day-ahead and in real time, who holds each service, what it clears at, and whether it pays coal and gas units to stay online in cheap hours.">
+<link rel="canonical" href="https://ercotbids.currenttech.energy/ancillary.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ERCOT Bids · CurrentTech Energy">
+<meta property="og:title" content="Ancillary services: offers, holders, prices">
+<meta property="og:description" content="ERCOT ancillary services (Reg Up, Reg Down, RRS, ECRS, Non-Spin): offer curves by technology day-ahead and in real time, who holds each service, what it clears at, and whether it pays coal and gas units to stay online in cheap hours.">
+<meta property="og:url" content="https://ercotbids.currenttech.energy/ancillary.html">
+<meta property="og:image" content="https://ercotbids.currenttech.energy/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .kpis { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-bottom: 10px; }
+  .kpi { display: flex; flex-direction: column; gap: 2px; max-width: 30ch; }
+  .kpi .v { font: 500 20px var(--font-data); font-variant-numeric: tabular-nums; }
+  .kpi .k { font-size: 12px; color: var(--ink-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--ink-2); margin: 4px 0 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 16px; height: 0; border-top: 2px solid currentColor; display: inline-block; }
+  .legend i.dash { border-top-style: dashed; }
+  .legend i.area { height: 10px; border: 0; border-radius: 2px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pair h3 { font: 500 13px var(--font-ui); margin: 0 0 2px; }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+  #offers-table table, #stay-units table { font-size: 12.5px; }
+  .ctl-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; }
+  .ctl-row .ctl { max-width: 100%; }
+</style>
+</head>
+<body data-panel-links>
+<div class="page">
+
+<header class="masthead">
+  <div class="brand">
+    <div class="nav-row"><nav class="nav" aria-label="Pages"><a href="./">Will fossil turn off?</a><a href="day-in-ercot.html">A day in ERCOT</a><a href="prices.html">Prices</a><a href="dayahead.html">Day-ahead offers</a><a href="turn-ons-and-turn-offs.html">Turn-ons and Turn-offs</a><a href="realtime.html">Real-time offers</a><a href="thermal.html">Thermal</a><a href="renewables.html">Renewables</a><a href="batteries.html">Batteries</a><a href="ancillary.html" aria-current="page">Ancillary services</a><a href="load.html">Load</a><a href="unit.html">Units</a><span class="nav-sep" aria-hidden="true"></span><a href="changes.html" class="aux">What's changing</a><a href="guide.html" class="aux">How offers work</a></nav></div>
+    <h1>Ancillary services</h1>
+    <p class="sub">Reserves ERCOT buys on top of energy: who offers them and at what price, who ends up holding them, and what they pay. Day-ahead and real time, since the two were first bought together with energy on Dec 5, 2025 (RTC+B), with day-ahead history back to 2019.</p>
+  </div>
+  <p class="status" id="status">Loading data…</p>
+</header>
+
+<main>
+  <section class="ctl-row page-ctl" aria-label="Day and hour">
+    <div class="ctl">
+      <label class="lbl" for="aday">Operating day</label>
+      <div class="date-step"><button type="button" class="step">&#8249;</button><select id="aday"></select><button type="button" class="step">&#8250;</button></div>
+    </div>
+    <div class="ctl ctl-hour">
+      <label class="lbl" for="ahour">Hour ending <output id="ahour-out"></output></label>
+      <input type="range" id="ahour" min="1" max="24" step="1">
+    </div>
+  </section>
+
+  <div class="section-h"><h2>One hour</h2></div>
+
+  <section class="panel panel-wide" id="offers-panel">
+    <div class="panel-head">
+      <div>
+        <h2>AS offer curves <span class="h-note" id="offers-h"></span></h2>
+        <p class="note">How many GW each technology offers of one service at or below each price. The line marks what the service cleared at. This is GW offered, not the whole fleet: offering is voluntary day-ahead. The same MW can be offered for several services, so curves can't be added across services.</p>
+        <details class="how"><summary>How it's built</summary><p class="note">A resource's offer blocks for the service, added up by price. A combined-cycle train counts once, at its largest configuration offered. Day-ahead: the offers in the 60-day DAM disclosure; AS already self-arranged by a company is not in it. Real time: the AS offers in the 60-day SCED disclosure, averaged over the SCED runs in the hour, leaving out units on outage and capped at the capability ERCOT reports for each unit, because raw real-time offers often exceed what a unit can deliver. Real-time offers near $2,000 look like placeholders rather than prices anyone expects.</p></details>
+      </div>
+      <div class="panel-tools">
+        <div class="seg seg-sm" role="radiogroup" aria-label="Market" id="o-mkt"><button type="button" role="radio" data-v="da">Day-ahead</button><button type="button" role="radio" data-v="rt">Real time</button></div>
+        <div class="seg seg-sm" role="radiogroup" aria-label="Service" id="o-svc"><button type="button" role="radio" data-v="regup" title="Raises output second by second to hold frequency">Reg Up</button><button type="button" role="radio" data-v="regdn" title="Lowers output second by second to hold frequency">Reg Down</button><button type="button" role="radio" data-v="rrs" title="Responsive Reserve: catches a sudden frequency drop, such as a large unit tripping">RRS</button><button type="button" role="radio" data-v="ecrs" title="ERCOT Contingency Reserve: available within 10 minutes">ECRS</button><button type="button" role="radio" data-v="nspin" title="Available within 30 minutes; a quick-start unit can sell it while offline">Non-Spin</button></div>
+        <div class="seg seg-sm" role="radiogroup" aria-label="Price range" id="o-xr"><button type="button" role="radio" data-v="low" title="$0 to $25, or past the clearing price if that is higher">to $25+</button><button type="button" role="radio" data-v="mid">to $100</button><button type="button" role="radio" data-v="full" title="$0 to $5,000, compressed scale">Full range</button></div>
+        <div class="seg seg-sm" role="radiogroup" aria-label="Chart style" id="o-mode"><button type="button" role="radio" data-v="lines">Lines</button><button type="button" role="radio" data-v="stack">Stacked</button></div>
+        <div class="seg seg-sm" role="radiogroup" aria-label="Axis orientation" id="o-axes"><button type="button" role="radio" data-v="price_x" title="Price across the bottom, GW up the side">Price on x</button><button type="button" role="radio" data-v="price_y" title="GW across the bottom, price up the side (supply-curve view)">Price on y</button></div>
+      </div>
+    </div>
+    <div class="legend" id="offers-legend"></div>
+    <div class="chart" id="offers-chart"></div>
+    <p class="note" id="offers-note"></p>
+    <div id="offers-table" class="scroll-x"></div>
+  </section>
+
+  <div class="section-h"><h2>Across days</h2></div>
+
+  <section class="ctl-row" aria-label="Service and hours">
+    <div class="ctl"><span class="lbl">Service</span><div class="seg seg-sm" role="radiogroup" aria-label="Service" id="h-svc"><button type="button" role="radio" data-v="all">All</button><button type="button" role="radio" data-v="regup" title="Raises output second by second to hold frequency">Reg Up</button><button type="button" role="radio" data-v="regdn" title="Lowers output second by second to hold frequency">Reg Down</button><button type="button" role="radio" data-v="rrs" title="Responsive Reserve: catches a sudden frequency drop, such as a large unit tripping">RRS</button><button type="button" role="radio" data-v="ecrs" title="ERCOT Contingency Reserve: available within 10 minutes">ECRS</button><button type="button" role="radio" data-v="nspin" title="Available within 30 minutes; a quick-start unit can sell it while offline">Non-Spin</button></div></div>
+    <div class="ctl"><span class="lbl">Hours</span><div class="seg seg-sm" role="radiogroup" aria-label="Hours" id="h-win"><button type="button" role="radio" data-v="all">All</button><button type="button" role="radio" data-v="cheap" title="Day-ahead system lambda at $10 or less">Cheap hours</button><button type="button" role="radio" data-v="top4" title="Each day's four highest day-ahead system lambdas">4 priciest a day</button></div></div>
+  </section>
+
+  <section class="panel panel-wide" id="held-panel">
+    <div class="panel-head"><div><h2>Who holds it, day-ahead <span class="h-note" id="held-h"></span></h2><p class="note" id="held-note"></p></div></div>
+    <div class="legend" id="held-legend"></div>
+    <div class="chart" id="held-chart"></div>
+  </section>
+
+  <section class="panel panel-wide" id="sold-panel">
+    <div class="panel-head"><div><h2>Sold day-ahead against real time <span class="h-note" id="sold-h"></span></h2><p class="note">Average GW awarded in each market. Part of the gap is what the day-ahead results leave out: AS a company arranged for itself. In real time that shows up on the unit that carries it. AS sold day-ahead with no resource behind it has to be bought back or covered in real time.</p></div></div>
+    <div class="legend" id="sold-legend"></div>
+    <div class="pair">
+      <div><h3 id="sold-svc-h">By service</h3><div class="chart" id="sold-svc"></div></div>
+      <div><h3 id="sold-hour-h">By hour of day</h3><div class="legend" id="sold-hour-legend"></div><div class="chart" id="sold-hour"></div></div>
+    </div>
+  </section>
+
+  <section class="panel panel-wide" id="price-panel">
+    <div class="panel-head"><div><h2>What it clears at <span class="h-note" id="price-h"></span></h2><p class="note" id="price-note"></p></div></div>
+    <div class="legend" id="price-legend"></div>
+    <div class="pair">
+      <div><h3>By month (compressed scale)</h3><div class="chart" id="price-month"></div></div>
+      <div><h3 id="price-hour-h">By hour of day</h3><div class="chart" id="price-hour"></div></div>
+    </div>
+  </section>
+
+  <section class="panel panel-wide" id="pay-panel">
+    <div class="panel-head"><div><h2>What it pays each technology <span class="h-note" id="pay-h"></span></h2><p class="note">AS revenue per kW of the technology's whole fleet per month, all services: day-ahead awards at the day-ahead price, plus the real-time change from them at the real-time price. Spread over the whole fleet, so units that sell AS earn more than this and units that don't earn nothing.</p>
+      <details class="how"><summary>How it's built</summary><p class="note">Capacity is the largest HSL each unit reported that day, summed by technology and averaged. A month is 30.4 days. The share is AS revenue over AS plus energy revenue, where energy is day-ahead sales plus the real-time change from them. Batteries' energy revenue is net of what they paid to charge. Load resources are left out: their capacity isn't in the data.</p></details></div></div>
+    <div class="legend" id="pay-legend"></div>
+    <div class="pair">
+      <div><h3>Average since RTC+B</h3><div class="chart" id="pay-bars"></div></div>
+      <div><h3>By month</h3><div class="chart" id="pay-month"></div></div>
+    </div>
+  </section>
+
+  <section class="panel panel-wide" id="stay-panel">
+    <div class="panel-head"><div><h2>Does it keep coal and gas online in cheap hours? <span class="h-note" id="stay-h"></span></h2><p class="note" id="stay-note"></p></div></div>
+    <div class="kpis" id="stay-kpis"></div>
+    <div class="legend" id="stay-legend"></div>
+    <div class="chart" id="stay-chart"></div>
+    <h3>Units that sold the most day-ahead AS in cheap hours</h3>
+    <div class="units-wrap" id="stay-units"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Source: ERCOT EMIL products NP3-966-ER (60-Day DAM Disclosure: AS offers, awards and clearing prices), NP3-965-ER (60-Day SCED Disclosure: real-time AS offers, awards and capability), NP6-331-CD (real-time AS clearing prices) and NP4-523-CD (DAM system lambda). Updated with every data run; offers and awards arrive with the 60-day data, about two months behind.</p>
+  <p>Hours are ERCOT hour ending in Central prevailing time: HE 13 is noon to 1 pm. Dates are operating days.</p>
+  <p>Made by <a href="https://currenttech.energy">currenttech.energy</a> · <a href="contact.html">Contact</a></p>
+  <p>Not affiliated with or endorsed by ERCOT. ERCOT is a registered trademark of the Electric Reliability Council of Texas, Inc.</p>
+  <p>© 2026 CurrentTech Energy. All rights reserved. For information only; not trading or investment advice. Built with AI coding tools; figures are computed from ERCOT reports, and explanations and company names may contain errors. <a href="terms.html">Terms and privacy</a></p>
+</footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="vendor/d3.min.js"></script>
+<script src="common.js"></script>
+<script src="ancillary.js"></script>
+</body>
+</html>
