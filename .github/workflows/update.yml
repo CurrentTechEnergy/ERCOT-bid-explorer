@@ -62,6 +62,9 @@ on:
         type: boolean
         required: false
         default: false
+      as_days:
+        description: "Ancillary services day files to build in this run, from the raw store only (default 12, about 15 seconds each)"
+        required: false
       publish_held:
         description: "Publish the data a run held back on the held-data branch when its accuracy check failed: check it again with the current code and, if it passes, commit it and deploy. Fetches nothing"
         type: boolean
@@ -245,7 +248,9 @@ jobs:
           REBUILD_ALL: ${{ github.event.inputs.rebuild_all == 'true' && '1' || '' }}
           MIS_DOCS: ${{ github.event.inputs.mis_docs }}
           REFILL_PRICES: ${{ github.event.inputs.refill_prices }}
+          AS_DAYS: ${{ github.event.inputs.as_days }}
         run: |
+          [[ "$AS_DAYS" =~ ^[0-9]*$ ]] || { echo "::error::as_days is a number"; exit 1; }
           if [ -n "$MIS_DOCS" ]; then
             # ids only: digits and spaces
             [[ "$MIS_DOCS" =~ ^[0-9\ ]+$ ]] || { echo "::error::mis_docs takes document ids separated by spaces"; exit 1; }

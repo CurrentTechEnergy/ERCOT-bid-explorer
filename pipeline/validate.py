@@ -38,6 +38,12 @@ consistency:
   wear              run hours and starts by year (pipeline/wear.py), checked once per run under
                     the pseudo-day "events": hours add up, starts split into hot, intermediate
                     and cold
+  as_day            ancillary services day file (pipeline/ancillary.py): 24 hours of every curve and
+                    award, curves that never fall as price rises, awards within the MW offered
+                    (warning), and day-ahead awards by technology equal to the DAM day file's
+  as_months         the Ancillary services page's months, checked once per run under the pseudo-day
+                    "events": one value per month and window, none negative, and the coal and gas
+                    units' awards adding up to their technologies'
   shadow            constraint months (pipeline/shadow.py), checked once per run under the
                     pseudo-day "events" (warning): hours and runs in range, flow and rent on every
                     row, no negative rent, and at least one area limit in every month
@@ -186,6 +192,8 @@ def check_day(date, have):
     pr = read_json_gz(DATA_DIR / "prices" / f"{date}.json.gz") if date in have["prices"] else None
     dam = read_json_gz(DATA_DIR / "dam" / f"{date}.json.gz") if date in have.get("dam", ()) else None
 
+    if date in have.get("as", ()):
+        _as_day_checks(day, read_json_gz(DATA_DIR / "as" / f"{date}.json.gz"), dam)
     if d2:
         _runs_check(day, "2d", d2["runs"], date)
     if d6:
@@ -504,6 +512,70 @@ def _lsl_floor_checks(day):
             bad.append(f"{r[0]} floor {tot} / fossil {fos}")
     day.add("lsl_floor", "error" if bad else "ok",
             f"{len(bad)} problem(s), e.g. {bad[:4]}" if bad else f"{len(rows)} days, {f.get('from')} to {f.get('through')}")
+
+
+def _as_day_checks(day, x, dam):
+    """One day's AS offers and awards (pipeline/ancillary.py)."""
+    from .ancillary import GRID
+    shape, falls, over, off = [], [], [], []
+    for mk in ("da", "rt"):
+        for s, by in x["offers"][mk].items():
+            for t, c in by.items():
+                a = np.array(c, float)
+                if a.shape != (24, len(GRID)):
+                    shape.append(f"{mk} {s} {t}")
+                elif (np.diff(a, axis=1) < 0).any() or a.min() < 0:
+                    falls.append(f"{mk} {s} {t}")
+        for s, by in x["award"][mk].items():
+            for t, v in by.items():
+                if len(v) != 24:
+                    shape.append(f"award {mk} {s} {t}")
+                    continue
+                top = np.array(x["offers"][mk].get(s, {}).get(t) or np.zeros((24, len(GRID))), float)[:, -1]
+                h = int(np.argmax(np.array(v) - top))
+                if v[h] > top[h] * 1.05 + 25:
+                    over.append(f"{mk} {s} {t} HE {h + 1}: {v[h]:.0f} MW awarded, {top[h]:.0f} offered")
+    day.add("as_day", "error" if shape or falls else "ok",
+            f"{len(shape)} series of the wrong size, {len(falls)} falling curve(s), e.g. {(shape + falls)[:3]}" if shape or falls
+            else "24 hours, curves never fall")
+    if over:
+        day.add("as_offered", "warning", f"{len(over)} award(s) above the MW offered, e.g. {over[:3]}")
+    tot = {}
+    for u in ((dam or {}).get("units") or {}).values():
+        for s, v in (u.get("as") or {}).items():
+            tot[s, u["tech"]] = tot.get((s, u["tech"]), 0.0) + sum(q or 0 for q in v[:24])
+    if dam:
+        mine = {(s, t): sum(v) for s, by in x["award"]["da"].items() for t, v in by.items() if t not in ("load", "as_only")}
+        bad = [f"{k[1]} {k[0]}: {mine.get(k, 0):.0f} against {tot.get(k, 0):.0f} MWh" for k in set(mine) | set(tot)
+               if abs(mine.get(k, 0) - tot.get(k, 0)) > 5 + 0.01 * tot.get(k, 0)]
+        day.add("as_awards", "error" if bad else "ok",
+                f"{len(bad)} total(s) off the DAM day file, e.g. {bad[:3]}" if bad else "day-ahead awards equal the DAM day file's")
+
+
+def _as_checks(day):
+    """The Ancillary services page's months (pipeline/ancillary.py)."""
+    from .ancillary import FOSSIL, PATH as AS_PATH, WINDOWS
+    f = read_json_gz(AS_PATH, default=None)
+    if f is None:
+        return
+    n, bad = len(f["months"]), []
+    for k, tables in (("held", [(f"{m} {s} {t}", w) for m, x in f["held"].items() for s, y in x.items() for t, w in y.items()]),
+                      ("price", [(f"{m} {s}", w) for m, x in f["price"].items() for s, w in x.items()])):
+        for label, w in tables:
+            for q in WINDOWS:
+                v = w.get(q) or []
+                if len(v) != n or any(x is not None and x < (0 if k == "held" else -0.01) for x in v):
+                    bad.append(f"{k} {label} {q}")
+    if f.get("days"):
+        days = dict(zip(f["pay"]["months"], f["pay"]["days"]))
+        i = {m: j for j, m in enumerate(f["months"])}
+        for t in FOSSIL:
+            a = sum((x[t]["all"][i[m]] or 0) * 24 * d for x in f["held"]["da"].values() if t in x for m, d in days.items() if d)
+            b = sum(r[3] for r in f["units"] if r[1] == t) * 24 * f["days"]
+            if abs(a - b) > 0.02 * max(a, b) + 24 * f["days"]:
+                bad.append(f"{t}: units add up to {b:.0f} MWh, the months to {a:.0f}")
+    day.add("as_months", "error" if bad else "ok",
+            f"{len(bad)} problem(s), e.g. {bad[:4]}" if bad else f"{n} months, {f.get('days')} day files through {f.get('through')}")
 
 
 def _wear_checks(day):
@@ -902,6 +974,7 @@ def check_files(index):
     _rent_rank_checks(day)
     _shadow_checks(day)
     _wear_checks(day)
+    _as_checks(day)
     ui = read_json_gz(UNIT_INDEX_PATH, default=None)
     if ui is not None:
         rows = ui.get("rows", [])
@@ -1155,6 +1228,7 @@ def _dam_offer_checks(day):
 def _have(index):
     have = {k: set(index["days"].get(k, [])) for k in ("2d", "60d", "2dgen", "dam", "prices")}
     have["storage"] = set(index["days"].get("storage", []))
+    have["as"] = {p.name[:10] for p in (DATA_DIR / "as").glob("20*.json.gz")}      # pipeline/ancillary.py
     have["operator"] = set((read_json_gz(DATA_DIR / "operator" / "index.json.gz", default=None) or {}).get("days", []))
     return have
 
