@@ -89,6 +89,7 @@ from . import wear
 from . import ct_years
 from . import thermal_years
 from . import renew_earned
+from . import ancillary
 from .unit_index import build_unit_index
 from . import share_pages
 from . import memo, qse
@@ -652,6 +653,10 @@ def main(argv=None):
             fetch_reserve_prices(api, index["days"]["60d"])
         except Exception as e:
             warn(f"reserve prices: failed: {type(e).__name__}: {e}")
+        try:      # AS offers and awards of 60-day days, from the zips in the raw store, after the reserve prices they carry
+            ancillary.fetch(api, index)
+        except Exception as e:
+            warn(f"ancillary services: failed: {type(e).__name__}: {e}")
         save_index(index)
         fetch_shadow(api, index)
     if "outages" not in args.skip:
@@ -736,6 +741,10 @@ def main(argv=None):
         renew_earned.build()       # Renewables "What wind and solar earned", after econ and renew_years; 2019 to Nov 2025 come from the Goal workflow's --full
     except Exception as e:
         warn(f"renew_earned: failed: {e!r}; renewables/earned.json.gz left as it is")
+    try:
+        ancillary.build(index)     # Ancillary services page, after econ; 2019 to Nov 2025 is as_hist.json.gz, built once by hand
+    except Exception as e:
+        warn(f"ancillary: failed: {e!r}; as.json.gz left as it is")
     if "operator" not in args.skip:
         build_operator_days(index)   # after cop: the Unit page's operator-informed row, new 60-day days only
     build_peaker_oi(index)           # the Commitment and Unit pages' combustion turbine turn-on points
