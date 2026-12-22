@@ -67,7 +67,7 @@ function daHub() {
 }
 
 // ---- hourly chart -------------------------------------------------------------------
-// lines: [{ label, color, values, dash?, width? }]; bars: [{ label, color, values }] stacked from
+// lines: [{ label, color, values, dash?, width?, halo? }]; bars: [{ label, color, values }] stacked from
 // zero in order (negative values stack downward); opts: { title, H, yFmt, tipFmt, yScale ("price"),
 // csvName, tipExtra(h) }
 function hourChart(el, opts) {
@@ -111,6 +111,10 @@ function hourChart(el, opts) {
   }));
   const line = d3.line().defined((v) => v != null).x((_, h) => x(h + 1)).y((v) => y(v));
   lines.forEach((s) => {
+    // halo: a surface-coloured line underneath, so the line reads over dark bars; left out near
+    // zero, where it would cover the small bars
+    if (s.halo) svg.append("path").attr("fill", "none").attr("stroke", css("--surface")).attr("stroke-width", (s.width || 2) + 3)
+      .attr("d", line(s.values.map((v) => (v != null && Math.abs(y(v) - y(0)) > 8 ? v : null))));
     svg.append("path").attr("fill", "none").attr("stroke", css(s.color)).attr("stroke-width", s.width || 2)
       .attr("stroke-dasharray", s.dash || null).attr("d", line(s.values));
     const lone = s.values.map((v, h) => [v, h]).filter(([v, h]) => v != null && s.values[h - 1] == null && s.values[h + 1] == null);
@@ -146,10 +150,11 @@ function drawFlow() {
     { label: "Charging (real time)", color: "--c7-soft", values: chg },
   ];
   const dam = [
-    { label: "Day-ahead discharge award", color: "--c2", dash: "5 3", values: dDis },
-    { label: "Day-ahead charging award", color: "--c1", dash: "5 3", values: dChg },
+    // the site's award teal (style.css); one key entry, since the sign already says which way
+    { label: "Day-ahead discharge award", color: "--award", dash: "5 3", halo: true, values: dDis },
+    { label: "Day-ahead charging award", color: "--award", dash: "5 3", halo: true, values: dChg },
   ];
-  staticLegend($("flow-legend"), [...list, ...dam]);
+  staticLegend($("flow-legend"), [...list, { label: "Day-ahead award (dashed)", color: "--award" }]);
   const rt = rtHub(), da = daHub();
   hourChart($("flow-chart"), { bars: list, lines: dam, title: "Fleet charging and discharging by hour, GW (charging below zero)", yFmt: fmtGW, tipFmt: (v) => `${fmtGW(v)} GW`,
     tipExtra: priceTip(rt, da), csvName: "Battery charging and discharging" });
