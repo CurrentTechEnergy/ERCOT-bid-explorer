@@ -3,7 +3,7 @@
   <title>NEDIN_CC1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1</id>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <entry>
     <title>NEDIN_CC1: Shut down after a long run (2026-10-18)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
@@ -12,7 +12,14 @@
     <summary>Shut down for 5 h after 69 days without a shutdown</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: minimum-energy offer stepped (2026-10-07)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_1): Day-ahead: minimum-energy offer stepped (2026-10-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-10-17/dam_mingen_step</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $5 to $27/MWh (offer minus fuel cost: −$14 to $9/MWh)</summary>
+  </entry>
+  <entry>
+    <title>NEDIN_CC1 (NEDIN_CC1_1): Day-ahead: minimum-energy offer stepped (2026-10-07)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-10-07/dam_mingen_step</id>
     <updated>2026-12-13T00:00:00Z</updated>
@@ -82,7 +89,7 @@
     <summary>Turn-off point (award some hours) in June: $1,736 to −$35 per MW of minimum output</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: minimum-energy offer stepped (2026-05-14)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_2): Day-ahead: minimum-energy offer stepped (2026-05-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-05-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -117,14 +124,14 @@
     <summary>Always on when available (April 2026) to Cycles daily, 1 to 2 times a week (May 2026)</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: start-up cost changed (2026-05-01)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_1, NEDIN_CC1_2): Day-ahead: start-up cost changed (2026-05-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-05-01/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $11,151 to $14,566</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: minimum-energy offer stepped (2026-05-01)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_1, NEDIN_CC1_2): Day-ahead: minimum-energy offer stepped (2026-05-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-05-01/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -152,7 +159,7 @@
     <summary>Outage began, lasting 22 days</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: minimum-energy offer stepped (2026-02-04)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_1): Day-ahead: minimum-energy offer stepped (2026-02-04)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-02-04/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -166,28 +173,28 @@
     <summary>Cycles daily, 1 to 2 times a week (January 2026) to Off for days at a time (February 2026)</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: priced out (2026-01-31)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_2): Day-ahead: priced out (2026-01-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-01-31/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $50/MWh against a usual $35/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: priced out (2026-01-28)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_1): Day-ahead: priced out (2026-01-28)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-01-28/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $52/MWh against a usual $33/MWh, for 4 days</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: minimum-energy offer stepped (2026-01-01)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_2): Day-ahead: minimum-energy offer stepped (2026-01-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2026-01-01/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $38 to $33/MWh (offer minus fuel cost: $17 to $17/MWh)</summary>
   </entry>
   <entry>
-    <title>NEDIN_CC1: Day-ahead: minimum-energy offer stepped (2025-12-24)</title>
+    <title>NEDIN_CC1 (NEDIN_CC1_1): Day-ahead: minimum-energy offer stepped (2025-12-24)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NEDIN_CC1#NEDIN_CC1/2025-12-24/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

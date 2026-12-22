@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_2#AEEC_ANTLP_2/2026-10-04/outage_start</id>
     <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (19 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (20 days so far)</summary>
   </entry>
   <entry>
     <title>AEEC_ANTLP_2: How often it turns off changed (2026-10-01)</title>
@@ -19,8 +19,8 @@
     <summary>Cycles daily, over twice a week (September 2026) to Off for days at a time (October 2026)</summary>
   </entry>
   <entry>
-    <title>AEEC_ANTLP: Day-ahead: minimum-energy offer stepped (2026-09-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP"/>
+    <title>AEEC_ANTLP (AEEC_ANTLP_1, AEEC_ANTLP_2): Day-ahead: minimum-energy offer stepped (2026-09-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP#AEEC_ANTLP/2026-09-06/dam_mingen_step</id>
     <updated>2026-11-11T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $27 to $37/MWh (offer minus fuel cost: −$4 to $3/MWh)</summary>
@@ -40,15 +40,15 @@
     <summary>Online 6% of its available hours at $50–$100/MWh real-time at its node in August, down from 60%</summary>
   </entry>
   <entry>
-    <title>AEEC_ANTLP: Day-ahead: minimum-energy offer stepped (2026-07-31)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP"/>
+    <title>AEEC_ANTLP (AEEC_ANTLP_1, AEEC_ANTLP_2): Day-ahead: minimum-energy offer stepped (2026-07-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP#AEEC_ANTLP/2026-07-31/dam_mingen_step</id>
     <updated>2026-11-03T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $36 to $25/MWh (offer minus fuel cost: $1 to −$4/MWh)</summary>
   </entry>
   <entry>
-    <title>AEEC_ANTLP: Day-ahead: priced out (2026-06-21)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP"/>
+    <title>AEEC_ANTLP (AEEC_ANTLP_1, AEEC_ANTLP_2, AEEC_ANTLP_3): Day-ahead: priced out (2026-06-21)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP#AEEC_ANTLP/2026-06-21/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $53/MWh against a usual $39/MWh, for 2 days</summary>
@@ -103,15 +103,15 @@
     <summary>Offer price vs peer median: −$0 to $68/MWh</summary>
   </entry>
   <entry>
-    <title>AEEC_ANTLP: Day-ahead: minimum-energy offer stepped (2026-01-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP"/>
+    <title>AEEC_ANTLP (AEEC_ANTLP_2, AEEC_ANTLP_3): Day-ahead: minimum-energy offer stepped (2026-01-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP#AEEC_ANTLP/2026-01-06/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $46 to $40/MWh (offer minus fuel cost: $18 to $11/MWh)</summary>
   </entry>
   <entry>
-    <title>AEEC_ANTLP: Day-ahead: minimum-energy offer stepped (2025-12-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP"/>
+    <title>AEEC_ANTLP (AEEC_ANTLP_2, AEEC_ANTLP_3): Day-ahead: minimum-energy offer stepped (2025-12-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP#AEEC_ANTLP/2025-12-17/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $60 to $46/MWh (offer minus fuel cost: $4 to $6/MWh)</summary>

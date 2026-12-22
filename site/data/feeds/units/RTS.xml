@@ -5,57 +5,57 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>RTS: Wind/solar: offer floor changed (2024-07-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS"/>
+    <title>RTS (RTS_U1): Wind/solar: offer floor changed (2024-07-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS_U1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS#RTS/2024-07-03/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$33/MWh to −$38/MWh</summary>
   </entry>
   <entry>
-    <title>RTS: Wind/solar: offer floor changed (2021-05-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS"/>
+    <title>RTS (RTS_U1): Wind/solar: offer floor changed (2021-05-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS_U1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS#RTS/2021-05-12/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$32/MWh to −$33/MWh</summary>
   </entry>
   <entry>
-    <title>RTS: Wind/solar: offer floor changed (2019-04-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS"/>
+    <title>RTS (RTS_U1): Wind/solar: offer floor changed (2019-04-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS_U1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS#RTS/2019-04-15/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$8/MWh to −$32/MWh</summary>
   </entry>
   <entry>
-    <title>RTS: Wind/solar: short episode at a different floor (2019-04-08)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS"/>
+    <title>RTS (RTS_U1): Wind/solar: short episode at a different floor (2019-04-08)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS_U1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS#RTS/2019-04-08/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$8/MWh, briefly −$32/MWh, for 5 days</summary>
   </entry>
   <entry>
-    <title>RTS: Wind/solar: short episode at a different floor (2019-04-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS"/>
+    <title>RTS (RTS_U1): Wind/solar: short episode at a different floor (2019-04-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS_U1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS#RTS/2019-04-04/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$8/MWh, briefly −$32/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>RTS: Wind/solar: short episode at a different floor (2019-03-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS"/>
+    <title>RTS (RTS_U1): Wind/solar: short episode at a different floor (2019-03-28)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS_U1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS#RTS/2019-03-28/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$8/MWh, briefly −$32/MWh, for 3 days</summary>
   </entry>
   <entry>
-    <title>RTS: Wind/solar: short episode at a different floor (2019-03-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS"/>
+    <title>RTS (RTS_U1): Wind/solar: short episode at a different floor (2019-03-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS_U1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS#RTS/2019-03-14/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$8/MWh, briefly −$32/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>RTS: Wind/solar: short episode at a different floor (2019-01-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS"/>
+    <title>RTS (RTS_U1): Wind/solar: short episode at a different floor (2019-01-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RTS_U1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RTS#RTS/2019-01-18/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$8/MWh, briefly −$32/MWh, for 1 day</summary>

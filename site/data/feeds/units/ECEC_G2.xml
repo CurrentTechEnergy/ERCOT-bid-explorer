@@ -12,8 +12,8 @@
     <summary>Offer price vs peer median: $7 to $18/MWh</summary>
   </entry>
   <entry>
-    <title>ECEC: Day-ahead: minimum-energy offer stepped (2026-10-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC"/>
+    <title>ECEC (ECEC_G1, ECEC_G2): Day-ahead: minimum-energy offer stepped (2026-10-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC#ECEC/2026-10-10/dam_mingen_step</id>
     <updated>2026-12-15T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $32 to $45/MWh (offer minus fuel cost: $9 to $21/MWh)</summary>
@@ -40,8 +40,8 @@
     <summary>Shut down for 8 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>ECEC: Day-ahead: minimum-energy offer stepped (2026-09-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC"/>
+    <title>ECEC (ECEC_G1, ECEC_G2): Day-ahead: minimum-energy offer stepped (2026-09-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC#ECEC/2026-09-23/dam_mingen_step</id>
     <updated>2026-11-28T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $41 to $36/MWh (offer minus fuel cost: $17 to $9/MWh)</summary>
@@ -68,15 +68,15 @@
     <summary>Offer price vs peer median: $12 to $2/MWh</summary>
   </entry>
   <entry>
-    <title>ECEC: Day-ahead: minimum-energy offer stepped (2026-08-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC"/>
+    <title>ECEC (ECEC_G1, ECEC_G2): Day-ahead: minimum-energy offer stepped (2026-08-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC#ECEC/2026-08-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $32 to $38/MWh (offer minus fuel cost: $4 to $11/MWh)</summary>
   </entry>
   <entry>
-    <title>ECEC: Day-ahead: minimum-energy offer stepped (2026-08-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC"/>
+    <title>ECEC (ECEC_G1, ECEC_G2): Day-ahead: minimum-energy offer stepped (2026-08-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC#ECEC/2026-08-04/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $25 to $31/MWh (offer minus fuel cost: $1 to $5/MWh)</summary>
@@ -96,8 +96,8 @@
     <summary>Offer price vs peer median: $0 to $11/MWh</summary>
   </entry>
   <entry>
-    <title>ECEC: Day-ahead: start-up cost changed (2026-07-09)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC"/>
+    <title>ECEC (ECEC_G1, ECEC_G2): Day-ahead: start-up cost changed (2026-07-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC#ECEC/2026-07-09/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $4,745 to $6,500</summary>

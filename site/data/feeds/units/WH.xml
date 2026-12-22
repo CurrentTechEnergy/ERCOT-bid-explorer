@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=WH</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>WH: Decision maker or QSE changed (2020-12-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WH"/>
+    <title>WH (WH_WIND_UNIT1, WH_WIND_UNIT2): Decision maker or QSE changed (2020-12-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WH_WIND_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WH#WH/2020-12-01/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by TRQ21 (SQ21), was TENASKA POWER SERVICES CO</summary>

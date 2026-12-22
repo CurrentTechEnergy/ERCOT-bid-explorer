@@ -68,8 +68,8 @@
     <summary>Cycles daily, over twice a week (December 2025) to Off for days at a time (January 2026)</summary>
   </entry>
   <entry>
-    <title>JAD: Decision maker or QSE changed (2025-09-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
+    <title>JAD (JAD_UNIT1, JAD_UNIT2, JAD_UNIT3, JAD_UNIT4 and 4 more): Decision maker or QSE changed (2025-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2025-09-25/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by CPS ENERGY, was ERCOT code YWATTB</summary>

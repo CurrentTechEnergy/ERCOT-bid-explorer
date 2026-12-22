@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIG_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LIG_UNIT2#LIG_UNIT2/2026-09-29/outage_start</id>
     <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (23 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (24 days so far)</summary>
   </entry>
   <entry>
     <title>LIG_UNIT2: Outage ended (2026-09-18)</title>
@@ -103,22 +103,22 @@
     <summary>Outage began, lasting 11 days</summary>
   </entry>
   <entry>
-    <title>LIG: Decision maker or QSE changed (2025-07-08)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIG"/>
+    <title>LIG (LIG_UNIT1, LIG_UNIT2): Decision maker or QSE changed (2025-07-08)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIG_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LIG#LIG/2025-07-08/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by NRG TEXAS POWER LLC, was ERCOT code YSJRRP</summary>
   </entry>
   <entry>
-    <title>LIG: Decision maker or QSE changed (2025-06-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIG"/>
+    <title>LIG (LIG_UNIT1, LIG_UNIT2): Decision maker or QSE changed (2025-06-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIG_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LIG#LIG/2025-06-03/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by NRG TEXAS POWER LLC, was SHELL ENERGY NORTH AMERICA (US) LP (SQ19)</summary>
   </entry>
   <entry>
-    <title>LIG: Decision maker or QSE changed (2024-11-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIG"/>
+    <title>LIG (LIG_UNIT1, LIG_UNIT2): Decision maker or QSE changed (2024-11-19)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIG_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LIG#LIG/2024-11-19/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>QSE code changed: QSHEL2 to QSHE19 (SHELL ENERGY NORTH AMERICA (US) LP (SQ19))</summary>

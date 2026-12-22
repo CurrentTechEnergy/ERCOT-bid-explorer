@@ -12,8 +12,8 @@
     <summary>Off for days at a time (August 2026) to Cycles daily, over twice a week (September 2026)</summary>
   </entry>
   <entry>
-    <title>BAC_CT: Day-ahead: minimum-energy offer stepped (2026-07-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT"/>
+    <title>BAC_CT (BAC_CTG2, BAC_CTG3, BAC_CTG4, BAC_CTG5 and 1 more): Day-ahead: minimum-energy offer stepped (2026-07-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT#BAC_CT/2026-07-30/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $69 to $63/MWh (offer minus fuel cost: $37 to $34/MWh)</summary>

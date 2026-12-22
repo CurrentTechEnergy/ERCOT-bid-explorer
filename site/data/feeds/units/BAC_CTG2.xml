@@ -12,15 +12,15 @@
     <summary>Offer price vs peer median: $45 to $32/MWh</summary>
   </entry>
   <entry>
-    <title>BAC_CT: Day-ahead: minimum-energy offer stepped (2026-09-11)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT"/>
+    <title>BAC_CT (BAC_CTG1, BAC_CTG2): Day-ahead: minimum-energy offer stepped (2026-09-11)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT#BAC_CT/2026-09-11/dam_mingen_step</id>
     <updated>2026-11-16T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $74 to $68/MWh (offer minus fuel cost: $40 to $37/MWh)</summary>
   </entry>
   <entry>
-    <title>BAC_CT: Day-ahead: minimum-energy offer stepped (2026-09-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT"/>
+    <title>BAC_CT (BAC_CTG1, BAC_CTG2): Day-ahead: minimum-energy offer stepped (2026-09-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT#BAC_CT/2026-09-04/dam_mingen_step</id>
     <updated>2026-11-09T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $67 to $74/MWh (offer minus fuel cost: $36 to $40/MWh)</summary>
@@ -33,22 +33,22 @@
     <summary>Off for a week or more at a time (July 2026) to Cycles daily, 1 to 2 times a week (August 2026)</summary>
   </entry>
   <entry>
-    <title>BAC_CT: Day-ahead: minimum-energy offer stepped (2026-07-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT"/>
+    <title>BAC_CT (BAC_CTG2, BAC_CTG3, BAC_CTG4, BAC_CTG5 and 1 more): Day-ahead: minimum-energy offer stepped (2026-07-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT#BAC_CT/2026-07-30/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $69 to $63/MWh (offer minus fuel cost: $37 to $34/MWh)</summary>
   </entry>
   <entry>
-    <title>BAC_CT: Day-ahead: minimum-energy offer stepped (2026-07-20)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT"/>
+    <title>BAC_CT (BAC_CTG1, BAC_CTG2): Day-ahead: minimum-energy offer stepped (2026-07-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT#BAC_CT/2026-07-20/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $64 to $69/MWh (offer minus fuel cost: $34 to $36/MWh)</summary>
   </entry>
   <entry>
-    <title>BAC_CT: Day-ahead: minimum-energy offer stepped (2026-07-11)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT"/>
+    <title>BAC_CT (BAC_CTG1, BAC_CTG2): Day-ahead: minimum-energy offer stepped (2026-07-11)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT#BAC_CT/2026-07-11/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $73 to $64/MWh (offer minus fuel cost: $39 to $34/MWh)</summary>
@@ -75,8 +75,8 @@
     <summary>Back from a 15-day outage</summary>
   </entry>
   <entry>
-    <title>BAC_CT: Day-ahead: minimum-energy offer stepped (2026-05-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT"/>
+    <title>BAC_CT (BAC_CTG1, BAC_CTG2): Day-ahead: minimum-energy offer stepped (2026-05-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CT#BAC_CT/2026-05-30/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $66 to $72/MWh (offer minus fuel cost: $35 to $38/MWh)</summary>

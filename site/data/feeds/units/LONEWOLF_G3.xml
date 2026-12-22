@@ -5,15 +5,15 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LONEWOLF_G3</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>LONEWOLF: Wind/solar: offer floor changed (2022-10-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LONEWOLF"/>
+    <title>LONEWOLF (LONEWOLF_G1, LONEWOLF_G2, LONEWOLF_G3, LONEWOLF_G4): Wind/solar: offer floor changed (2022-10-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LONEWOLF_G1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LONEWOLF#LONEWOLF/2022-10-25/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$4/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>LONEWOLF: Wind/solar: offer floor changed (2021-06-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LONEWOLF"/>
+    <title>LONEWOLF (LONEWOLF_G1, LONEWOLF_G2, LONEWOLF_G3, LONEWOLF_G4): Wind/solar: offer floor changed (2021-06-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LONEWOLF_G1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LONEWOLF#LONEWOLF/2021-06-12/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$1/MWh to −$4/MWh</summary>

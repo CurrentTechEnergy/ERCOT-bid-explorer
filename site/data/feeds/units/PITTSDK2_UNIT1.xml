@@ -33,8 +33,8 @@
     <summary>Started day-ahead offers: none to day-ahead curve</summary>
   </entry>
   <entry>
-    <title>PITTSDK2: Wind/solar: offer floor changed (2026-07-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PITTSDK2"/>
+    <title>PITTSDK2 (PITTSDK2_UNIT1): Wind/solar: offer floor changed (2026-07-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PITTSDK2_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PITTSDK2#PITTSDK2/2026-07-16/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to −$20/MWh</summary>

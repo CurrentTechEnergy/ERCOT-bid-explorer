@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=QTUM_SLR_UNIT1</id>
   <updated>2026-11-05T00:00:00Z</updated>
   <entry>
-    <title>QTUM_SLR: Wind/solar: offer floor changed (2026-06-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=QTUM_SLR"/>
+    <title>QTUM_SLR (QTUM_SLR_UNIT1, QTUM_SLR_UNIT2): Wind/solar: offer floor changed (2026-06-27)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=QTUM_SLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QTUM_SLR#QTUM_SLR/2026-06-27/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to −$45/MWh</summary>

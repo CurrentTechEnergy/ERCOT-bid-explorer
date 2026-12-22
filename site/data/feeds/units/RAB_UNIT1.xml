@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1#RAB_UNIT1/2026-10-12/outage_start</id>
     <updated>2026-12-18T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (11 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (12 days so far)</summary>
   </entry>
   <entry>
     <title>RAB_UNIT1: How often it turns off changed (2026-08-01)</title>
@@ -26,8 +26,8 @@
     <summary>Off for days at a time (April 2026) to Off for a week or more at a time (May 2026)</summary>
   </entry>
   <entry>
-    <title>RAB: Decision maker or QSE changed (2026-04-09)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB"/>
+    <title>RAB (RAB_UNIT1, RAB_UNIT2, RAB_UNIT3, RAB_UNIT4 and 4 more): Decision maker or QSE changed (2026-04-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB#RAB/2026-04-09/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by SOUTH TEXAS ELECTRIC CO OP INC, was ERCOT code YWATTB</summary>

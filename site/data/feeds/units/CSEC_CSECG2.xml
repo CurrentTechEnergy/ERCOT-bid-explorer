@@ -5,57 +5,57 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>CSEC_CSEC: Wind/solar: short episode at a different floor (2026-01-24)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC"/>
+    <title>CSEC_CSEC (CSEC_CSECG1, CSEC_CSECG2): Wind/solar: short episode at a different floor (2026-01-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC#CSEC_CSEC/2026-01-24/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor $2/MWh, briefly −$10/MWh, for 4 days</summary>
   </entry>
   <entry>
-    <title>CSEC_CSEC: Wind/solar: offer floor changed (2023-07-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC"/>
+    <title>CSEC_CSEC (CSEC_CSECG1, CSEC_CSECG2): Wind/solar: offer floor changed (2023-07-19)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC#CSEC_CSEC/2023-07-19/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to $2/MWh</summary>
   </entry>
   <entry>
-    <title>CSEC_CSEC: Wind/solar: back to an earlier floor (2023-02-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC"/>
+    <title>CSEC_CSEC (CSEC_CSECG1, CSEC_CSECG2): Wind/solar: back to an earlier floor (2023-02-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC#CSEC_CSEC/2023-02-04/renew_floor_back</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Back to an earlier floor: $2/MWh to $0/MWh</summary>
   </entry>
   <entry>
-    <title>CSEC_CSEC: Wind/solar: offer floor changed (2022-11-29)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC"/>
+    <title>CSEC_CSEC (CSEC_CSECG1, CSEC_CSECG2): Wind/solar: offer floor changed (2022-11-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC#CSEC_CSEC/2022-11-29/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to $2/MWh</summary>
   </entry>
   <entry>
-    <title>CSEC_CSEC: Wind/solar: short episode at a different floor (2022-11-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC"/>
+    <title>CSEC_CSEC (CSEC_CSECG2): Wind/solar: short episode at a different floor (2022-11-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC#CSEC_CSEC/2022-11-15/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor $0/MWh, briefly −$36/MWh, for 2 days</summary>
   </entry>
   <entry>
-    <title>CSEC_CSEC: Wind/solar: short episode at a different floor (2022-11-11)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC"/>
+    <title>CSEC_CSEC (CSEC_CSECG2): Wind/solar: short episode at a different floor (2022-11-11)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC#CSEC_CSEC/2022-11-11/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor $0/MWh, briefly −$36/MWh, for 3 days</summary>
   </entry>
   <entry>
-    <title>CSEC_CSEC: Wind/solar: offer floor changed (2022-04-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC"/>
+    <title>CSEC_CSEC (CSEC_CSECG1, CSEC_CSECG2): Wind/solar: offer floor changed (2022-04-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC#CSEC_CSEC/2022-04-04/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $2/MWh to $0/MWh</summary>
   </entry>
   <entry>
-    <title>CSEC_CSEC: Wind/solar: offer floor changed (2019-01-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC"/>
+    <title>CSEC_CSEC (CSEC_CSECG1, CSEC_CSECG2): Wind/solar: offer floor changed (2019-01-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSECG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CSEC_CSEC#CSEC_CSEC/2019-01-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $4/MWh to $2/MWh</summary>

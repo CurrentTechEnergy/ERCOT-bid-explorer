@@ -5,28 +5,28 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2</id>
   <updated>2026-10-24T00:00:00Z</updated>
   <entry>
-    <title>WHCCS2_CC2: Day-ahead: minimum-energy offer stepped (2026-08-02)</title>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_2): Day-ahead: minimum-energy offer stepped (2026-08-02)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2026-08-02/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $13 to $22/MWh (offer minus fuel cost: −$7 to $3/MWh)</summary>
   </entry>
   <entry>
-    <title>WHCCS2_CC2: Day-ahead: minimum-energy offer stepped (2026-05-15)</title>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_1): Day-ahead: minimum-energy offer stepped (2026-05-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2026-05-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $0 to $17/MWh (offer minus fuel cost: −$18 to −$4/MWh)</summary>
   </entry>
   <entry>
-    <title>WHCCS2_CC2: Day-ahead: minimum-energy offer stepped (2026-04-26)</title>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_2): Day-ahead: minimum-energy offer stepped (2026-04-26)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2026-04-26/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $19 to $12/MWh (offer minus fuel cost: −$1 to −$9/MWh)</summary>
   </entry>
   <entry>
-    <title>WHCCS2_CC2: Day-ahead: minimum-energy offer stepped (2026-04-19)</title>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_1): Day-ahead: minimum-energy offer stepped (2026-04-19)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2026-04-19/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -47,7 +47,7 @@
     <summary>Off for days at a time (March 2026) to Always on when available (April 2026)</summary>
   </entry>
   <entry>
-    <title>WHCCS2_CC2: Day-ahead: priced out (2026-03-31)</title>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_2): Day-ahead: priced out (2026-03-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2026-03-31/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -61,21 +61,21 @@
     <summary>Outage began, lasting 17 days</summary>
   </entry>
   <entry>
-    <title>WHCCS2_CC2: Day-ahead: minimum-energy offer stepped (2026-02-05)</title>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_2): Day-ahead: minimum-energy offer stepped (2026-02-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2026-02-05/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $19 to $26/MWh (offer minus fuel cost: −$8 to $7/MWh)</summary>
   </entry>
   <entry>
-    <title>WHCCS2_CC2: Day-ahead: minimum-energy offer stepped (2026-01-10)</title>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_1): Day-ahead: minimum-energy offer stepped (2026-01-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2026-01-10/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $27 to $2/MWh (offer minus fuel cost: $9 to −$17/MWh)</summary>
   </entry>
   <entry>
-    <title>WHCCS2_CC2: Day-ahead: minimum-energy offer stepped (2025-12-15)</title>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_1): Day-ahead: minimum-energy offer stepped (2025-12-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2025-12-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

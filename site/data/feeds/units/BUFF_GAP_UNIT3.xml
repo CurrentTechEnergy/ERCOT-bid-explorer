@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP_UNIT3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP_UNIT3#BUFF_GAP_UNIT3/2026-03-08/outage_start</id>
     <updated>2026-11-05T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (229 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (230 days so far)</summary>
   </entry>
   <entry>
     <title>BUFF_GAP_UNIT3: Outage ended (2026-03-08)</title>
@@ -40,29 +40,29 @@
     <summary>Stopped day-ahead offers: day-ahead curve to none</summary>
   </entry>
   <entry>
-    <title>BUFF_GAP: Wind/solar: offer floor changed (2023-06-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP"/>
+    <title>BUFF_GAP (BUFF_GAP_UNIT1, BUFF_GAP_UNIT3): Wind/solar: offer floor changed (2023-06-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP#BUFF_GAP/2023-06-30/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>BUFF_GAP: Wind/solar: offer floor changed (2023-03-29)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP"/>
+    <title>BUFF_GAP (BUFF_GAP_UNIT1, BUFF_GAP_UNIT3): Wind/solar: offer floor changed (2023-03-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP#BUFF_GAP/2023-03-29/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to $0/MWh</summary>
   </entry>
   <entry>
-    <title>BUFF: Decision maker or QSE changed (2023-03-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF"/>
+    <title>BUFF (BUFF_GAP_UNIT1, BUFF_GAP_UNIT2_1, BUFF_GAP_UNIT2_2, BUFF_GAP_UNIT3): Decision maker or QSE changed (2023-03-28)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BUFF#BUFF/2023-03-28/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by AES INTEGRATED ENERGY LLC, was DIRECT ENERGY LP (SQ13)</summary>
   </entry>
   <entry>
-    <title>BUFF_GAP: Wind/solar: offer floor changed (2019-06-07)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP"/>
+    <title>BUFF_GAP (BUFF_GAP_UNIT3): Wind/solar: offer floor changed (2019-06-07)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP_UNIT3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BUFF_GAP#BUFF_GAP/2019-06-07/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$23/MWh to −$2/MWh</summary>

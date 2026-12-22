@@ -5,15 +5,15 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=HARALD</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>HARALD: Wind/solar: offer floor changed (2025-01-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HARALD"/>
+    <title>HARALD (HARALD_UNIT1): Wind/solar: offer floor changed (2025-01-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HARALD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HARALD#HARALD/2025-01-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$31/MWh to −$40/MWh</summary>
   </entry>
   <entry>
-    <title>HARALD: Wind/solar: offer floor changed (2020-09-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HARALD"/>
+    <title>HARALD (HARALD_UNIT1): Wind/solar: offer floor changed (2020-09-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HARALD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HARALD#HARALD/2020-09-10/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$26/MWh to −$31/MWh</summary>

@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_3#STEAM_ENGINE_3/2026-07-23/outage_start</id>
     <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (91 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (92 days so far)</summary>
   </entry>
   <entry>
     <title>STEAM_ENGINE_3: Outage ended (2026-07-20)</title>
@@ -75,22 +75,22 @@
     <summary>Outage began, lasting 8 days</summary>
   </entry>
   <entry>
-    <title>STEAM_ENGINE: Day-ahead: priced out (2026-04-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE"/>
+    <title>STEAM_ENGINE (STEAM_ENGINE_1, STEAM_ENGINE_2, STEAM_ENGINE_3): Day-ahead: priced out (2026-04-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE#STEAM_ENGINE/2026-04-12/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $71/MWh against a usual $30/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>STEAM_ENGINE: Day-ahead: minimum-energy offer stepped (2026-03-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE"/>
+    <title>STEAM_ENGINE (STEAM_ENGINE_1, STEAM_ENGINE_3): Day-ahead: minimum-energy offer stepped (2026-03-19)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE#STEAM_ENGINE/2026-03-19/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $39 to $29/MWh (offer minus fuel cost: $3 to −$6/MWh)</summary>
   </entry>
   <entry>
-    <title>STEAM_ENGINE: Day-ahead: priced out (2026-02-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE"/>
+    <title>STEAM_ENGINE (STEAM_ENGINE_1, STEAM_ENGINE_2, STEAM_ENGINE_3): Day-ahead: priced out (2026-02-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE#STEAM_ENGINE/2026-02-25/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $58/MWh against a usual $41/MWh, for 1 day</summary>
@@ -110,8 +110,8 @@
     <summary>Priced out of the day-ahead: minimum energy at $54/MWh against a usual $39/MWh, for 2 days</summary>
   </entry>
   <entry>
-    <title>STEAM_ENGINE: Day-ahead: priced out (2026-02-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE"/>
+    <title>STEAM_ENGINE (STEAM_ENGINE_2, STEAM_ENGINE_3): Day-ahead: priced out (2026-02-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE#STEAM_ENGINE/2026-02-12/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $64/MWh against a usual $38/MWh, for 1 day</summary>
@@ -145,8 +145,8 @@
     <summary>Minimum-energy offer stepped: $35 to $28/MWh (offer minus fuel cost: $4 to −$1/MWh)</summary>
   </entry>
   <entry>
-    <title>STEAM_ENGINE: Day-ahead: priced out (2025-12-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE"/>
+    <title>STEAM_ENGINE (STEAM_ENGINE_1, STEAM_ENGINE_3): Day-ahead: priced out (2025-12-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE#STEAM_ENGINE/2025-12-23/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $54/MWh against a usual $43/MWh, for 1 day</summary>
@@ -166,8 +166,8 @@
     <summary>Priced out of the day-ahead: minimum energy at $54/MWh against a usual $44/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>STEAM: Decision maker or QSE changed (2022-04-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM"/>
+    <title>STEAM (STEAM_ENGINE_1, STEAM_ENGINE_2, STEAM_ENGINE_3, STEAM_STEAM_2 and 1 more): Decision maker or QSE changed (2022-04-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM#STEAM/2022-04-12/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by GEUS, was CITY OF GARLAND (SQ2)</summary>

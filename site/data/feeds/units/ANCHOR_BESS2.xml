@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ANCHOR_BESS2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>ANCHOR: Decision maker or QSE changed (2023-02-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANCHOR"/>
+    <title>ANCHOR (ANCHOR_BESS1, ANCHOR_BESS2, ANCHOR_WIND1, ANCHOR_WIND2 and 3 more): Decision maker or QSE changed (2023-02-28)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANCHOR_BESS1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ANCHOR#ANCHOR/2023-02-28/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>QSE code changed: QENELT to QENE11 (ENEL TRADING NORTH AMERICA LLC (SQ11))</summary>

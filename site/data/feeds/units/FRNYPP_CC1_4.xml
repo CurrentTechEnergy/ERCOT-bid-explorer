@@ -5,14 +5,14 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC1_4</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>FRNYPP_CC1: Day-ahead: minimum-energy offer stepped (2026-02-02)</title>
+    <title>FRNYPP_CC1 (FRNYPP_CC1_4): Day-ahead: minimum-energy offer stepped (2026-02-02)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC1#FRNYPP_CC1/2026-02-02/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $36 to $28/MWh (offer minus fuel cost: $4 to $10/MWh)</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC1: Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
+    <title>FRNYPP_CC1 (FRNYPP_CC1_4): Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC1#FRNYPP_CC1/2025-12-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

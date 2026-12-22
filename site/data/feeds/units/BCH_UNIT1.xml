@@ -12,8 +12,8 @@
     <summary>Off for days at a time (February 2026) to Cycles daily, over twice a week (March 2026)</summary>
   </entry>
   <entry>
-    <title>BCH: Day-ahead: minimum-energy offer stepped (2026-02-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH"/>
+    <title>BCH (BCH_UNIT1, BCH_UNIT2, BCH_UNIT3, BCH_UNIT4 and 3 more): Day-ahead: minimum-energy offer stepped (2026-02-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH#BCH/2026-02-04/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $53 to $35/MWh (offer minus fuel cost: $9 to $10/MWh)</summary>
@@ -26,22 +26,22 @@
     <summary>Cycles daily, 1 to 2 times a week (January 2026) to Off for days at a time (February 2026)</summary>
   </entry>
   <entry>
-    <title>BCH: Day-ahead: minimum-energy offer stepped (2025-12-29)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH"/>
+    <title>BCH (BCH_UNIT1, BCH_UNIT2, BCH_UNIT4, BCH_UNIT5 and 1 more): Day-ahead: minimum-energy offer stepped (2025-12-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH#BCH/2025-12-29/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $42 to $36/MWh (offer minus fuel cost: $10 to $14/MWh)</summary>
   </entry>
   <entry>
-    <title>BCH: Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH"/>
+    <title>BCH (BCH_UNIT1, BCH_UNIT2, BCH_UNIT4, BCH_UNIT5): Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH#BCH/2025-12-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $52 to $42/MWh (offer minus fuel cost: $8 to $10/MWh)</summary>
   </entry>
   <entry>
-    <title>BCH: Decision maker or QSE changed (2025-09-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH"/>
+    <title>BCH (BCH_UNIT1, BCH_UNIT2, BCH_UNIT3, BCH_UNIT4 and 4 more): Decision maker or QSE changed (2025-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH#BCH/2025-09-25/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by CPS ENERGY, was ERCOT code YWATTB, ERCOT code YWATTX</summary>

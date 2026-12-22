@@ -3,17 +3,24 @@
   <title>VICTPORT_CT: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CT"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CT</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <entry>
-    <title>VICTPORT_CT: Day-ahead: minimum-energy offer stepped (2026-08-20)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CT"/>
+    <title>VICTPORT_CT (VICTPORT_CTG01, VICTPORT_CTG02): Day-ahead: minimum-energy offer stepped (2026-10-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG01"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CT#VICTPORT_CT/2026-10-17/dam_mingen_step</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $40 to $50/MWh (offer minus fuel cost: $6 to $18/MWh)</summary>
+  </entry>
+  <entry>
+    <title>VICTPORT_CT (VICTPORT_CTG01, VICTPORT_CTG02): Day-ahead: minimum-energy offer stepped (2026-08-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG01"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CT#VICTPORT_CT/2026-08-20/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $57 to $37/MWh (offer minus fuel cost: $26 to $6/MWh)</summary>
   </entry>
   <entry>
-    <title>VICTPORT_CT: Day-ahead: minimum-energy offer stepped (2026-08-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CT"/>
+    <title>VICTPORT_CT (VICTPORT_CTG01, VICTPORT_CTG02): Day-ahead: minimum-energy offer stepped (2026-08-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG01"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CT#VICTPORT_CT/2026-08-01/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $39 to $57/MWh (offer minus fuel cost: $7 to $27/MWh)</summary>

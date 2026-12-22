@@ -5,57 +5,57 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>MESTENO: Wind/solar: offer floor changed (2024-05-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO"/>
+    <title>MESTENO (MESTENO_UNIT_1): Wind/solar: offer floor changed (2024-05-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO#MESTENO/2024-05-30/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$32/MWh to −$24/MWh</summary>
   </entry>
   <entry>
-    <title>MESTENO: Wind/solar: offer floor changed (2023-07-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO"/>
+    <title>MESTENO (MESTENO_UNIT_1): Wind/solar: offer floor changed (2023-07-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO#MESTENO/2023-07-04/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$15/MWh to −$32/MWh</summary>
   </entry>
   <entry>
-    <title>MESTENO: Wind/solar: short episode at a different floor (2021-11-09)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO"/>
+    <title>MESTENO (MESTENO_UNIT_1): Wind/solar: short episode at a different floor (2021-11-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO#MESTENO/2021-11-09/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$15/MWh, briefly −$40/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>MESTENO: Wind/solar: short episode at a different floor (2020-03-07)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO"/>
+    <title>MESTENO (MESTENO_UNIT_1): Wind/solar: short episode at a different floor (2020-03-07)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO#MESTENO/2020-03-07/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$15/MWh, briefly $0/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>MESTENO: Wind/solar: short episode at a different floor (2020-03-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO"/>
+    <title>MESTENO (MESTENO_UNIT_1): Wind/solar: short episode at a different floor (2020-03-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO#MESTENO/2020-03-01/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$15/MWh, briefly $0/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>MESTENO: Wind/solar: short episode at a different floor (2020-02-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO"/>
+    <title>MESTENO (MESTENO_UNIT_1): Wind/solar: short episode at a different floor (2020-02-26)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO#MESTENO/2020-02-26/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$15/MWh, briefly $0/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>MESTENO: Wind/solar: short episode at a different floor (2020-02-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO"/>
+    <title>MESTENO (MESTENO_UNIT_1): Wind/solar: short episode at a different floor (2020-02-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO#MESTENO/2020-02-23/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$15/MWh, briefly $0/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>MESTENO: Wind/solar: short episode at a different floor (2020-02-20)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO"/>
+    <title>MESTENO (MESTENO_UNIT_1): Wind/solar: short episode at a different floor (2020-02-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESTENO_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESTENO#MESTENO/2020-02-20/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$15/MWh, briefly $0/MWh, for 1 day</summary>

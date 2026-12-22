@@ -40,7 +40,7 @@
     <summary>Shut down for 7 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>DUKE_CC1: Day-ahead: minimum-energy offer stepped (2026-07-19)</title>
+    <title>DUKE_CC1 (DUKE_CC1_1, DUKE_CC1_2): Day-ahead: minimum-energy offer stepped (2026-07-19)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1#DUKE_CC1/2026-07-19/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -82,7 +82,7 @@
     <summary>Turn-off point (award some hours) in March: −$76 to −$18 per MW of minimum output</summary>
   </entry>
   <entry>
-    <title>DUKE_CC1: Day-ahead: minimum-energy offer stepped (2026-02-04)</title>
+    <title>DUKE_CC1 (DUKE_CC1_1): Day-ahead: minimum-energy offer stepped (2026-02-04)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1#DUKE_CC1/2026-02-04/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -96,14 +96,14 @@
     <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>DUKE_CC1: Day-ahead: minimum-energy offer stepped (2026-01-28)</title>
+    <title>DUKE_CC1 (DUKE_CC1_1): Day-ahead: minimum-energy offer stepped (2026-01-28)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1#DUKE_CC1/2026-01-28/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $23 to $0/MWh (offer minus fuel cost: $3 to −$22/MWh)</summary>
   </entry>
   <entry>
-    <title>DUKE_CC1: Day-ahead: priced out (2026-01-22)</title>
+    <title>DUKE_CC1 (DUKE_CC1_2): Day-ahead: priced out (2026-01-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1#DUKE_CC1/2026-01-22/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -117,7 +117,7 @@
     <summary>Off for days at a time (December 2025) to Cycles daily, over twice a week (January 2026)</summary>
   </entry>
   <entry>
-    <title>DUKE_CC1: Day-ahead: minimum-energy offer stepped (2026-01-01)</title>
+    <title>DUKE_CC1 (DUKE_CC1_1, DUKE_CC1_2): Day-ahead: minimum-energy offer stepped (2026-01-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1#DUKE_CC1/2026-01-01/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -131,14 +131,14 @@
     <summary>Shut down for 49 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>DUKE_CC1: Day-ahead: minimum-energy offer stepped (2025-12-17)</title>
+    <title>DUKE_CC1 (DUKE_CC1_2): Day-ahead: minimum-energy offer stepped (2025-12-17)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1#DUKE_CC1/2025-12-17/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $35 to $26/MWh (offer minus fuel cost: $5 to $5/MWh)</summary>
   </entry>
   <entry>
-    <title>DUKE_CC1: Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
+    <title>DUKE_CC1 (DUKE_CC1_1): Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DUKE_CC1#DUKE_CC1/2025-12-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

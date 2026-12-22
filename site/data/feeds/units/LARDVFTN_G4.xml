@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-10-06/outage_start</id>
     <updated>2026-12-11T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (17 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (18 days so far)</summary>
   </entry>
   <entry>
     <title>LARDVFTN_G4: How often it turns off changed (2026-10-01)</title>
@@ -208,8 +208,8 @@
     <summary>Off for days at a time (December 2025) to Cycles daily, over twice a week (January 2026)</summary>
   </entry>
   <entry>
-    <title>LARDVFTN: Decision maker or QSE changed (2024-12-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN"/>
+    <title>LARDVFTN (LARDVFTN_G4, LARDVFTN_G5): Decision maker or QSE changed (2024-12-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN#LARDVFTN/2024-12-03/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by CPS ENERGY, was EDF NORTH AMERICA (SQ20)</summary>

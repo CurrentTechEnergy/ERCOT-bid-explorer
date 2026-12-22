@@ -138,8 +138,8 @@
     <summary>Cycles daily, 1 to 2 times a week (January 2026) to Off for days at a time (February 2026)</summary>
   </entry>
   <entry>
-    <title>CITYVICT: Decision maker or QSE changed (2022-05-24)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CITYVICT"/>
+    <title>CITYVICT (CITYVICT_CTG01, CITYVICT_CTG02): Decision maker or QSE changed (2022-05-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CITYVICT_CTG01"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CITYVICT#CITYVICT/2022-05-24/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by TENASKA POWER SERVICES CO, was SHELL ENERGY NORTH AMERICA (US) LP (SQ2)</summary>

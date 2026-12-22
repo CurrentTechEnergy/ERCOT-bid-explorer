@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1#WHCCS_CC1/2026-09-13/outage_start</id>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (40 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (41 days so far)</summary>
   </entry>
   <entry>
     <title>WHCCS_CC1: How often it turns off changed (2026-07-01)</title>
@@ -40,14 +40,14 @@
     <summary>Outage began, lasting 12 days</summary>
   </entry>
   <entry>
-    <title>WHCCS_CC1: Day-ahead: start-up cost changed (2026-03-05)</title>
+    <title>WHCCS_CC1 (WHCCS_CC1_2): Day-ahead: start-up cost changed (2026-03-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1#WHCCS_CC1/2026-03-05/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $12,163 to $15,283</summary>
   </entry>
   <entry>
-    <title>WHCCS_CC1: Day-ahead: minimum-energy offer stepped (2026-03-05)</title>
+    <title>WHCCS_CC1 (WHCCS_CC1_2): Day-ahead: minimum-energy offer stepped (2026-03-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1#WHCCS_CC1/2026-03-05/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -61,7 +61,7 @@
     <summary>Off for days at a time (February 2026) to Off for a week or more at a time (March 2026)</summary>
   </entry>
   <entry>
-    <title>WHCCS_CC1: Day-ahead: minimum-energy offer stepped (2026-02-21)</title>
+    <title>WHCCS_CC1 (WHCCS_CC1_2): Day-ahead: minimum-energy offer stepped (2026-02-21)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1#WHCCS_CC1/2026-02-21/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

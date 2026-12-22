@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MIDWIND</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>MIDWIND: Wind/solar: offer floor changed (2023-07-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MIDWIND"/>
+    <title>MIDWIND (MIDWIND_UNIT1): Wind/solar: offer floor changed (2023-07-26)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MIDWIND_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MIDWIND#MIDWIND/2023-07-26/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$33/MWh to −$36/MWh</summary>

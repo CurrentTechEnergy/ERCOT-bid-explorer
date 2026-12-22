@@ -26,14 +26,14 @@
     <summary>Cycles daily, under once a week (August 2026) to Always on when available (September 2026)</summary>
   </entry>
   <entry>
-    <title>QALSW_CC2: Day-ahead: minimum-energy offer stepped (2026-07-24)</title>
+    <title>QALSW_CC2 (QALSW_CC2_1, QALSW_CC2_2): Day-ahead: minimum-energy offer stepped (2026-07-24)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2#QALSW_CC2/2026-07-24/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $20 to $1/MWh (offer minus fuel cost: $5 to −$19/MWh)</summary>
   </entry>
   <entry>
-    <title>QALSW_CC2: Day-ahead: minimum-energy offer stepped (2026-07-15)</title>
+    <title>QALSW_CC2 (QALSW_CC2_1, QALSW_CC2_2): Day-ahead: minimum-energy offer stepped (2026-07-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2#QALSW_CC2/2026-07-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -47,21 +47,21 @@
     <summary>Turn-off point (award some hours) in July: from never turning off to $2,813 per MW of minimum output; the next month held it</summary>
   </entry>
   <entry>
-    <title>QALSW_CC2: Day-ahead: minimum-energy offer stepped (2026-06-30)</title>
+    <title>QALSW_CC2 (QALSW_CC2_1, QALSW_CC2_2): Day-ahead: minimum-energy offer stepped (2026-06-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2#QALSW_CC2/2026-06-30/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $19 to $14/MWh (offer minus fuel cost: $5 to $8/MWh)</summary>
   </entry>
   <entry>
-    <title>QALSW_CC2: Day-ahead: minimum-energy offer stepped (2026-06-23)</title>
+    <title>QALSW_CC2 (QALSW_CC2_1, QALSW_CC2_2): Day-ahead: minimum-energy offer stepped (2026-06-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2#QALSW_CC2/2026-06-23/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $6 to $19/MWh (offer minus fuel cost: $8 to $5/MWh)</summary>
   </entry>
   <entry>
-    <title>QALSW_CC2: Day-ahead: start-up cost changed (2026-06-18)</title>
+    <title>QALSW_CC2 (QALSW_CC2_1, QALSW_CC2_2): Day-ahead: start-up cost changed (2026-06-18)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2#QALSW_CC2/2026-06-18/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -82,7 +82,7 @@
     <summary>Always on when available (May 2026) to Cycles daily, 1 to 2 times a week (June 2026)</summary>
   </entry>
   <entry>
-    <title>QALSW_CC2: Day-ahead: start-up cost changed (2026-04-07)</title>
+    <title>QALSW_CC2 (QALSW_CC2_1, QALSW_CC2_2): Day-ahead: start-up cost changed (2026-04-07)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC2#QALSW_CC2/2026-04-07/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -152,15 +152,15 @@
     <summary>Outage began, lasting 31 days</summary>
   </entry>
   <entry>
-    <title>QALSW: Decision maker or QSE changed (2025-01-31)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW"/>
+    <title>QALSW (QALSW_CC1, QALSW_CC2): Decision maker or QSE changed (2025-01-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW#QALSW/2025-01-31/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by CALPINE POWER MANAGEMENT LLC, was ERCOT code YQUAIL</summary>
   </entry>
   <entry>
-    <title>QALSW: Decision maker or QSE changed (2024-11-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW"/>
+    <title>QALSW (QALSW_CC1, QALSW_CC2): Decision maker or QSE changed (2024-11-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=QALSW_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=QALSW#QALSW/2024-11-12/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by CALPINE POWER MANAGEMENT LLC, was EDF NORTH AMERICA (SQ28)</summary>

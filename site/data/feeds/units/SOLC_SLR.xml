@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SOLC_SLR</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>SOLC_SLR: Wind/solar: offer floor changed (2026-06-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SOLC_SLR"/>
+    <title>SOLC_SLR (SOLC_SLR_UNIT1, SOLC_SLR_UNIT2): Wind/solar: offer floor changed (2026-06-27)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SOLC_SLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SOLC_SLR#SOLC_SLR/2026-06-27/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to −$42/MWh</summary>

@@ -19,22 +19,22 @@
     <summary>Outage began, lasting 8 days</summary>
   </entry>
   <entry>
-    <title>MONT_WND: Wind/solar: offer floor changed (2026-03-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND"/>
+    <title>MONT_WND (MONT_WND_UNIT1, MONT_WND_UNIT2): Wind/solar: offer floor changed (2026-03-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND#MONT_WND/2026-03-10/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$47/MWh to −$48/MWh</summary>
   </entry>
   <entry>
-    <title>MONT_WND: Wind/solar: offer floor changed (2026-02-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND"/>
+    <title>MONT_WND (MONT_WND_UNIT1, MONT_WND_UNIT2): Wind/solar: offer floor changed (2026-02-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND#MONT_WND/2026-02-06/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$45/MWh to −$47/MWh</summary>
   </entry>
   <entry>
-    <title>MONT_WND: Wind/solar: offer floor changed (2025-11-08)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND"/>
+    <title>MONT_WND (MONT_WND_UNIT1, MONT_WND_UNIT2): Wind/solar: offer floor changed (2025-11-08)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MONT_WND#MONT_WND/2025-11-08/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$38/MWh to −$45/MWh</summary>

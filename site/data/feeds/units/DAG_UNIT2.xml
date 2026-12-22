@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=DAG_UNIT2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>DAG: Wind/solar: offer floor changed (2024-12-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=DAG"/>
+    <title>DAG (DAG_UNIT1, DAG_UNIT2): Wind/solar: offer floor changed (2024-12-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=DAG_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DAG#DAG/2024-12-16/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$5/MWh</summary>

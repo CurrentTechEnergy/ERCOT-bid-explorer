@@ -5,7 +5,7 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1_2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>BVE_CC1: Day-ahead: minimum-energy offer stepped (2026-03-11)</title>
+    <title>BVE_CC1 (BVE_CC1_1, BVE_CC1_2): Day-ahead: minimum-energy offer stepped (2026-03-11)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1#BVE_CC1/2026-03-11/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -13,34 +13,34 @@
   </entry>
   <entry>
     <title>BVE_CC1_2: Bidding approach shifted (2026-01-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1_2"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1_2#BVE_CC1_2/2026-01-30/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: $18 to −$3/MWh</summary>
   </entry>
   <entry>
     <title>BVE_CC1_2: Bidding approach shifted (2026-01-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1_2"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1_2#BVE_CC1_2/2026-01-23/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$2 to $18/MWh</summary>
   </entry>
   <entry>
-    <title>BVE_CC1: Day-ahead: minimum-energy offer stepped (2026-01-16)</title>
+    <title>BVE_CC1 (BVE_CC1_2): Day-ahead: minimum-energy offer stepped (2026-01-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1#BVE_CC1/2026-01-16/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $0 to $6/MWh (offer minus fuel cost: −$17 to −$14/MWh)</summary>
   </entry>
   <entry>
-    <title>BVE_CC1: Day-ahead: minimum-energy offer stepped (2025-12-31)</title>
+    <title>BVE_CC1 (BVE_CC1_1, BVE_CC1_2): Day-ahead: minimum-energy offer stepped (2025-12-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1#BVE_CC1/2025-12-31/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $13 to $0/MWh (offer minus fuel cost: −$10 to −$16/MWh)</summary>
   </entry>
   <entry>
-    <title>BVE_CC1: Day-ahead: start-up cost changed (2025-12-17)</title>
+    <title>BVE_CC1 (BVE_CC1_2): Day-ahead: start-up cost changed (2025-12-17)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BVE_CC1#BVE_CC1/2025-12-17/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>

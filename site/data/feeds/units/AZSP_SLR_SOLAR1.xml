@@ -5,15 +5,15 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=AZSP_SLR_SOLAR1</id>
   <updated>2026-12-21T00:00:00Z</updated>
   <entry>
-    <title>AZSP_SLR: Wind/solar: offer floor changed (2026-10-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AZSP_SLR"/>
+    <title>AZSP_SLR (AZSP_SLR_SOLAR1): Wind/solar: offer floor changed (2026-10-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AZSP_SLR_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AZSP_SLR#AZSP_SLR/2026-10-17/renew_floor_new</id>
     <updated>2026-12-21T00:00:00Z</updated>
     <summary>Floor moved: −$47/MWh to −$46/MWh</summary>
   </entry>
   <entry>
-    <title>AZSP_SLR: Wind/solar: offer floor changed (2025-12-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AZSP_SLR"/>
+    <title>AZSP_SLR (AZSP_SLR_SOLAR1): Wind/solar: offer floor changed (2025-12-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AZSP_SLR_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AZSP_SLR#AZSP_SLR/2025-12-10/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$3/MWh to −$47/MWh</summary>

@@ -5,15 +5,15 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>RAB: Day-ahead: start-up cost changed (2026-06-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB"/>
+    <title>RAB (RAB_UNIT2, RAB_UNIT3, RAB_UNIT4, RAB_UNIT5 and 3 more): Day-ahead: start-up cost changed (2026-06-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB#RAB/2026-06-04/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $1,154 to $864</summary>
   </entry>
   <entry>
-    <title>RAB: Decision maker or QSE changed (2026-04-09)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB"/>
+    <title>RAB (RAB_UNIT1, RAB_UNIT2, RAB_UNIT3, RAB_UNIT4 and 4 more): Decision maker or QSE changed (2026-04-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB#RAB/2026-04-09/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by SOUTH TEXAS ELECTRIC CO OP INC, was ERCOT code YWATTB</summary>
@@ -33,8 +33,8 @@
     <summary>Off for a week or more at a time (March 2026) to Cycles daily, over twice a week (April 2026)</summary>
   </entry>
   <entry>
-    <title>RAB: Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB"/>
+    <title>RAB (RAB_UNIT2, RAB_UNIT3, RAB_UNIT5, RAB_UNIT6 and 1 more): Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB#RAB/2026-02-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $51 to $35/MWh (offer minus fuel cost: $11 to $11/MWh)</summary>
@@ -47,8 +47,8 @@
     <summary>Cycles daily, 1 to 2 times a week (January 2026) to Off for a week or more at a time (February 2026)</summary>
   </entry>
   <entry>
-    <title>RAB: Day-ahead: minimum-energy offer stepped (2026-01-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB"/>
+    <title>RAB (RAB_UNIT2, RAB_UNIT3, RAB_UNIT5, RAB_UNIT6 and 1 more): Day-ahead: minimum-energy offer stepped (2026-01-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB#RAB/2026-01-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $33 to $38/MWh (offer minus fuel cost: $11 to $11/MWh)</summary>
@@ -61,8 +61,8 @@
     <summary>Off for days at a time (December 2025) to Cycles daily, 1 to 2 times a week (January 2026)</summary>
   </entry>
   <entry>
-    <title>RAB: Day-ahead: minimum-energy offer stepped (2025-12-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB"/>
+    <title>RAB (RAB_UNIT2, RAB_UNIT3, RAB_UNIT5, RAB_UNIT6 and 2 more): Day-ahead: minimum-energy offer stepped (2025-12-28)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB#RAB/2025-12-28/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $49 to $32/MWh (offer minus fuel cost: $11 to $11/MWh)</summary>

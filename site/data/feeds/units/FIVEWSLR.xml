@@ -5,22 +5,22 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>FIVEWSLR: Wind/solar: offer floor changed (2026-06-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR"/>
+    <title>FIVEWSLR (FIVEWSLR_UNIT1, FIVEWSLR_UNIT2): Wind/solar: offer floor changed (2026-06-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR#FIVEWSLR/2026-06-16/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$76/MWh to −$69/MWh</summary>
   </entry>
   <entry>
-    <title>FIVEWSLR: Wind/solar: offer floor changed (2024-12-31)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR"/>
+    <title>FIVEWSLR (FIVEWSLR_UNIT1, FIVEWSLR_UNIT2): Wind/solar: offer floor changed (2024-12-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR#FIVEWSLR/2024-12-31/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$35/MWh to −$76/MWh</summary>
   </entry>
   <entry>
-    <title>FIVEWSLR: Decision maker or QSE changed (2023-12-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR"/>
+    <title>FIVEWSLR (FIVEWSLR_UNIT1, FIVEWSLR_UNIT2): Decision maker or QSE changed (2023-12-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FIVEWSLR#FIVEWSLR/2023-12-01/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>QSE code changed: QSUE61 to QSUE54 (ENGIE ENERGY MARKETING NA INC (SQ54))</summary>

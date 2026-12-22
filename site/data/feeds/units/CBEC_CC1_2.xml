@@ -5,21 +5,21 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1_2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>CBEC_CC1: Day-ahead: minimum-energy offer stepped (2026-01-08)</title>
+    <title>CBEC_CC1 (CBEC_CC1_2): Day-ahead: minimum-energy offer stepped (2026-01-08)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1#CBEC_CC1/2026-01-08/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $34 to $29/MWh (offer minus fuel cost: $16 to $8/MWh)</summary>
   </entry>
   <entry>
-    <title>CBEC_CC1: Day-ahead: start-up cost changed (2026-01-02)</title>
+    <title>CBEC_CC1 (CBEC_CC1_2): Day-ahead: start-up cost changed (2026-01-02)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1#CBEC_CC1/2026-01-02/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $6,223 to $3,937</summary>
   </entry>
   <entry>
-    <title>CBEC_CC1: Day-ahead: minimum-energy offer stepped (2025-12-25)</title>
+    <title>CBEC_CC1 (CBEC_CC1_2): Day-ahead: minimum-energy offer stepped (2025-12-25)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1#CBEC_CC1/2025-12-25/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -27,7 +27,7 @@
   </entry>
   <entry>
     <title>CBEC_CC1_2: Bidding approach shifted (2025-12-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1_2"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1_2#CBEC_CC1_2/2025-12-14/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: $11 to $1/MWh</summary>

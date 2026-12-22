@@ -5,36 +5,36 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY_UNIT1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>BLUEJAY: Wind/solar: offer floor changed (2025-03-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY"/>
+    <title>BLUEJAY (BLUEJAY_UNIT1, BLUEJAY_UNIT2): Wind/solar: offer floor changed (2025-03-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY#BLUEJAY/2025-03-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$4/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>BLUEJAY: Wind/solar: offer floor changed (2024-12-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY"/>
+    <title>BLUEJAY (BLUEJAY_UNIT1, BLUEJAY_UNIT2): Wind/solar: offer floor changed (2024-12-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY#BLUEJAY/2024-12-16/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$4/MWh</summary>
   </entry>
   <entry>
-    <title>BLUEJAY: Wind/solar: offer floor changed (2023-06-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY"/>
+    <title>BLUEJAY (BLUEJAY_UNIT1, BLUEJAY_UNIT2): Wind/solar: offer floor changed (2023-06-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY#BLUEJAY/2023-06-06/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$3/MWh to $0/MWh</summary>
   </entry>
   <entry>
-    <title>BLUEJAY: Wind/solar: offer floor changed (2023-04-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY"/>
+    <title>BLUEJAY (BLUEJAY_UNIT1, BLUEJAY_UNIT2): Wind/solar: offer floor changed (2023-04-19)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY#BLUEJAY/2023-04-19/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$6/MWh to −$3/MWh</summary>
   </entry>
   <entry>
-    <title>BLUEJAY: Decision maker or QSE changed (2021-09-21)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY"/>
+    <title>BLUEJAY (BLUEJAY_UNIT1, BLUEJAY_UNIT2): Decision maker or QSE changed (2021-09-21)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BLUEJAY#BLUEJAY/2021-09-21/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>QSE code changed: QENELT to QENEL7 (ENEL TRADING NORTH AMERICA LLC (SQ7))</summary>

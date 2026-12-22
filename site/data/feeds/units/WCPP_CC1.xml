@@ -26,14 +26,14 @@
     <summary>Cycles daily, 1 to 2 times a week (August 2026) to Off for days at a time (September 2026)</summary>
   </entry>
   <entry>
-    <title>WCPP_CC1: Day-ahead: minimum-energy offer stepped (2026-08-17)</title>
+    <title>WCPP_CC1 (WCPP_CC1_4): Day-ahead: minimum-energy offer stepped (2026-08-17)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1#WCPP_CC1/2026-08-17/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $22 to $15/MWh (offer minus fuel cost: $5 to −$2/MWh)</summary>
   </entry>
   <entry>
-    <title>WCPP_CC1: Day-ahead: minimum-energy offer stepped (2026-07-16)</title>
+    <title>WCPP_CC1 (WCPP_CC1_4): Day-ahead: minimum-energy offer stepped (2026-07-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1#WCPP_CC1/2026-07-16/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -47,7 +47,7 @@
     <summary>Shut down for 4 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>WCPP_CC1: Day-ahead: minimum-energy offer stepped (2026-06-07)</title>
+    <title>WCPP_CC1 (WCPP_CC1_4): Day-ahead: minimum-energy offer stepped (2026-06-07)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1#WCPP_CC1/2026-06-07/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -82,7 +82,7 @@
     <summary>Cycles daily, over twice a week (March 2026) to Off for days at a time (April 2026)</summary>
   </entry>
   <entry>
-    <title>WCPP_CC1: Day-ahead: minimum-energy offer stepped (2026-02-19)</title>
+    <title>WCPP_CC1 (WCPP_CC1_3): Day-ahead: minimum-energy offer stepped (2026-02-19)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1#WCPP_CC1/2026-02-19/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -96,7 +96,7 @@
     <summary>Shut down for 7 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>WCPP_CC1: Day-ahead: priced out (2026-01-22)</title>
+    <title>WCPP_CC1 (WCPP_CC1_4): Day-ahead: priced out (2026-01-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1#WCPP_CC1/2026-01-22/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -110,7 +110,7 @@
     <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>WCPP_CC1: Day-ahead: minimum-energy offer stepped (2026-01-06)</title>
+    <title>WCPP_CC1 (WCPP_CC1_3): Day-ahead: minimum-energy offer stepped (2026-01-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1#WCPP_CC1/2026-01-06/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -124,7 +124,7 @@
     <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>WCPP_CC1: Day-ahead: minimum-energy offer stepped (2025-12-15)</title>
+    <title>WCPP_CC1 (WCPP_CC1_3): Day-ahead: minimum-energy offer stepped (2025-12-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WCPP_CC1#WCPP_CC1/2025-12-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

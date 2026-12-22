@@ -40,14 +40,14 @@
     <summary>Outage began, lasting 54 days</summary>
   </entry>
   <entry>
-    <title>LOSTPI_CC1: Day-ahead: start-up cost changed (2026-03-05)</title>
+    <title>LOSTPI_CC1 (LOSTPI_CC1_2): Day-ahead: start-up cost changed (2026-03-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1#LOSTPI_CC1/2026-03-05/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $16,313 to $20,516</summary>
   </entry>
   <entry>
-    <title>LOSTPI_CC1: Day-ahead: minimum-energy offer stepped (2026-03-04)</title>
+    <title>LOSTPI_CC1 (LOSTPI_CC1_2): Day-ahead: minimum-energy offer stepped (2026-03-04)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1#LOSTPI_CC1/2026-03-04/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -61,21 +61,21 @@
     <summary>Turn-off point (award some hours) in March: −$32 to $26 per MW of minimum output</summary>
   </entry>
   <entry>
-    <title>LOSTPI_CC1: Day-ahead: minimum-energy offer stepped (2026-02-08)</title>
+    <title>LOSTPI_CC1 (LOSTPI_CC1_2): Day-ahead: minimum-energy offer stepped (2026-02-08)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1#LOSTPI_CC1/2026-02-08/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $25 to $20/MWh (offer minus fuel cost: $5 to $5/MWh)</summary>
   </entry>
   <entry>
-    <title>LOSTPI_CC1: Day-ahead: priced out (2026-01-31)</title>
+    <title>LOSTPI_CC1 (LOSTPI_CC1_2): Day-ahead: priced out (2026-01-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1#LOSTPI_CC1/2026-01-31/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $39/MWh against a usual $26/MWh, for 3 days</summary>
   </entry>
   <entry>
-    <title>LOSTPI_CC1: Day-ahead: priced out (2026-01-28)</title>
+    <title>LOSTPI_CC1 (LOSTPI_CC1_2): Day-ahead: priced out (2026-01-28)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1#LOSTPI_CC1/2026-01-28/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -96,7 +96,7 @@
     <summary>Outage began, lasting 16 days</summary>
   </entry>
   <entry>
-    <title>LOSTPI_CC1: Day-ahead: minimum-energy offer stepped (2025-12-19)</title>
+    <title>LOSTPI_CC1 (LOSTPI_CC1_2): Day-ahead: minimum-energy offer stepped (2025-12-19)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LOSTPI_CC1#LOSTPI_CC1/2025-12-19/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

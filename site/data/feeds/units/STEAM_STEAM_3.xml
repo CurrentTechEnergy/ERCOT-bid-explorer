@@ -138,15 +138,15 @@
     <summary>Minimum-energy offer stepped: $386 to $73/MWh (offer minus fuel cost: $351 to $38/MWh)</summary>
   </entry>
   <entry>
-    <title>STEAM_STEAM: Day-ahead: minimum-energy offer stepped (2026-03-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_STEAM"/>
+    <title>STEAM_STEAM (STEAM_STEAM_2, STEAM_STEAM_3): Day-ahead: minimum-energy offer stepped (2026-03-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_STEAM_2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM_STEAM#STEAM_STEAM/2026-03-10/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $72 to $386/MWh (offer minus fuel cost: $40 to $351/MWh)</summary>
   </entry>
   <entry>
-    <title>STEAM_STEAM: Day-ahead: minimum-energy offer stepped (2026-02-11)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_STEAM"/>
+    <title>STEAM_STEAM (STEAM_STEAM_2, STEAM_STEAM_3): Day-ahead: minimum-energy offer stepped (2026-02-11)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_STEAM_2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM_STEAM#STEAM_STEAM/2026-02-11/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $92 to $72/MWh (offer minus fuel cost: $58 to $46/MWh)</summary>
@@ -208,8 +208,8 @@
     <summary>Priced out of the day-ahead: minimum energy at $205/MWh against a usual $81/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>STEAM: Decision maker or QSE changed (2022-04-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM"/>
+    <title>STEAM (STEAM_ENGINE_1, STEAM_ENGINE_2, STEAM_ENGINE_3, STEAM_STEAM_2 and 1 more): Decision maker or QSE changed (2022-04-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STEAM_ENGINE_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=STEAM#STEAM/2022-04-12/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by GEUS, was CITY OF GARLAND (SQ2)</summary>

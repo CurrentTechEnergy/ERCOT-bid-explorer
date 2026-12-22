@@ -5,15 +5,15 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=TAYGETE2_UNIT1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>TAYGETE2: Wind/solar: offer floor changed (2023-09-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TAYGETE2"/>
+    <title>TAYGETE2 (TAYGETE2_UNIT1, TAYGETE2_UNIT2): Wind/solar: offer floor changed (2023-09-27)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TAYGETE2_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TAYGETE2#TAYGETE2/2023-09-27/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>TAYGETE2: Decision maker or QSE changed (2022-06-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TAYGETE2"/>
+    <title>TAYGETE2 (TAYGETE2_UNIT1, TAYGETE2_UNIT2): Decision maker or QSE changed (2022-06-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TAYGETE2_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TAYGETE2#TAYGETE2/2022-06-30/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by WEST TEXAS SOLAR PROJECT II LLC, was 7X DEV LLC</summary>

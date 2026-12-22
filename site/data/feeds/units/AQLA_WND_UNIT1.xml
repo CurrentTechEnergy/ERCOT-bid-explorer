@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=AQLA_WND_UNIT1</id>
   <updated>2026-11-05T00:00:00Z</updated>
   <entry>
-    <title>AQLA_WND: Wind/solar: offer floor changed (2026-07-22)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AQLA_WND"/>
+    <title>AQLA_WND (AQLA_WND_UNIT1, AQLA_WND_UNIT2): Wind/solar: offer floor changed (2026-07-22)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AQLA_WND_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AQLA_WND#AQLA_WND/2026-07-22/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$38/MWh to −$47/MWh</summary>

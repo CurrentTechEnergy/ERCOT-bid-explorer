@@ -40,7 +40,7 @@
     <summary>Off for days at a time (June 2026) to Always on when available (July 2026)</summary>
   </entry>
   <entry>
-    <title>BOSQUESW_CC1: Day-ahead: minimum-energy offer stepped (2026-06-17)</title>
+    <title>BOSQUESW_CC1 (BOSQUESW_CC1_2): Day-ahead: minimum-energy offer stepped (2026-06-17)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BOSQUESW_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BOSQUESW_CC1#BOSQUESW_CC1/2026-06-17/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -61,7 +61,7 @@
     <summary>Shut down for 107 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>BOSQUESW_CC1: Day-ahead: start-up cost changed (2026-04-10)</title>
+    <title>BOSQUESW_CC1 (BOSQUESW_CC1_1): Day-ahead: start-up cost changed (2026-04-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BOSQUESW_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BOSQUESW_CC1#BOSQUESW_CC1/2026-04-10/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -82,14 +82,14 @@
     <summary>Outage began, lasting 9 days</summary>
   </entry>
   <entry>
-    <title>BOSQUESW_CC1: Day-ahead: minimum-energy offer stepped (2026-02-05)</title>
+    <title>BOSQUESW_CC1 (BOSQUESW_CC1_1): Day-ahead: minimum-energy offer stepped (2026-02-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BOSQUESW_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BOSQUESW_CC1#BOSQUESW_CC1/2026-02-05/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $49 to $38/MWh (offer minus fuel cost: $25 to $21/MWh)</summary>
   </entry>
   <entry>
-    <title>BOSQUESW_CC1: Day-ahead: minimum-energy offer stepped (2025-12-23)</title>
+    <title>BOSQUESW_CC1 (BOSQUESW_CC1_1): Day-ahead: minimum-energy offer stepped (2025-12-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BOSQUESW_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BOSQUESW_CC1#BOSQUESW_CC1/2025-12-23/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

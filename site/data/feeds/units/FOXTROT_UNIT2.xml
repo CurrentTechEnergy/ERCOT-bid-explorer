@@ -5,22 +5,22 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT_UNIT2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>FOXTROT: Wind/solar: offer floor changed (2024-08-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT"/>
+    <title>FOXTROT (FOXTROT_UNIT3, FOXTROT_UNIT1, FOXTROT_UNIT2): Wind/solar: offer floor changed (2024-08-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT_UNIT3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT#FOXTROT/2024-08-16/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$35/MWh to −$38/MWh</summary>
   </entry>
   <entry>
-    <title>FOXTROT: Wind/solar: offer floor changed (2022-10-29)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT"/>
+    <title>FOXTROT (FOXTROT_UNIT1, FOXTROT_UNIT2, FOXTROT_UNIT3): Wind/solar: offer floor changed (2022-10-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT#FOXTROT/2022-10-29/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$33/MWh to −$35/MWh</summary>
   </entry>
   <entry>
-    <title>FOXTROT: Wind/solar: offer floor changed (2022-06-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT"/>
+    <title>FOXTROT (FOXTROT_UNIT1, FOXTROT_UNIT2, FOXTROT_UNIT3): Wind/solar: offer floor changed (2022-06-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FOXTROT#FOXTROT/2022-06-23/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$25/MWh to −$33/MWh</summary>

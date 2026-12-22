@@ -5,50 +5,50 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND_SOLAR1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>ROSELAND: Wind/solar: hedge formula on (2026-01-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND"/>
+    <title>ROSELAND (ROSELAND_SOLAR1): Wind/solar: hedge formula on (2026-01-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND#ROSELAND/2026-01-01/renew_formula_on</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Hedge formula on: was a floor of −$5/MWh</summary>
   </entry>
   <entry>
-    <title>ROSELAND: Wind/solar: offer floor changed (2025-06-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND"/>
+    <title>ROSELAND (ROSELAND_SOLAR1): Wind/solar: offer floor changed (2025-06-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND#ROSELAND/2025-06-01/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to −$5/MWh</summary>
   </entry>
   <entry>
-    <title>ROSELAND: Wind/solar: offer floor changed (2025-03-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND"/>
+    <title>ROSELAND (ROSELAND_SOLAR1): Wind/solar: offer floor changed (2025-03-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND#ROSELAND/2025-03-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>ROSELAND: Wind/solar: short episode at a different floor (2025-02-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND"/>
+    <title>ROSELAND (ROSELAND_SOLAR1): Wind/solar: short episode at a different floor (2025-02-19)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND#ROSELAND/2025-02-19/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor $0/MWh, briefly $400/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>ROSELAND: Wind/solar: offer floor changed (2023-06-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND"/>
+    <title>ROSELAND (ROSELAND_SOLAR1, ROSELAND_SOLAR2, ROSELAND_SOLAR3): Wind/solar: offer floor changed (2023-06-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND#ROSELAND/2023-06-06/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$3/MWh to $0/MWh</summary>
   </entry>
   <entry>
-    <title>ROSELAND: Wind/solar: offer floor changed (2023-04-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND"/>
+    <title>ROSELAND (ROSELAND_SOLAR2, ROSELAND_SOLAR1): Wind/solar: offer floor changed (2023-04-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND_SOLAR2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND#ROSELAND/2023-04-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$5/MWh to −$3/MWh</summary>
   </entry>
   <entry>
-    <title>ROSELAND: Decision maker or QSE changed (2022-09-13)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND"/>
+    <title>ROSELAND (ROSELAND_SOLAR1, ROSELAND_SOLAR2, ROSELAND_SOLAR3): Decision maker or QSE changed (2022-09-13)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ROSELAND#ROSELAND/2022-09-13/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>QSE code changed: QENEL5 to QENEL9 (ENEL TRADING NORTH AMERICA LLC (SQ9))</summary>

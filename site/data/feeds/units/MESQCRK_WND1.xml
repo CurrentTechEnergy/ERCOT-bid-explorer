@@ -19,22 +19,22 @@
     <summary>Outage began, lasting 33 days</summary>
   </entry>
   <entry>
-    <title>MESQCRK: Wind/solar: offer floor changed (2026-03-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK"/>
+    <title>MESQCRK (MESQCRK_WND1, MESQCRK_WND2): Wind/solar: offer floor changed (2026-03-26)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK_WND1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK#MESQCRK/2026-03-26/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$30/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>MESQCRK: Wind/solar: offer floor changed (2023-07-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK"/>
+    <title>MESQCRK (MESQCRK_WND1, MESQCRK_WND2): Wind/solar: offer floor changed (2023-07-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK_WND1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK#MESQCRK/2023-07-04/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$15/MWh to −$30/MWh</summary>
   </entry>
   <entry>
-    <title>MESQCRK: Wind/solar: offer floor changed (2020-01-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK"/>
+    <title>MESQCRK (MESQCRK_WND1, MESQCRK_WND2): Wind/solar: offer floor changed (2020-01-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK_WND1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MESQCRK#MESQCRK/2020-01-10/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$35/MWh to −$15/MWh</summary>

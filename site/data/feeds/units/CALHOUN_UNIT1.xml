@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN_UNIT1#CALHOUN_UNIT1/2026-06-02/outage_start</id>
     <updated>2026-10-24T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (142 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (143 days so far)</summary>
   </entry>
   <entry>
     <title>CALHOUN_UNIT1: Outage ended (2026-06-02)</title>
@@ -75,22 +75,22 @@
     <summary>Off for days at a time (December 2025) to Cycles daily, under once a week (January 2026)</summary>
   </entry>
   <entry>
-    <title>CALHOUN: Decision maker or QSE changed (2025-07-08)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN"/>
+    <title>CALHOUN (CALHOUN_UNIT1, CALHOUN_UNIT2): Decision maker or QSE changed (2025-07-08)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN#CALHOUN/2025-07-08/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by NRG TEXAS POWER LLC, was ERCOT code YPORT</summary>
   </entry>
   <entry>
-    <title>CALHOUN: Decision maker or QSE changed (2025-06-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN"/>
+    <title>CALHOUN (CALHOUN_UNIT1, CALHOUN_UNIT2): Decision maker or QSE changed (2025-06-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN#CALHOUN/2025-06-03/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by NRG TEXAS POWER LLC, was SHELL ENERGY NORTH AMERICA (US) LP (SQ19)</summary>
   </entry>
   <entry>
-    <title>CALHOUN: Decision maker or QSE changed (2024-11-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN"/>
+    <title>CALHOUN (CALHOUN_UNIT1, CALHOUN_UNIT2): Decision maker or QSE changed (2024-11-19)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CALHOUN#CALHOUN/2024-11-19/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>QSE code changed: QSHEL2 to QSHE19 (SHELL ENERGY NORTH AMERICA (US) LP (SQ19))</summary>

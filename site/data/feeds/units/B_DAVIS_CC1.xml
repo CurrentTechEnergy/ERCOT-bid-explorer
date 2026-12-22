@@ -33,7 +33,7 @@
     <summary>Outage began, lasting 27 days</summary>
   </entry>
   <entry>
-    <title>B_DAVIS_CC1: Day-ahead: start-up cost changed (2026-04-05)</title>
+    <title>B_DAVIS_CC1 (B_DAVIS_CC1_2): Day-ahead: start-up cost changed (2026-04-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1#B_DAVIS_CC1/2026-04-05/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -54,7 +54,7 @@
     <summary>Shut down for 169 h after 35 days without a shutdown</summary>
   </entry>
   <entry>
-    <title>B_DAVIS_CC1: Day-ahead: minimum-energy offer stepped (2026-03-03)</title>
+    <title>B_DAVIS_CC1 (B_DAVIS_CC1_2): Day-ahead: minimum-energy offer stepped (2026-03-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1#B_DAVIS_CC1/2026-03-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -68,21 +68,21 @@
     <summary>Off for a week or more at a time (February 2026) to Off for days at a time (March 2026)</summary>
   </entry>
   <entry>
-    <title>B_DAVIS_CC1: Day-ahead: minimum-energy offer stepped (2026-02-13)</title>
+    <title>B_DAVIS_CC1 (B_DAVIS_CC1_2): Day-ahead: minimum-energy offer stepped (2026-02-13)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1#B_DAVIS_CC1/2026-02-13/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $41 to $49/MWh (offer minus fuel cost: $22 to $34/MWh)</summary>
   </entry>
   <entry>
-    <title>B_DAVIS_CC1: Day-ahead: minimum-energy offer stepped (2026-02-06)</title>
+    <title>B_DAVIS_CC1 (B_DAVIS_CC1_2): Day-ahead: minimum-energy offer stepped (2026-02-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1#B_DAVIS_CC1/2026-02-06/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $35 to $41/MWh (offer minus fuel cost: $15 to $22/MWh)</summary>
   </entry>
   <entry>
-    <title>B_DAVIS_CC1: Day-ahead: start-up cost changed (2026-01-29)</title>
+    <title>B_DAVIS_CC1 (B_DAVIS_CC1_2): Day-ahead: start-up cost changed (2026-01-29)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1#B_DAVIS_CC1/2026-01-29/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -110,7 +110,7 @@
     <summary>Off for days at a time (December 2025) to Off for a week or more at a time (January 2026)</summary>
   </entry>
   <entry>
-    <title>B_DAVIS_CC1: Day-ahead: priced out (2025-12-31)</title>
+    <title>B_DAVIS_CC1 (B_DAVIS_CC1_2): Day-ahead: priced out (2025-12-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_CC1#B_DAVIS_CC1/2025-12-31/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -124,22 +124,22 @@
     <summary>Shut down for 51 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>B: Decision maker or QSE changed (2024-12-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=B"/>
+    <title>B (B_DAVIS_B_DAVIG1, B_DAVIS_CC1): Decision maker or QSE changed (2024-12-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_B_DAVIG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B#B/2024-12-03/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by CPS ENERGY, was EDF NORTH AMERICA (SQ20)</summary>
   </entry>
   <entry>
-    <title>B: Decision maker or QSE changed (2024-05-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=B"/>
+    <title>B (B_DAVIS_B_DAVIG1, B_DAVIS_CC1): Decision maker or QSE changed (2024-05-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_B_DAVIG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B#B/2024-05-03/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by CPS ENERGY, was ERCOT code YBDAV</summary>
   </entry>
   <entry>
-    <title>B: Decision maker or QSE changed (2021-06-02)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=B"/>
+    <title>B (B_DAVIS_B_DAVIG1, B_DAVIS_CC1): Decision maker or QSE changed (2021-06-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=B_DAVIS_B_DAVIG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=B#B/2021-06-02/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by EDF NORTH AMERICA (SQ20), was ERCOT code QTWER9</summary>

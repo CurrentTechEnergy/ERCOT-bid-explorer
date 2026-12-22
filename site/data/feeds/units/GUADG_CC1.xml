@@ -3,7 +3,14 @@
   <title>GUADG_CC1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1</id>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
+  <entry>
+    <title>GUADG_CC1: Outage started (2026-10-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-10-16/outage_start</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (8 days so far)</summary>
+  </entry>
   <entry>
     <title>GUADG_CC1: Turn-off point moved (2026-10-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
@@ -12,7 +19,7 @@
     <summary>Turn-off point (award every hour) in October: from never turning off to $7,464 per MW of minimum output</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: minimum-energy offer stepped (2026-08-13)</title>
+    <title>GUADG_CC1 (GUADG_CC1_2): Day-ahead: minimum-energy offer stepped (2026-08-13)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-08-13/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -40,14 +47,14 @@
     <summary>Outage began, lasting 10 days</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: minimum-energy offer stepped (2026-05-16)</title>
+    <title>GUADG_CC1 (GUADG_CC1_2, GUADG_CC1_4): Day-ahead: minimum-energy offer stepped (2026-05-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-05-16/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $21 to $0/MWh (offer minus fuel cost: $2 to −$19/MWh)</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: minimum-energy offer stepped (2026-05-07)</title>
+    <title>GUADG_CC1 (GUADG_CC1_2, GUADG_CC1_4): Day-ahead: minimum-energy offer stepped (2026-05-07)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-05-07/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -61,14 +68,14 @@
     <summary>Cycles daily, under once a week (April 2026) to Always on when available (May 2026)</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: minimum-energy offer stepped (2026-04-25)</title>
+    <title>GUADG_CC1 (GUADG_CC1_2, GUADG_CC1_4): Day-ahead: minimum-energy offer stepped (2026-04-25)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-04-25/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $20 to $0/MWh (offer minus fuel cost: $2 to −$17/MWh)</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: start-up cost changed (2026-04-10)</title>
+    <title>GUADG_CC1 (GUADG_CC1_2, GUADG_CC1_4): Day-ahead: start-up cost changed (2026-04-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-04-10/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -110,14 +117,14 @@
     <summary>Shut down for 12 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: priced out (2026-02-03)</title>
+    <title>GUADG_CC1 (GUADG_CC1_2): Day-ahead: priced out (2026-02-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-02-03/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $22/MWh against a usual $0/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
+    <title>GUADG_CC1 (GUADG_CC1_2, GUADG_CC1_4): Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-02-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -131,7 +138,7 @@
     <summary>Off for days at a time (January 2026) to Cycles daily, over twice a week (February 2026)</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: minimum-energy offer stepped (2026-01-23)</title>
+    <title>GUADG_CC1 (GUADG_CC1_4): Day-ahead: minimum-energy offer stepped (2026-01-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-01-23/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -145,7 +152,7 @@
     <summary>Shut down for 8 h after 37 days without a shutdown</summary>
   </entry>
   <entry>
-    <title>GUADG_CC1: Day-ahead: priced out (2026-01-14)</title>
+    <title>GUADG_CC1 (GUADG_CC1_2): Day-ahead: priced out (2026-01-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GUADG_CC1#GUADG_CC1/2026-01-14/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>

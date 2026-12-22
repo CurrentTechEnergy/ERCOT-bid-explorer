@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=CHAMPION_UNIT2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>CHAMPION: Wind/solar: offer floor changed (2026-02-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CHAMPION"/>
+    <title>CHAMPION (CHAMPION_UNIT1, CHAMPION_UNIT2, CHAMPION_UNIT3): Wind/solar: offer floor changed (2026-02-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CHAMPION_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CHAMPION#CHAMPION/2026-02-06/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$28/MWh to −$48/MWh</summary>

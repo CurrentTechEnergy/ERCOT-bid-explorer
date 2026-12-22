@@ -33,50 +33,50 @@
     <summary>Offer price vs peer median: −$0 to $10/MWh</summary>
   </entry>
   <entry>
-    <title>JAD: Day-ahead: minimum-energy offer stepped (2026-03-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
+    <title>JAD (JAD_UNIT1, JAD_UNIT2, JAD_UNIT3, JAD_UNIT4 and 3 more): Day-ahead: minimum-energy offer stepped (2026-03-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2026-03-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $33 to $38/MWh (offer minus fuel cost: $11 to $11/MWh)</summary>
   </entry>
   <entry>
-    <title>JAD: Day-ahead: minimum-energy offer stepped (2026-02-24)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
+    <title>JAD (JAD_UNIT1, JAD_UNIT2, JAD_UNIT3, JAD_UNIT4 and 3 more): Day-ahead: minimum-energy offer stepped (2026-02-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2026-02-24/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $28 to $33/MWh (offer minus fuel cost: $9 to $11/MWh)</summary>
   </entry>
   <entry>
-    <title>JAD: Day-ahead: minimum-energy offer stepped (2026-02-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
+    <title>JAD (JAD_UNIT1, JAD_UNIT2, JAD_UNIT3, JAD_UNIT4 and 3 more): Day-ahead: minimum-energy offer stepped (2026-02-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2026-02-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $33 to $28/MWh (offer minus fuel cost: $9 to $9/MWh)</summary>
   </entry>
   <entry>
-    <title>JAD: Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
+    <title>JAD (JAD_UNIT1, JAD_UNIT2, JAD_UNIT3, JAD_UNIT4 and 3 more): Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2026-02-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $57 to $33/MWh (offer minus fuel cost: $6 to $9/MWh)</summary>
   </entry>
   <entry>
-    <title>JAD: Day-ahead: minimum-energy offer stepped (2026-01-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
+    <title>JAD (JAD_UNIT1, JAD_UNIT2, JAD_UNIT3, JAD_UNIT4 and 3 more): Day-ahead: minimum-energy offer stepped (2026-01-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2026-01-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $31 to $37/MWh (offer minus fuel cost: $9 to $9/MWh)</summary>
   </entry>
   <entry>
-    <title>JAD: Day-ahead: minimum-energy offer stepped (2025-12-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
+    <title>JAD (JAD_UNIT2, JAD_UNIT3, JAD_UNIT4, JAD_UNIT5 and 1 more): Day-ahead: minimum-energy offer stepped (2025-12-26)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2025-12-26/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $48 to $31/MWh (offer minus fuel cost: $9 to $9/MWh)</summary>
   </entry>
   <entry>
-    <title>JAD: Decision maker or QSE changed (2025-09-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD"/>
+    <title>JAD (JAD_UNIT1, JAD_UNIT2, JAD_UNIT3, JAD_UNIT4 and 4 more): Decision maker or QSE changed (2025-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2025-09-25/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by CPS ENERGY, was ERCOT code YWATTB</summary>

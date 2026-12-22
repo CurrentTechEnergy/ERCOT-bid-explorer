@@ -5,36 +5,36 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR_SOLAR2</id>
   <updated>2026-11-26T00:00:00Z</updated>
   <entry>
-    <title>CORALSLR: Wind/solar: hedge formula on (2026-07-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR"/>
+    <title>CORALSLR (CORALSLR_SOLAR2): Wind/solar: hedge formula on (2026-07-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR_SOLAR2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR#CORALSLR/2026-07-23/renew_formula_on</id>
     <updated>2026-11-26T00:00:00Z</updated>
     <summary>Hedge formula on: was a floor of −$2/MWh</summary>
   </entry>
   <entry>
-    <title>CORALSLR: Wind/solar: offer stopped moving within the day (2026-05-21)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR"/>
+    <title>CORALSLR (CORALSLR_SOLAR1, CORALSLR_SOLAR2): Wind/solar: offer stopped moving within the day (2026-05-21)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR#CORALSLR/2026-05-21/renew_moving_off</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Stopped moving within the day: now a floor of −$2/MWh</summary>
   </entry>
   <entry>
-    <title>CORALSLR: Wind/solar: offer started moving within the day (2026-05-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR"/>
+    <title>CORALSLR (CORALSLR_SOLAR1, CORALSLR_SOLAR2): Wind/solar: offer started moving within the day (2026-05-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR#CORALSLR/2026-05-15/renew_moving_on</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Started moving within the day: was a floor of −$2/MWh</summary>
   </entry>
   <entry>
-    <title>CORALSLR: Wind/solar: offer floor changed (2024-03-02)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR"/>
+    <title>CORALSLR (CORALSLR_SOLAR2): Wind/solar: offer floor changed (2024-03-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR_SOLAR2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR#CORALSLR/2024-03-02/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>CORALSLR: Decision maker or QSE changed (2023-08-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR"/>
+    <title>CORALSLR (CORALSLR_BESS1, CORALSLR_BESS2, CORALSLR_SOLAR1, CORALSLR_SOLAR2): Decision maker or QSE changed (2023-08-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR_BESS1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CORALSLR#CORALSLR/2023-08-01/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by GERONIMO POWER SERVICES LLC CH (SQ1), was GERONIMO POWER SERVICES LLC</summary>

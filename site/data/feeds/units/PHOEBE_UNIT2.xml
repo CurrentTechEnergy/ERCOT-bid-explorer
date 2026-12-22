@@ -5,22 +5,22 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE_UNIT2</id>
   <updated>2026-10-26T00:00:00Z</updated>
   <entry>
-    <title>PHOEBE: Wind/solar: offer floor changed (2026-04-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE"/>
+    <title>PHOEBE (PHOEBE_UNIT1, PHOEBE_UNIT2): Wind/solar: offer floor changed (2026-04-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE#PHOEBE/2026-04-10/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>PHOEBE: Decision maker or QSE changed (2026-03-31)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE"/>
+    <title>PHOEBE (PHOEBE_UNIT1, PHOEBE_UNIT2): Decision maker or QSE changed (2026-03-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE#PHOEBE/2026-03-31/control</id>
     <updated>2026-10-26T00:00:00Z</updated>
     <summary>Offers now decided by PHOEBE ENERGY PROJECT LLC, was INNERGEX RENEWABLE ENERGY INC</summary>
   </entry>
   <entry>
-    <title>PHOEBE: Decision maker or QSE changed (2024-09-24)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE"/>
+    <title>PHOEBE (PHOEBE_UNIT1, PHOEBE_UNIT2): Decision maker or QSE changed (2024-09-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PHOEBE#PHOEBE/2024-09-24/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>QSE code changed: QSHEL7 to QSHE18 (SHELL ENERGY NORTH AMERICA (US) LP (SQ18))</summary>

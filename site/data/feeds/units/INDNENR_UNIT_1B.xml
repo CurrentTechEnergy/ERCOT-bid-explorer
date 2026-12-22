@@ -5,22 +5,22 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=INDNENR_UNIT_1B</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>INDNENR: Wind/solar: offer floor changed (2022-01-05)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=INDNENR"/>
+    <title>INDNENR (INDNENR_UNIT_1B, INDNENR_UNIT_2B): Wind/solar: offer floor changed (2022-01-05)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=INDNENR_UNIT_1B"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=INDNENR#INDNENR/2022-01-05/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$31/MWh to −$33/MWh</summary>
   </entry>
   <entry>
-    <title>INDNENR: Decision maker or QSE changed (2022-01-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=INDNENR"/>
+    <title>INDNENR (INDNENR_INDNENR, INDNENR_INDNENR_2, INDNENR_UNIT_1B, INDNENR_UNIT_2B): Decision maker or QSE changed (2022-01-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=INDNENR_INDNENR"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=INDNENR#INDNENR/2022-01-04/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by AMERICAN ELECTRIC POWER SERVICE CORP (SQ3), was CPS ENERGY WIND (SQ1)</summary>
   </entry>
   <entry>
-    <title>INDNENR: Wind/solar: offer floor changed (2020-07-22)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=INDNENR"/>
+    <title>INDNENR (INDNENR_UNIT_1B, INDNENR_UNIT_2B): Wind/solar: offer floor changed (2020-07-22)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=INDNENR_UNIT_1B"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=INDNENR#INDNENR/2020-07-22/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$3/MWh to −$31/MWh</summary>

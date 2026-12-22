@@ -5,7 +5,7 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>OECCS_CC1: Day-ahead: minimum-energy offer stepped (2026-06-20)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: minimum-energy offer stepped (2026-06-20)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-06-20/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -13,27 +13,27 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2026-06-19)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2026-06-19/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>MW above LSL offered at or below $0: 99% to 0% of the day</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: start-up cost changed (2026-03-15)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: start-up cost changed (2026-03-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-03-15/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $7,500 to $9,500</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: start-up cost changed (2026-03-04)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: start-up cost changed (2026-03-04)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-03-04/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $8,000 to $4,303</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: start-up cost changed (2026-02-23)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: start-up cost changed (2026-02-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-02-23/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -41,34 +41,34 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2026-02-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2026-02-06/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>MW above LSL offered at or below $0: 0% to 100% of the day</summary>
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2026-02-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2026-02-01/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$28 to −$14/MWh</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: start-up cost changed (2026-01-31)</title>
+    <title>OECCS_CC1 (OECCS_CC1_2, OECCS_CC1_4): Day-ahead: start-up cost changed (2026-01-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-01-31/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $4,868 to $2,158</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: minimum-energy offer stepped (2026-01-31)</title>
+    <title>OECCS_CC1 (OECCS_CC1_2, OECCS_CC1_4): Day-ahead: minimum-energy offer stepped (2026-01-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-01-31/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $23 to $12/MWh (offer minus fuel cost: $14 to $14/MWh)</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: priced out (2026-01-27)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: priced out (2026-01-27)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-01-27/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -76,13 +76,13 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2026-01-24)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2026-01-24/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$14 to −$28/MWh</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: start-up cost changed (2026-01-24)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: start-up cost changed (2026-01-24)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-01-24/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -90,13 +90,13 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2026-01-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2026-01-23/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>MW above LSL offered at or below $0: 100% to 0% of the day</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: priced out (2026-01-22)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: priced out (2026-01-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-01-22/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -104,13 +104,13 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2026-01-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2026-01-16/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>MW above LSL offered at or below $0: 59% to 100% of the day</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: minimum-energy offer stepped (2026-01-13)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: minimum-energy offer stepped (2026-01-13)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-01-13/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -118,13 +118,13 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2026-01-08)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2026-01-08/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>MW above LSL offered at or below $0: 100% to 59% of the day</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: minimum-energy offer stepped (2026-01-06)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: minimum-energy offer stepped (2026-01-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2026-01-06/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -132,13 +132,13 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2025-12-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2025-12-30/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$25 to −$14/MWh</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: minimum-energy offer stepped (2025-12-30)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: minimum-energy offer stepped (2025-12-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2025-12-30/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -146,13 +146,13 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2025-12-20)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2025-12-20/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$25 to −$14/MWh</summary>
   </entry>
   <entry>
-    <title>OECCS_CC1: Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
+    <title>OECCS_CC1 (OECCS_CC1_4): Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1#OECCS_CC1/2025-12-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -160,7 +160,7 @@
   </entry>
   <entry>
     <title>OECCS_CC1_4: Bidding approach shifted (2025-12-07)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OECCS_CC1_4#OECCS_CC1_4/2025-12-07/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>MW above LSL offered at or below $0: 0% to 100% of the day</summary>

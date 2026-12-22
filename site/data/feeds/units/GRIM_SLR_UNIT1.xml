@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=GRIM_SLR_UNIT1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>GRIM_SLR: Wind/solar: offer floor changed (2025-07-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GRIM_SLR"/>
+    <title>GRIM_SLR (GRIM_SLR_UNIT1, GRIM_SLR_UNIT2, GRIM_SLR_UNIT3): Wind/solar: offer floor changed (2025-07-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GRIM_SLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GRIM_SLR#GRIM_SLR/2025-07-14/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to −$10/MWh</summary>

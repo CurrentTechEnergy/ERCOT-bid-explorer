@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SYBR_SLR_UNIT1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>SYBR_SLR: Wind/solar: offer floor changed (2026-06-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SYBR_SLR"/>
+    <title>SYBR_SLR (SYBR_SLR_UNIT1, SYBR_SLR_UNIT2): Wind/solar: offer floor changed (2026-06-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SYBR_SLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SYBR_SLR#SYBR_SLR/2026-06-16/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$93/MWh to −$85/MWh</summary>

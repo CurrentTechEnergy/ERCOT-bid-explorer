@@ -5,22 +5,22 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>SHANNONW: Wind/solar: offer floor changed (2026-07-20)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW"/>
+    <title>SHANNONW (SHANNONW_UNIT_1): Wind/solar: offer floor changed (2026-07-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW#SHANNONW/2026-07-20/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$2/MWh</summary>
   </entry>
   <entry>
-    <title>SHANNONW: Wind/solar: short episode at a different floor (2021-02-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW"/>
+    <title>SHANNONW (SHANNONW_UNIT_1): Wind/solar: short episode at a different floor (2021-02-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW#SHANNONW/2021-02-14/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor $0/MWh, briefly −$35/MWh, for 3 days</summary>
   </entry>
   <entry>
-    <title>SHANNONW: Wind/solar: offer floor changed (2021-02-05)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW"/>
+    <title>SHANNONW (SHANNONW_UNIT_1): Wind/solar: offer floor changed (2021-02-05)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW_UNIT_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SHANNONW#SHANNONW/2021-02-05/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$30/MWh to $0/MWh</summary>

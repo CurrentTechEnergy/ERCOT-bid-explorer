@@ -12,8 +12,8 @@
     <summary>Online 51% of its available hours at $35–$50/MWh real-time at its node in April, up from 20%</summary>
   </entry>
   <entry>
-    <title>TOPAZ: Day-ahead: minimum-energy offer stepped (2026-03-05)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ"/>
+    <title>TOPAZ (TOPAZ_UNIT1, TOPAZ_UNIT2, TOPAZ_UNIT3, TOPAZ_UNIT4 and 4 more): Day-ahead: minimum-energy offer stepped (2026-03-05)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ#TOPAZ/2026-03-05/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $34 to $39/MWh (offer minus fuel cost: $12 to $12/MWh)</summary>
@@ -26,22 +26,22 @@
     <summary>Offer price vs peer median: $214 to $3/MWh</summary>
   </entry>
   <entry>
-    <title>TOPAZ: Day-ahead: minimum-energy offer stepped (2026-02-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ"/>
+    <title>TOPAZ (TOPAZ_UNIT1, TOPAZ_UNIT2, TOPAZ_UNIT3, TOPAZ_UNIT4 and 4 more): Day-ahead: minimum-energy offer stepped (2026-02-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ#TOPAZ/2026-02-25/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $28 to $34/MWh (offer minus fuel cost: $10 to $12/MWh)</summary>
   </entry>
   <entry>
-    <title>TOPAZ: Day-ahead: minimum-energy offer stepped (2026-02-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ"/>
+    <title>TOPAZ (TOPAZ_UNIT1, TOPAZ_UNIT2, TOPAZ_UNIT3, TOPAZ_UNIT4 and 3 more): Day-ahead: minimum-energy offer stepped (2026-02-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ#TOPAZ/2026-02-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $33 to $28/MWh (offer minus fuel cost: $10 to $10/MWh)</summary>
   </entry>
   <entry>
-    <title>TOPAZ: Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ"/>
+    <title>TOPAZ (TOPAZ_UNIT1, TOPAZ_UNIT2, TOPAZ_UNIT3, TOPAZ_UNIT4 and 4 more): Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ#TOPAZ/2026-02-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $52 to $33/MWh (offer minus fuel cost: $10 to $10/MWh)</summary>
@@ -131,22 +131,22 @@
     <summary>Priced out of the day-ahead: minimum energy at $72/MWh against a usual $55/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>TOPAZ: Decision maker or QSE changed (2025-09-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ"/>
+    <title>TOPAZ (TOPAZ_UNIT1, TOPAZ_UNIT10, TOPAZ_UNIT2, TOPAZ_UNIT3 and 6 more): Decision maker or QSE changed (2025-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ#TOPAZ/2025-09-25/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by CPS ENERGY, was ERCOT code YWATTB</summary>
   </entry>
   <entry>
-    <title>TOPAZ: Decision maker or QSE changed (2023-05-31)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ"/>
+    <title>TOPAZ (TOPAZ_UNIT1, TOPAZ_UNIT10, TOPAZ_UNIT2, TOPAZ_UNIT3 and 6 more): Decision maker or QSE changed (2023-05-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ#TOPAZ/2023-05-31/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by EDF NORTH AMERICA (SQ21), was TRQ23 (SQ23)</summary>
   </entry>
   <entry>
-    <title>TOPAZ: Decision maker or QSE changed (2021-10-05)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ"/>
+    <title>TOPAZ (TOPAZ_UNIT1, TOPAZ_UNIT10, TOPAZ_UNIT2, TOPAZ_UNIT3 and 6 more): Decision maker or QSE changed (2021-10-05)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ#TOPAZ/2021-10-05/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by TRQ23 (SQ23), was TENASKA POWER SERVICES CO</summary>

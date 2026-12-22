@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SHAMROCK</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>SHAMROCK: Wind/solar: offer floor changed (2025-02-22)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SHAMROCK"/>
+    <title>SHAMROCK (SHAMROCK_UNIT1, SHAMROCK_UNIT2): Wind/solar: offer floor changed (2025-02-22)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SHAMROCK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SHAMROCK#SHAMROCK/2025-02-22/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$38/MWh to −$42/MWh</summary>

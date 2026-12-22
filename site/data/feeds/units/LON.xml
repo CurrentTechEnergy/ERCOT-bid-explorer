@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LON</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>LON: Wind/solar: offer floor changed (2023-02-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LON"/>
+    <title>LON (LON_SOLAR1): Wind/solar: offer floor changed (2023-02-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LON_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LON#LON/2023-02-17/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$38/MWh</summary>

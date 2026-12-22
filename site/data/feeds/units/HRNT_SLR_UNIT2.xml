@@ -5,22 +5,22 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR_UNIT2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>HRNT_SLR: Wind/solar: offer floor changed (2025-08-09)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR"/>
+    <title>HRNT_SLR (HRNT_SLR_UNIT1, HRNT_SLR_UNIT2): Wind/solar: offer floor changed (2025-08-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR#HRNT_SLR/2025-08-09/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$59/MWh to −$50/MWh</summary>
   </entry>
   <entry>
-    <title>HRNT_SLR: Wind/solar: offer floor changed (2025-03-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR"/>
+    <title>HRNT_SLR (HRNT_SLR_UNIT2): Wind/solar: offer floor changed (2025-03-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR#HRNT_SLR/2025-03-17/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$31/MWh to −$59/MWh</summary>
   </entry>
   <entry>
-    <title>HRNT_SLR: Wind/solar: offer floor changed (2024-12-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR"/>
+    <title>HRNT_SLR (HRNT_SLR_UNIT2): Wind/solar: offer floor changed (2024-12-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HRNT_SLR#HRNT_SLR/2024-12-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to −$31/MWh</summary>

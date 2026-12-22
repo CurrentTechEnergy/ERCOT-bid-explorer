@@ -89,8 +89,8 @@
     <summary>Minimum-energy offer stepped: $32 to $2/MWh (offer minus fuel cost: −$3 to −$32/MWh)</summary>
   </entry>
   <entry>
-    <title>LHSES: Day-ahead: priced out (2026-09-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LHSES"/>
+    <title>LHSES (LHSES_UNIT1, LHSES_UNIT2A): Day-ahead: priced out (2026-09-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LHSES#LHSES/2026-09-12/dam_priced_out</id>
     <updated>2026-11-16T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $55/MWh against a usual $2/MWh, for 3 days</summary>
@@ -110,8 +110,8 @@
     <summary>Priced out of the day-ahead: minimum energy at $69/MWh against a usual $2/MWh, for 3 days</summary>
   </entry>
   <entry>
-    <title>LHSES: Day-ahead: minimum-energy offer stepped (2026-08-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LHSES"/>
+    <title>LHSES (LHSES_UNIT1, LHSES_UNIT2A): Day-ahead: minimum-energy offer stepped (2026-08-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LHSES#LHSES/2026-08-16/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $39 to $2/MWh (offer minus fuel cost: $7 to −$30/MWh)</summary>

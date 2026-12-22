@@ -5,7 +5,7 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2</id>
   <updated>2026-12-21T00:00:00Z</updated>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-10-16)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-10-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-10-16/dam_mingen_step</id>
     <updated>2026-12-21T00:00:00Z</updated>
@@ -26,14 +26,14 @@
     <summary>Shut down for 4 h after 46 days without a shutdown</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: priced out (2026-09-24)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: priced out (2026-09-24)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-09-24/dam_priced_out</id>
     <updated>2026-11-24T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $22/MWh against a usual $11/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-09-09)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-09-09)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-09-09/dam_mingen_step</id>
     <updated>2026-11-14T00:00:00Z</updated>
@@ -47,21 +47,21 @@
     <summary>Cycles daily, under once a week (August 2026) to Always on when available (September 2026)</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-08-11)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-08-11)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-08-11/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $19 to $10/MWh (offer minus fuel cost: $2 to −$8/MWh)</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-07-10)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-07-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-07-10/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $10 to $17/MWh (offer minus fuel cost: −$10 to −$2/MWh)</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-07-03)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-07-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-07-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -82,14 +82,14 @@
     <summary>Shut down for 3 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-06-20)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-06-20)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-06-20/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $11 to $21/MWh (offer minus fuel cost: −$10 to $1/MWh)</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-06-12)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-06-12)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-06-12/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -103,7 +103,7 @@
     <summary>Turn-off point (award some hours) in June: −$20 to $61 per MW of minimum output; the next month held it</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-05-02)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-05-02)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-05-02/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -124,14 +124,14 @@
     <summary>Outage began, lasting 12 days</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: start-up cost changed (2026-02-05)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_4, FRNYPP_CC2_6): Day-ahead: start-up cost changed (2026-02-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-02-05/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $11,786 to $8,702</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-02-05)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_4): Day-ahead: minimum-energy offer stepped (2026-02-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-02-05/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -152,28 +152,28 @@
     <summary>Shut down for 7 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2026-01-03)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2026-01-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-01-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $7 to $22/MWh (offer minus fuel cost: −$9 to $4/MWh)</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2025-12-25)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2025-12-25)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2025-12-25/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $27 to $6/MWh (offer minus fuel cost: $3 to −$9/MWh)</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2025-12-16)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_6): Day-ahead: minimum-energy offer stepped (2025-12-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2025-12-16/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $33 to $27/MWh (offer minus fuel cost: $1 to $3/MWh)</summary>
   </entry>
   <entry>
-    <title>FRNYPP_CC2: Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
+    <title>FRNYPP_CC2 (FRNYPP_CC2_4): Day-ahead: minimum-energy offer stepped (2025-12-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2025-12-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

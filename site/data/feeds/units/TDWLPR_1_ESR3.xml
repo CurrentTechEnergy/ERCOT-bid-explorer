@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>TDWLPR_1_ESR3: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=TDWLPR_1_ESR3"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=TDWLPR_1_ESR3</id>
+  <updated>2026-12-22T00:00:00Z</updated>
+  <entry>
+    <title>TDWLPR_1_ESR3: New battery (2026-10-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TDWLPR_1_ESR3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=TDWLPR_1_ESR3#TDWLPR_1_ESR3/2026-10-23/battery_new</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>First day charging or discharging: 11 MW, 229 MWh</summary>
+  </entry>
+</feed>

@@ -5,57 +5,57 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN</id>
   <updated>2026-12-12T00:00:00Z</updated>
   <entry>
-    <title>HAYSEN_HAYSEN: Day-ahead: minimum-energy offer stepped (2026-10-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN"/>
+    <title>HAYSEN_HAYSEN (HAYSEN_HAYSENG1, HAYSEN_HAYSENG4): Day-ahead: minimum-energy offer stepped (2026-10-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN#HAYSEN_HAYSEN/2026-10-06/dam_mingen_step</id>
     <updated>2026-12-12T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $21 to $0/MWh (offer minus fuel cost: −$1 to −$20/MWh)</summary>
   </entry>
   <entry>
-    <title>HAYSEN_HAYSEN: Day-ahead: minimum-energy offer stepped (2026-08-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN"/>
+    <title>HAYSEN_HAYSEN (HAYSEN_HAYSENG1, HAYSEN_HAYSENG2): Day-ahead: minimum-energy offer stepped (2026-08-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN#HAYSEN_HAYSEN/2026-08-17/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $22 to $15/MWh (offer minus fuel cost: $3 to −$4/MWh)</summary>
   </entry>
   <entry>
-    <title>HAYSEN_HAYSEN: Day-ahead: minimum-energy offer stepped (2026-07-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN"/>
+    <title>HAYSEN_HAYSEN (HAYSEN_HAYSENG1, HAYSEN_HAYSENG3): Day-ahead: minimum-energy offer stepped (2026-07-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN#HAYSEN_HAYSEN/2026-07-18/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $15 to $1/MWh (offer minus fuel cost: −$4 to −$18/MWh)</summary>
   </entry>
   <entry>
-    <title>HAYSEN_HAYSEN: Day-ahead: minimum-energy offer stepped (2026-03-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN"/>
+    <title>HAYSEN_HAYSEN (HAYSEN_HAYSENG1, HAYSEN_HAYSENG2): Day-ahead: minimum-energy offer stepped (2026-03-28)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN#HAYSEN_HAYSEN/2026-03-28/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $27 to $22/MWh (offer minus fuel cost: $6 to $2/MWh)</summary>
   </entry>
   <entry>
-    <title>HAYSEN_HAYSEN: Day-ahead: priced out (2026-02-02)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN"/>
+    <title>HAYSEN_HAYSEN (HAYSEN_HAYSENG1, HAYSEN_HAYSENG2, HAYSEN_HAYSENG4): Day-ahead: priced out (2026-02-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN#HAYSEN_HAYSEN/2026-02-02/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $30/MWh against a usual $8/MWh, for 4 days</summary>
   </entry>
   <entry>
-    <title>HAYSEN_HAYSEN: Day-ahead: priced out (2026-01-29)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN"/>
+    <title>HAYSEN_HAYSEN (HAYSEN_HAYSENG1, HAYSEN_HAYSENG2, HAYSEN_HAYSENG4): Day-ahead: priced out (2026-01-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN#HAYSEN_HAYSEN/2026-01-29/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $41/MWh against a usual $24/MWh, for 4 days</summary>
   </entry>
   <entry>
-    <title>HAYSEN_HAYSEN: Day-ahead: minimum-energy offer stepped (2025-12-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN"/>
+    <title>HAYSEN_HAYSEN (HAYSEN_HAYSENG1, HAYSEN_HAYSENG2, HAYSEN_HAYSENG4): Day-ahead: minimum-energy offer stepped (2025-12-26)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN#HAYSEN_HAYSEN/2025-12-26/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $12 to $5/MWh (offer minus fuel cost: −$14 to −$12/MWh)</summary>
   </entry>
   <entry>
-    <title>HAYSEN_HAYSEN: Day-ahead: minimum-energy offer stepped (2025-12-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN"/>
+    <title>HAYSEN_HAYSEN (HAYSEN_HAYSENG2, HAYSEN_HAYSENG3): Day-ahead: minimum-energy offer stepped (2025-12-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSEN#HAYSEN_HAYSEN/2025-12-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $39 to $29/MWh (offer minus fuel cost: $3 to $3/MWh)</summary>

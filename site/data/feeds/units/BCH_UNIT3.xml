@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT3#BCH_UNIT3/2026-09-23/outage_start</id>
     <updated>2026-11-29T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (30 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (31 days so far)</summary>
   </entry>
   <entry>
     <title>BCH_UNIT3: How often it turns off changed (2026-03-01)</title>
@@ -19,8 +19,8 @@
     <summary>Off for a week or more at a time (February 2026) to Cycles daily, over twice a week (March 2026)</summary>
   </entry>
   <entry>
-    <title>BCH: Day-ahead: minimum-energy offer stepped (2026-02-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH"/>
+    <title>BCH (BCH_UNIT1, BCH_UNIT2, BCH_UNIT3, BCH_UNIT4 and 3 more): Day-ahead: minimum-energy offer stepped (2026-02-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH#BCH/2026-02-04/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $53 to $35/MWh (offer minus fuel cost: $9 to $10/MWh)</summary>
@@ -33,15 +33,15 @@
     <summary>Cycles daily, 1 to 2 times a week (January 2026) to Off for a week or more at a time (February 2026)</summary>
   </entry>
   <entry>
-    <title>BCH: Day-ahead: minimum-energy offer stepped (2025-12-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH"/>
+    <title>BCH (BCH_UNIT3, BCH_UNIT6): Day-ahead: minimum-energy offer stepped (2025-12-26)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH#BCH/2025-12-26/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $47 to $38/MWh (offer minus fuel cost: $9 to $15/MWh)</summary>
   </entry>
   <entry>
-    <title>BCH: Decision maker or QSE changed (2025-09-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH"/>
+    <title>BCH (BCH_UNIT1, BCH_UNIT2, BCH_UNIT3, BCH_UNIT4 and 4 more): Decision maker or QSE changed (2025-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH#BCH/2025-09-25/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offers now decided by CPS ENERGY, was ERCOT code YWATTB, ERCOT code YWATTX</summary>

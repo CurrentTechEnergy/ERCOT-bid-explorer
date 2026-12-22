@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-09-28/outage_start</id>
     <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (25 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (26 days so far)</summary>
   </entry>
   <entry>
     <title>FRONT_EC_CC1: Turn-off point moved (2026-09-01)</title>
@@ -40,14 +40,14 @@
     <summary>Cycles daily, under once a week (July 2026) to Always on when available (August 2026)</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: minimum-energy offer stepped (2026-07-29)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1): Day-ahead: minimum-energy offer stepped (2026-07-29)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-07-29/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $24 to $18/MWh (offer minus fuel cost: $6 to $1/MWh)</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: minimum-energy offer stepped (2026-07-10)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_2): Day-ahead: minimum-energy offer stepped (2026-07-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-07-10/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -68,14 +68,14 @@
     <summary>Stopped three-part offers: three-part offer to self-scheduled while on</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: start-up cost changed (2026-06-06)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1): Day-ahead: start-up cost changed (2026-06-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-06-06/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $3,334 to $2,492</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: minimum-energy offer stepped (2026-05-30)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1): Day-ahead: minimum-energy offer stepped (2026-05-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-05-30/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -89,21 +89,21 @@
     <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: minimum-energy offer stepped (2026-05-22)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1): Day-ahead: minimum-energy offer stepped (2026-05-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-05-22/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $22 to $16/MWh (offer minus fuel cost: $4 to −$1/MWh)</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: minimum-energy offer stepped (2026-05-12)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_2): Day-ahead: minimum-energy offer stepped (2026-05-12)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-05-12/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $29 to $19/MWh (offer minus fuel cost: $10 to $2/MWh)</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: minimum-energy offer stepped (2026-05-07)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1): Day-ahead: minimum-energy offer stepped (2026-05-07)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-05-07/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -152,7 +152,7 @@
     <summary>Shut down for 82 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: minimum-energy offer stepped (2026-02-06)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_2): Day-ahead: minimum-energy offer stepped (2026-02-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-02-06/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -173,35 +173,35 @@
     <summary>Stopped three-part offers: three-part offer to self-scheduled while on</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: priced out (2026-01-22)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1, FRONT_EC_CC1_2): Day-ahead: priced out (2026-01-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-01-22/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $33/MWh against a usual $16/MWh, for 3 days</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: start-up cost changed (2026-01-17)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1): Day-ahead: start-up cost changed (2026-01-17)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-01-17/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $2,048 to $3,683</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: minimum-energy offer stepped (2026-01-15)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1): Day-ahead: minimum-energy offer stepped (2026-01-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-01-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $15 to $26/MWh (offer minus fuel cost: −$1 to $6/MWh)</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: start-up cost changed (2026-01-07)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_2): Day-ahead: start-up cost changed (2026-01-07)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-01-07/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $2,842 to $6,096</summary>
   </entry>
   <entry>
-    <title>FRONT_EC_CC1: Day-ahead: start-up cost changed (2025-12-25)</title>
+    <title>FRONT_EC_CC1 (FRONT_EC_CC1_1, FRONT_EC_CC1_2): Day-ahead: start-up cost changed (2025-12-25)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2025-12-25/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>

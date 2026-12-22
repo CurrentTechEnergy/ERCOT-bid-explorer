@@ -5,29 +5,29 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S</id>
   <updated>2026-12-16T00:00:00Z</updated>
   <entry>
-    <title>THREEW_S: Wind/solar: short episode at a different floor (2026-10-16)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S"/>
+    <title>THREEW_S (THREEW_S_SOLAR1): Wind/solar: short episode at a different floor (2026-10-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S#THREEW_S/2026-10-16/renew_episode</id>
     <updated>2026-12-16T00:00:00Z</updated>
     <summary>Short episode: floor −$7/MWh, briefly −$12/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>THREEW_S: Wind/solar: offer floor changed (2026-08-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S"/>
+    <title>THREEW_S (THREEW_S_SOLAR1): Wind/solar: offer floor changed (2026-08-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S#THREEW_S/2026-08-12/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$3/MWh to −$7/MWh</summary>
   </entry>
   <entry>
-    <title>THREEW_S: Wind/solar: offer floor changed (2026-07-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S"/>
+    <title>THREEW_S (THREEW_S_SOLAR1): Wind/solar: offer floor changed (2026-07-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S#THREEW_S/2026-07-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$3/MWh</summary>
   </entry>
   <entry>
-    <title>THREEW_S: Wind/solar: offer floor changed (2026-04-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S"/>
+    <title>THREEW_S (THREEW_S_SOLAR1): Wind/solar: offer floor changed (2026-04-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=THREEW_S#THREEW_S/2026-04-17/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$35/MWh to $0/MWh</summary>

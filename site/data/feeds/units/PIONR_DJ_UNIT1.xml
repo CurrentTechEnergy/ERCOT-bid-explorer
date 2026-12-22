@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=PIONR_DJ_UNIT1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>PIONR_DJ: Wind/solar: offer floor changed (2025-02-24)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PIONR_DJ"/>
+    <title>PIONR_DJ (PIONR_DJ_UNIT1, PIONR_DJ_UNIT2): Wind/solar: offer floor changed (2025-02-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PIONR_DJ_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PIONR_DJ#PIONR_DJ/2025-02-24/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$38/MWh to −$42/MWh</summary>

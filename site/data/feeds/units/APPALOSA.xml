@@ -5,15 +5,15 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=APPALOSA</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>APPALOSA: Wind/solar: offer floor changed (2024-03-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=APPALOSA"/>
+    <title>APPALOSA (APPALOSA_UNIT1, APPALOSA_UNIT2): Wind/solar: offer floor changed (2024-03-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=APPALOSA_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=APPALOSA#APPALOSA/2024-03-23/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$35/MWh to −$38/MWh</summary>
   </entry>
   <entry>
-    <title>APPALOSA: Wind/solar: offer floor changed (2023-01-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=APPALOSA"/>
+    <title>APPALOSA (APPALOSA_UNIT1, APPALOSA_UNIT2): Wind/solar: offer floor changed (2023-01-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=APPALOSA_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=APPALOSA#APPALOSA/2023-01-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$32/MWh to −$35/MWh</summary>

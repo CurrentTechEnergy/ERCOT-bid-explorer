@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ESTONIAN_BES1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>ESTONIAN: Decision maker or QSE changed (2023-07-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ESTONIAN"/>
+    <title>ESTONIAN (ESTONIAN_BES1, ESTONIAN_SOLAR1, ESTONIAN_SOLAR2): Decision maker or QSE changed (2023-07-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ESTONIAN_BES1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=ESTONIAN#ESTONIAN/2023-07-06/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>QSE code changed: QENEL5 to QENE14 (ENEL TRADING NORTH AMERICA LLC (SQ14))</summary>

@@ -5,21 +5,21 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1_2</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>WHCCS_CC1: Day-ahead: start-up cost changed (2026-03-05)</title>
+    <title>WHCCS_CC1 (WHCCS_CC1_2): Day-ahead: start-up cost changed (2026-03-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1#WHCCS_CC1/2026-03-05/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $12,163 to $15,283</summary>
   </entry>
   <entry>
-    <title>WHCCS_CC1: Day-ahead: minimum-energy offer stepped (2026-03-05)</title>
+    <title>WHCCS_CC1 (WHCCS_CC1_2): Day-ahead: minimum-energy offer stepped (2026-03-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1#WHCCS_CC1/2026-03-05/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $39 to $48/MWh (offer minus fuel cost: $22 to $27/MWh)</summary>
   </entry>
   <entry>
-    <title>WHCCS_CC1: Day-ahead: minimum-energy offer stepped (2026-02-21)</title>
+    <title>WHCCS_CC1 (WHCCS_CC1_2): Day-ahead: minimum-energy offer stepped (2026-02-21)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1#WHCCS_CC1/2026-02-21/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -27,14 +27,14 @@
   </entry>
   <entry>
     <title>WHCCS_CC1_2: Bidding approach shifted (2026-01-29)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1_2"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1_2#WHCCS_CC1_2/2026-01-29/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$32 to $5/MWh</summary>
   </entry>
   <entry>
     <title>WHCCS_CC1_2: Bidding approach shifted (2026-01-22)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1_2"/>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS_CC1_2#WHCCS_CC1_2/2026-01-22/bidding</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Offer price vs peer median: −$1 to −$32/MWh</summary>

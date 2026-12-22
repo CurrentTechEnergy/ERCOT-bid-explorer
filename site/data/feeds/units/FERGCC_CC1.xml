@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1#FERGCC_CC1/2026-10-03/outage_start</id>
     <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (20 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (21 days so far)</summary>
   </entry>
   <entry>
     <title>FERGCC_CC1: How often it turns off changed (2026-06-01)</title>
@@ -47,7 +47,7 @@
     <summary>Cycles daily, over twice a week (March 2026) to Always on when available (April 2026)</summary>
   </entry>
   <entry>
-    <title>FERGCC_CC1: Day-ahead: minimum-energy offer stepped (2026-03-06)</title>
+    <title>FERGCC_CC1 (FERGCC_CC1_2): Day-ahead: minimum-energy offer stepped (2026-03-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1#FERGCC_CC1/2026-03-06/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -61,14 +61,14 @@
     <summary>Turn-off point (award some hours) in March: −$44 to $7 per MW of minimum output</summary>
   </entry>
   <entry>
-    <title>FERGCC_CC1: Day-ahead: start-up cost changed (2026-02-27)</title>
+    <title>FERGCC_CC1 (FERGCC_CC1_2): Day-ahead: start-up cost changed (2026-02-27)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1#FERGCC_CC1/2026-02-27/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $9,874 to $12,929</summary>
   </entry>
   <entry>
-    <title>FERGCC_CC1: Day-ahead: priced out (2026-01-31)</title>
+    <title>FERGCC_CC1 (FERGCC_CC1_2): Day-ahead: priced out (2026-01-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1#FERGCC_CC1/2026-01-31/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -89,7 +89,7 @@
     <summary>Stopped three-part offers: three-part offer to self-scheduled while on</summary>
   </entry>
   <entry>
-    <title>FERGCC_CC1: Day-ahead: minimum-energy offer stepped (2026-01-03)</title>
+    <title>FERGCC_CC1 (FERGCC_CC1_2): Day-ahead: minimum-energy offer stepped (2026-01-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1#FERGCC_CC1/2026-01-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

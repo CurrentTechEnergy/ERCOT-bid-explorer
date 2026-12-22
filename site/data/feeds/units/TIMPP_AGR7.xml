@@ -12,15 +12,15 @@
     <summary>Shut down for 2 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>TIMPP_AGR: Day-ahead: minimum-energy offer stepped (2026-09-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR"/>
+    <title>TIMPP_AGR (TIMPP_AGR1, TIMPP_AGR2, TIMPP_AGR3, TIMPP_AGR4 and 4 more): Day-ahead: minimum-energy offer stepped (2026-09-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR#TIMPP_AGR/2026-09-18/dam_mingen_step</id>
     <updated>2026-11-23T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $56 to $42/MWh (offer minus fuel cost: $20 to $8/MWh)</summary>
   </entry>
   <entry>
-    <title>TIMPP_AGR: Day-ahead: minimum-energy offer stepped (2026-07-14)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR"/>
+    <title>TIMPP_AGR (TIMPP_AGR1, TIMPP_AGR2, TIMPP_AGR3, TIMPP_AGR4 and 4 more): Day-ahead: minimum-energy offer stepped (2026-07-14)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR#TIMPP_AGR/2026-07-14/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $58 to $53/MWh (offer minus fuel cost: $23 to $20/MWh)</summary>
@@ -40,8 +40,8 @@
     <summary>Start-up cost changed: hot start $84 to $171</summary>
   </entry>
   <entry>
-    <title>TIMPP_AGR: Day-ahead: start-up cost changed (2026-05-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR"/>
+    <title>TIMPP_AGR (TIMPP_AGR5, TIMPP_AGR6, TIMPP_AGR7): Day-ahead: start-up cost changed (2026-05-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR5"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TIMPP_AGR#TIMPP_AGR/2026-05-06/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $84 to $168</summary>

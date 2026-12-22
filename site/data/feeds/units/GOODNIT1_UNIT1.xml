@@ -5,22 +5,22 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1_UNIT1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>GOODNIT1: Wind/solar: offer floor changed (2026-01-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1"/>
+    <title>GOODNIT1 (GOODNIT1_UNIT1, GOODNIT1_UNIT2): Wind/solar: offer floor changed (2026-01-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1#GOODNIT1/2026-01-17/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$28/MWh to −$33/MWh</summary>
   </entry>
   <entry>
-    <title>GOODNIT1: Wind/solar: back to an earlier floor (2024-01-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1"/>
+    <title>GOODNIT1 (GOODNIT1_UNIT1, GOODNIT1_UNIT2): Wind/solar: back to an earlier floor (2024-01-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1#GOODNIT1/2024-01-10/renew_floor_back</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Back to an earlier floor: −$100/MWh to −$28/MWh</summary>
   </entry>
   <entry>
-    <title>GOODNIT1: Wind/solar: offer floor changed (2023-12-09)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1"/>
+    <title>GOODNIT1 (GOODNIT1_UNIT1, GOODNIT1_UNIT2): Wind/solar: offer floor changed (2023-12-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GOODNIT1#GOODNIT1/2023-12-09/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$28/MWh to −$100/MWh</summary>

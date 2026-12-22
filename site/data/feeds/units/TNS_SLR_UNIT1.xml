@@ -5,15 +5,15 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=TNS_SLR_UNIT1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>TNS_SLR: Wind/solar: offer floor changed (2025-10-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TNS_SLR"/>
+    <title>TNS_SLR (TNS_SLR_UNIT1, TNS_SLR_UNIT2): Wind/solar: offer floor changed (2025-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TNS_SLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TNS_SLR#TNS_SLR/2025-10-01/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$43/MWh to −$82/MWh</summary>
   </entry>
   <entry>
-    <title>TNS_SLR: Wind/solar: offer floor changed (2025-01-20)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TNS_SLR"/>
+    <title>TNS_SLR (TNS_SLR_UNIT1, TNS_SLR_UNIT2): Wind/solar: offer floor changed (2025-01-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TNS_SLR_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=TNS_SLR#TNS_SLR/2025-01-20/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$35/MWh to −$43/MWh</summary>

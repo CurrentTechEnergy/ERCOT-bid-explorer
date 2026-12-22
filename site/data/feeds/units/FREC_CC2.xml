@@ -9,7 +9,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-10-10/outage_start</id>
     <updated>2026-12-15T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (13 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (14 days so far)</summary>
   </entry>
   <entry>
     <title>FREC_CC2: How often it turns off changed (2026-07-01)</title>
@@ -19,14 +19,14 @@
     <summary>Cycles daily, under once a week (June 2026) to Always on when available (July 2026)</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: minimum-energy offer stepped (2026-06-13)</title>
+    <title>FREC_CC2 (FREC_CC2_1, FREC_CC2_2): Day-ahead: minimum-energy offer stepped (2026-06-13)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-06-13/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $23 to $0/MWh (offer minus fuel cost: $4 to −$19/MWh)</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: minimum-energy offer stepped (2026-06-06)</title>
+    <title>FREC_CC2 (FREC_CC2_1, FREC_CC2_2): Day-ahead: minimum-energy offer stepped (2026-06-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-06-06/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -40,35 +40,35 @@
     <summary>Turn-off point (award some hours) in June: −$8 to $1,487 per MW of minimum output</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: minimum-energy offer stepped (2026-05-13)</title>
+    <title>FREC_CC2 (FREC_CC2_1): Day-ahead: minimum-energy offer stepped (2026-05-13)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-05-13/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $21 to $0/MWh (offer minus fuel cost: $5 to −$17/MWh)</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: start-up cost changed (2026-05-11)</title>
+    <title>FREC_CC2 (FREC_CC2_2): Day-ahead: start-up cost changed (2026-05-11)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-05-11/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Start-up cost changed: hot start $13,137 to $18,419</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: minimum-energy offer stepped (2026-05-01)</title>
+    <title>FREC_CC2 (FREC_CC2_1): Day-ahead: minimum-energy offer stepped (2026-05-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-05-01/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $0 to $20/MWh (offer minus fuel cost: −$16 to $5/MWh)</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: minimum-energy offer stepped (2026-04-23)</title>
+    <title>FREC_CC2 (FREC_CC2_1): Day-ahead: minimum-energy offer stepped (2026-04-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-04-23/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $20 to $0/MWh (offer minus fuel cost: $3 to −$17/MWh)</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: start-up cost changed (2026-04-14)</title>
+    <title>FREC_CC2 (FREC_CC2_1): Day-ahead: start-up cost changed (2026-04-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-04-14/dam_start_change</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -96,7 +96,7 @@
     <summary>Turn-off point (award every hour) in March: from $5,593 per MW of minimum output to never turning off; the next month held it</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: minimum-energy offer stepped (2026-02-10)</title>
+    <title>FREC_CC2 (FREC_CC2_1): Day-ahead: minimum-energy offer stepped (2026-02-10)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-02-10/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
@@ -110,7 +110,7 @@
     <summary>Shut down for 50 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>FREC_CC2: Day-ahead: minimum-energy offer stepped (2025-12-19)</title>
+    <title>FREC_CC2 (FREC_CC2_1, FREC_CC2_2): Day-ahead: minimum-energy offer stepped (2025-12-19)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2025-12-19/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>

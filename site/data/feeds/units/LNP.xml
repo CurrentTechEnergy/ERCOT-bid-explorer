@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LNP</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>LNP: Wind/solar: offer floor changed (2026-05-11)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LNP"/>
+    <title>LNP (LNP_SOLAR1): Wind/solar: offer floor changed (2026-05-11)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LNP_SOLAR1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LNP#LNP/2026-05-11/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$50/MWh</summary>

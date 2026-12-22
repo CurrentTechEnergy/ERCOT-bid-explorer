@@ -124,8 +124,8 @@
     <summary>Offer price vs peer median: −$12 to $1/MWh</summary>
   </entry>
   <entry>
-    <title>MDANP: Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP"/>
+    <title>MDANP (MDANP_CT1, MDANP_CT3, MDANP_CT5): Day-ahead: minimum-energy offer stepped (2026-02-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP#MDANP/2026-02-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $8 to $35/MWh (offer minus fuel cost: −$27 to $15/MWh)</summary>
@@ -138,8 +138,8 @@
     <summary>Offer price vs peer median: $1 to −$12/MWh</summary>
   </entry>
   <entry>
-    <title>MDANP: Day-ahead: minimum-energy offer stepped (2026-01-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP"/>
+    <title>MDANP (MDANP_CT1, MDANP_CT4): Day-ahead: minimum-energy offer stepped (2026-01-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP#MDANP/2026-01-10/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $30 to $25/MWh (offer minus fuel cost: $12 to $6/MWh)</summary>
@@ -152,8 +152,8 @@
     <summary>Shut down for 16 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
-    <title>MDANP: Day-ahead: minimum-energy offer stepped (2025-12-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP"/>
+    <title>MDANP (MDANP_CT1, MDANP_CT4, MDANP_CT5): Day-ahead: minimum-energy offer stepped (2025-12-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MDANP_CT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MDANP#MDANP/2025-12-15/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $38 to $31/MWh (offer minus fuel cost: $6 to $7/MWh)</summary>

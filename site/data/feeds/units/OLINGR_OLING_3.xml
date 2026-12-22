@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_3</id>
   <updated>2026-11-08T00:00:00Z</updated>
   <entry>
-    <title>OLINGR_OLIN: Day-ahead: minimum-energy offer stepped (2026-09-02)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN"/>
+    <title>OLINGR_OLIN (OLINGR_OLING_3, OLINGR_OLING_4): Day-ahead: minimum-energy offer stepped (2026-09-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN#OLINGR_OLIN/2026-09-02/dam_mingen_step</id>
     <updated>2026-11-08T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $81 to $87/MWh (offer minus fuel cost: $52 to $53/MWh)</summary>
@@ -19,8 +19,8 @@
     <summary>Offer price vs peer median: $58 to $42/MWh</summary>
   </entry>
   <entry>
-    <title>OLINGR_OLIN: Day-ahead: minimum-energy offer stepped (2026-07-12)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN"/>
+    <title>OLINGR_OLIN (OLINGR_OLING_2, OLINGR_OLING_3, OLINGR_OLING_4): Day-ahead: minimum-energy offer stepped (2026-07-12)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN#OLINGR_OLIN/2026-07-12/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $87 to $78/MWh (offer minus fuel cost: $54 to $49/MWh)</summary>
@@ -40,8 +40,8 @@
     <summary>Off for days at a time (May 2026) to Off for a week or more at a time (June 2026)</summary>
   </entry>
   <entry>
-    <title>OLINGR_OLIN: Day-ahead: minimum-energy offer stepped (2026-04-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN"/>
+    <title>OLINGR_OLIN (OLINGR_OLING_3, OLINGR_OLING_4): Day-ahead: minimum-energy offer stepped (2026-04-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN#OLINGR_OLIN/2026-04-03/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $82 to $76/MWh (offer minus fuel cost: $51 to $48/MWh)</summary>
@@ -61,8 +61,8 @@
     <summary>Outage began, lasting 20 days</summary>
   </entry>
   <entry>
-    <title>OLINGR_OLIN: Day-ahead: minimum-energy offer stepped (2026-03-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN"/>
+    <title>OLINGR_OLIN (OLINGR_OLING_2, OLINGR_OLING_3, OLINGR_OLING_4): Day-ahead: minimum-energy offer stepped (2026-03-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN#OLINGR_OLIN/2026-03-04/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $77 to $83/MWh (offer minus fuel cost: $45 to $45/MWh)</summary>
@@ -96,8 +96,8 @@
     <summary>Priced out of the day-ahead: minimum energy at $110/MWh against a usual $80/MWh, for 1 day</summary>
   </entry>
   <entry>
-    <title>OLINGR_OLIN: Day-ahead: minimum-energy offer stepped (2026-02-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN"/>
+    <title>OLINGR_OLIN (OLINGR_OLING_3, OLINGR_OLING_4): Day-ahead: minimum-energy offer stepped (2026-02-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN#OLINGR_OLIN/2026-02-17/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $84 to $78/MWh (offer minus fuel cost: $55 to $55/MWh)</summary>

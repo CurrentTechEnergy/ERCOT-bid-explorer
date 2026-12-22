@@ -19,15 +19,15 @@
     <summary>Outage began, lasting 18 days</summary>
   </entry>
   <entry>
-    <title>BCK: Wind/solar: offer floor changed (2024-08-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCK"/>
+    <title>BCK (BCK_UNIT1, BCK_UNIT2): Wind/solar: offer floor changed (2024-08-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCK#BCK/2024-08-17/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$35/MWh to −$38/MWh</summary>
   </entry>
   <entry>
-    <title>BCK: Wind/solar: offer floor changed (2022-12-13)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCK"/>
+    <title>BCK (BCK_UNIT1, BCK_UNIT2): Wind/solar: offer floor changed (2022-12-13)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCK#BCK/2022-12-13/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$2/MWh to −$35/MWh</summary>

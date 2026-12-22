@@ -5,71 +5,71 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT3</id>
   <updated>2026-12-19T00:00:00Z</updated>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer started moving within the day (2026-10-15)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT2, LACY_CRK_UNIT3, LACY_CRK_UNIT4): Wind/solar: offer started moving within the day (2026-10-15)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2026-10-15/renew_moving_on</id>
     <updated>2026-12-19T00:00:00Z</updated>
     <summary>Started moving within the day: was a floor of −$38/MWh</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: short episode at a different floor (2026-10-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT2, LACY_CRK_UNIT3, LACY_CRK_UNIT4): Wind/solar: short episode at a different floor (2026-10-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2026-10-10/renew_episode</id>
     <updated>2026-12-12T00:00:00Z</updated>
     <summary>Short episode: floor −$38/MWh, briefly −$46/MWh, for 3 days</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer stopped moving within the day (2026-08-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT2, LACY_CRK_UNIT3, LACY_CRK_UNIT4): Wind/solar: offer stopped moving within the day (2026-08-26)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2026-08-26/renew_moving_off</id>
     <updated>2026-10-30T00:00:00Z</updated>
     <summary>Stopped moving within the day: now a floor of −$38/MWh</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer started moving within the day (2026-06-07)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT2, LACY_CRK_UNIT3, LACY_CRK_UNIT4): Wind/solar: offer started moving within the day (2026-06-07)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2026-06-07/renew_moving_on</id>
     <updated>2026-10-24T00:00:00Z</updated>
     <summary>Started moving within the day: was a floor of −$38/MWh</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer stopped moving within the day (2026-06-02)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT2, LACY_CRK_UNIT3, LACY_CRK_UNIT4): Wind/solar: offer stopped moving within the day (2026-06-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2026-06-02/renew_moving_off</id>
     <updated>2026-10-24T00:00:00Z</updated>
     <summary>Stopped moving within the day: now a floor of −$38/MWh</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer started moving within the day (2026-02-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT3, LACY_CRK_UNIT2): Wind/solar: offer started moving within the day (2026-02-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2026-02-01/renew_moving_on</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Started moving within the day: was a floor of −$38/MWh</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer stopped moving within the day (2026-01-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT2, LACY_CRK_UNIT3): Wind/solar: offer stopped moving within the day (2026-01-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2026-01-25/renew_moving_off</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Stopped moving within the day: now a floor of −$38/MWh</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer started moving within the day (2025-09-25)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT3, LACY_CRK_UNIT2): Wind/solar: offer started moving within the day (2025-09-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2025-09-25/renew_moving_on</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Started moving within the day: was a floor of −$38/MWh</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer floor changed (2024-03-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT2, LACY_CRK_UNIT3, LACY_CRK_UNIT4): Wind/solar: offer floor changed (2024-03-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2024-03-23/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$35/MWh to −$38/MWh</summary>
   </entry>
   <entry>
-    <title>LACY_CRK: Wind/solar: offer floor changed (2023-01-18)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK"/>
+    <title>LACY_CRK (LACY_CRK_UNIT1, LACY_CRK_UNIT2, LACY_CRK_UNIT3, LACY_CRK_UNIT4): Wind/solar: offer floor changed (2023-01-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LACY_CRK#LACY_CRK/2023-01-18/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$32/MWh to −$35/MWh</summary>

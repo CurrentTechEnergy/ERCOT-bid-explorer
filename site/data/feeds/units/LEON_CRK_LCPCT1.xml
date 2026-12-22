@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1</id>
   <updated>2026-11-22T00:00:00Z</updated>
   <entry>
-    <title>LEON_CRK_LCP: Day-ahead: minimum-energy offer stepped (2026-09-17)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP"/>
+    <title>LEON_CRK_LCP (LEON_CRK_LCPCT1, LEON_CRK_LCPCT2, LEON_CRK_LCPCT3, LEON_CRK_LCPCT4): Day-ahead: minimum-energy offer stepped (2026-09-17)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP#LEON_CRK_LCP/2026-09-17/dam_mingen_step</id>
     <updated>2026-11-22T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $29 to $35/MWh (offer minus fuel cost: −$5 to $0/MWh)</summary>
@@ -26,8 +26,8 @@
     <summary>Minimum-energy offer stepped: $26 to $31/MWh (offer minus fuel cost: −$6 to −$4/MWh)</summary>
   </entry>
   <entry>
-    <title>LEON_CRK_LCP: Day-ahead: minimum-energy offer stepped (2026-08-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP"/>
+    <title>LEON_CRK_LCP (LEON_CRK_LCPCT1, LEON_CRK_LCPCT2, LEON_CRK_LCPCT3, LEON_CRK_LCPCT4): Day-ahead: minimum-energy offer stepped (2026-08-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP#LEON_CRK_LCP/2026-08-01/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $13 to $25/MWh (offer minus fuel cost: −$20 to −$6/MWh)</summary>
@@ -68,8 +68,8 @@
     <summary>Outage began, lasting 49 days</summary>
   </entry>
   <entry>
-    <title>LEON_CRK_LCP: Day-ahead: minimum-energy offer stepped (2026-03-11)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP"/>
+    <title>LEON_CRK_LCP (LEON_CRK_LCPCT1, LEON_CRK_LCPCT2): Day-ahead: minimum-energy offer stepped (2026-03-11)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP#LEON_CRK_LCP/2026-03-11/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $22 to $15/MWh (offer minus fuel cost: −$13 to −$18/MWh)</summary>
@@ -103,8 +103,8 @@
     <summary>Offer price vs peer median: −$14 to −$54/MWh</summary>
   </entry>
   <entry>
-    <title>LEON_CRK_LCP: Day-ahead: minimum-energy offer stepped (2026-01-06)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP"/>
+    <title>LEON_CRK_LCP (LEON_CRK_LCPCT1, LEON_CRK_LCPCT2, LEON_CRK_LCPCT3, LEON_CRK_LCPCT4): Day-ahead: minimum-energy offer stepped (2026-01-06)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP#LEON_CRK_LCP/2026-01-06/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $19 to $13/MWh (offer minus fuel cost: −$9 to −$17/MWh)</summary>
@@ -117,8 +117,8 @@
     <summary>Offer price vs peer median: −$0 to −$12/MWh</summary>
   </entry>
   <entry>
-    <title>LEON_CRK_LCP: Day-ahead: minimum-energy offer stepped (2025-12-23)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP"/>
+    <title>LEON_CRK_LCP (LEON_CRK_LCPCT1, LEON_CRK_LCPCT2, LEON_CRK_LCPCT3, LEON_CRK_LCPCT4): Day-ahead: minimum-energy offer stepped (2025-12-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCP#LEON_CRK_LCP/2025-12-23/dam_mingen_step</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Minimum-energy offer stepped: $29 to $19/MWh (offer minus fuel cost: −$18 to −$9/MWh)</summary>

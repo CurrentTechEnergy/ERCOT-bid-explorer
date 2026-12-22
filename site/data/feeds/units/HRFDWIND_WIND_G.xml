@@ -33,8 +33,8 @@
     <summary>Floor moved: −$33/MWh to −$35/MWh</summary>
   </entry>
   <entry>
-    <title>HRFDWIND: Decision maker or QSE changed (2022-11-30)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRFDWIND"/>
+    <title>HRFDWIND (HRFDWIND_WIND_G, HRFDWIND_WIND_V): Decision maker or QSE changed (2022-11-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRFDWIND_WIND_G"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=HRFDWIND#HRFDWIND/2022-11-30/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by TENASKA POWER SERVICES CO, was EDF NORTH AMERICA (SQ31)</summary>

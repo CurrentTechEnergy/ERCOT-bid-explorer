@@ -19,8 +19,8 @@
     <summary>Outage began, lasting 7 days</summary>
   </entry>
   <entry>
-    <title>JAY: Wind/solar: offer floor changed (2022-06-10)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAY"/>
+    <title>JAY (JAY_UNIT1, JAY_UNIT2): Wind/solar: offer floor changed (2022-06-10)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAY_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=JAY#JAY/2022-06-10/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: −$6/MWh to $0/MWh</summary>

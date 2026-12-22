@@ -89,8 +89,8 @@
     <summary>Off for a week or more at a time (December 2025) to Off for days at a time (January 2026)</summary>
   </entry>
   <entry>
-    <title>CBEC: Decision maker or QSE changed (2025-02-04)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC"/>
+    <title>CBEC (CBEC_CC1, CBEC_CC2, CBEC_GT11, CBEC_GT12): Decision maker or QSE changed (2025-02-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBEC_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CBEC#CBEC/2025-02-04/control</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Scheduled by TRQ31 (SQ31), was TRQ20 (SQ20)</summary>

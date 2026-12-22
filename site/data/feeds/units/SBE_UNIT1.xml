@@ -5,8 +5,8 @@
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SBE_UNIT1</id>
   <updated>2026-10-18T00:00:00Z</updated>
   <entry>
-    <title>SBE: Wind/solar: offer floor changed (2024-12-31)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SBE"/>
+    <title>SBE (SBE_UNIT1): Wind/solar: offer floor changed (2024-12-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SBE_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SBE#SBE/2024-12-31/renew_floor_new</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Floor moved: $0/MWh to −$47/MWh</summary>
