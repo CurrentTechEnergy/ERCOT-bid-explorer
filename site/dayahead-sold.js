@@ -1,5 +1,5 @@
-/* Day-ahead offers, "How the output was sold: day-ahead or real time": real-time output of thermal, wind and
-   solar split into what the unit's three-part DAM award covered, what its owner's energy-only
+/* Day-ahead offers, "How the output was sold: day-ahead or real time": real-time output of thermal, wind,
+   solar and batteries (discharging, and charging as its own row: what it bought) split into what the unit's three-part DAM award covered, what its owner's energy-only
    sale at its node covered, and the rest settled at the real-time price, from data/da_sold.json.gz
    (pipeline/da_sold.py).  By technology, by month and by hour of day, over all hours, hours under
    $10 or under $0 (DA system lambda).  The page only reads and draws. */
@@ -16,8 +16,13 @@ const WAYS = [
 ];
 const col = (w) => css(w.color);
 const TECHS = ["nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine", "wind", "solar"];
+const BATT = ["storage", "storage_chg"];        // battery discharging; battery charging (bought, not sold)
 const THERMAL = ["nuclear", "coal", "combined_cycle", "gas_steam", "combustion_turbine"];
-const NAME = { nuclear: "Nuclear", coal: "Coal & lignite", combined_cycle: "Combined cycle", gas_steam: "Gas steam", combustion_turbine: "Combustion turbine", wind: "Wind", solar: "Solar" };
+const NAME = { nuclear: "Nuclear", coal: "Coal & lignite", combined_cycle: "Combined cycle", gas_steam: "Gas steam", combustion_turbine: "Combustion turbine", wind: "Wind", solar: "Solar",
+  storage: "Batteries, discharging", storage_chg: "Batteries, charging" };
+// battery charging is bought, not sold: its two ways get their own words
+const CHG_LABEL = { "3p": "Its own DAM charging award", rt: "Real-time only (no day-ahead purchase at the battery)" };
+const wayLabel = (p, chg) => (chg && CHG_LABEL[p.id]) || p.label;
 const GROUP = { ren: ["Wind and solar", ["wind", "solar"]], thermal: ["All thermal", THERMAL], all: ["All shown", TECHS] };
 const SEL = { ren: GROUP.ren[0], thermal: GROUP.thermal[0], ...NAME };
 const LC = { ren: "wind and solar", thermal: "thermal" };
@@ -48,7 +53,7 @@ function series(k, techs) {
   });
 }
 
-function bars(el, data, xl, tipHead) {
+function bars(el, data, xl, tipHead, chgOf = () => false) {
   const W = Math.max(300, el.clientWidth || 640), H = Math.round(Math.min(300, Math.max(220, W * 0.3)));
   const share = S.meas === "share";
   const m = { l: 46, r: 10, t: 10, b: 24 }, w = W - m.l - m.r, h = H - m.t - m.b;
@@ -71,9 +76,9 @@ function bars(el, data, xl, tipHead) {
     if (!d.h) g.append("text").attr("x", x(d.key) + x.bandwidth() / 2).attr("y", h - 3).attr("text-anchor", "middle").attr("font-size", 10).attr("fill", css("--muted")).text("–");
     g.append("rect").attr("x", x(d.key)).attr("width", x.bandwidth()).attr("y", 0).attr("height", h).attr("fill", "transparent")
       .on("pointermove", (ev) => showTip(ev, `<h4>${esc(tipHead(d))}</h4>` + (d.h && d.total ? `<table>` +
-        WAYS.map((p) => `<tr><td><span class="sw" style="background:${col(p)}"></span> ${esc(p.label)}</td><td class="n">${d3.format(".2f")(d[p.id])} GW</td><td class="n">${d3.format(".0%")(d[p.id] / d.total)}</td></tr>`).join("") +
-        `<tr><td><b>Output</b></td><td class="n"><b>${d3.format(".2f")(d.total)} GW</b></td><td></td></tr>` +
-        `<tr><td class="muted">Sold day-ahead beyond output (bought back)</td><td class="n muted">${d3.format(".2f")(d.over)} GW</td><td></td></tr></table>` : `<p>No output in these hours.</p>`)))
+        WAYS.filter((p) => !chgOf(d) || p.id !== "eo").map((p) => `<tr><td><span class="sw" style="background:${col(p)}"></span> ${esc(wayLabel(p, chgOf(d)))}</td><td class="n">${d3.format(".2f")(d[p.id])} GW</td><td class="n">${d3.format(".0%")(d[p.id] / d.total)}</td></tr>`).join("") +
+        `<tr><td><b>${chgOf(d) ? "Charging" : "Output"}</b></td><td class="n"><b>${d3.format(".2f")(d.total)} GW</b></td><td></td></tr>` +
+        `<tr><td class="muted">${chgOf(d) ? "Bought day-ahead beyond what it charged (sold back)" : "Sold day-ahead beyond output (bought back)"}</td><td class="n muted">${d3.format(".2f")(d.over)} GW</td><td></td></tr></table>` : `<p>No ${chgOf(d) ? "charging" : "output"} in these hours.</p>`)))
       .on("pointerleave", hideTip);
     if (i % every === 0) g.append("text").attr("x", x(d.key) + x.bandwidth() / 2).attr("y", h + 16).attr("text-anchor", "middle").attr("font-size", few && w < 420 ? 10 : 11).attr("fill", css("--muted")).text(xl(d.key));
   });
@@ -82,22 +87,28 @@ function bars(el, data, xl, tipHead) {
 function drawAll() {
   if (!S.f) return;
   const ts = techsOf(S.tech);
-  const mm = series(0, ts), hh = series(1, ts), tt = series(2, TECHS);
+  const mm = series(0, ts), hh = series(1, ts), tt = series(2, TECHS.concat(BATT));
+  const chg = S.tech === "storage_chg";
   const hrs = (d) => `${d3.format(",")(d.h)} hour${d.h === 1 ? "" : "s"}`;
-  bars($("ds-tech"), tt, (k) => ({ nuclear: "Nuclear", coal: "Coal", combined_cycle: "CC", gas_steam: "Gas st.", combustion_turbine: "CT", wind: "Wind", solar: "Solar" })[k], (d) => `${NAME[d.key]}, ${BAND[S.band]}: ${hrs(d)}`);
-  bars($("ds-month"), mm, MON, (d) => `${MON(d.key)}: ${hrs(d)}`);
-  bars($("ds-hour"), hh, (k) => `HE${k}`, (d) => `HE${d.key}: ${hrs(d)}`);
+  bars($("ds-tech"), tt, (k) => ({ nuclear: "Nuclear", coal: "Coal", combined_cycle: "CC", gas_steam: "Gas st.", combustion_turbine: "CT", wind: "Wind", solar: "Solar", storage: "Batt. out", storage_chg: "Batt. in" })[k],
+    (d) => `${NAME[d.key]}, ${BAND[S.band]}: ${hrs(d)}`, (d) => d.key === "storage_chg");
+  bars($("ds-month"), mm, MON, (d) => `${MON(d.key)}: ${hrs(d)}`, () => chg);
+  bars($("ds-hour"), hh, (k) => `HE${k}`, (d) => `HE${d.key}: ${hrs(d)}`, () => chg);
   const n = d3.sum(mm, (d) => d.h), avg = {};
   WAYS.concat([{ id: "over" }]).forEach((p) => (avg[p.id] = n ? d3.sum(mm, (d) => d[p.id] * d.h) / n : 0));
   const tot = d3.sum(WAYS, (p) => avg[p.id]), pct = (v) => `${d3.format(".0%")(tot ? v / tot : 0)} (${d3.format(".1f")(v)} GW)`;
-  const who = LC[S.tech] || NAME[S.tech].toLowerCase();
+  const who = LC[S.tech] || (S.tech === "storage" ? "battery" : NAME[S.tech].toLowerCase());
   const ctx = S.f.ctx.filter((r) => r[2] === S.band), cn = d3.sum(S.f.hours.filter((r) => r[2] === S.band), (r) => r[3]);
   const hub = cn ? d3.sum(ctx, (r) => r[3]) / cn / 1000 : 0, oth = cn ? d3.sum(ctx, (r) => r[4]) / cn / 1000 : 0;
-  $("ds-answer").innerHTML = n && tot
+  $("ds-answer").innerHTML = n && tot && chg
+    ? `<b>In ${BAND[S.band]}, ${pct(avg["3p"])} of battery charging was bought day-ahead</b> through the batteries' own DAM charging awards; the other ${pct(avg.rt)} was bought at the real-time price. Charging averaged ${d3.format(".1f")(tot)} GW over ${d3.format(",")(n)} hours. ` +
+      `<span class="muted">Energy bids at the battery's node (a QSE buying day-ahead there) are not in the DAM files used here, so "real-time only" is an upper bound. A flexible load buying cheap power competes with this charging mostly in real time.</span>`
+    : n && tot
     ? `<b>In ${BAND[S.band]}, ${pct(avg["3p"] + avg.eo)} of ${who} output was sold day-ahead at the plant</b>: ${pct(avg["3p"])} through three-part awards and ${pct(avg.eo)} through the owner's energy-only sales at its node. The other ${pct(avg.rt)} settled at the real-time price with no day-ahead sale at the plant. Output averaged ${d3.format(".1f")(tot)} GW over ${d3.format(",")(n)} hours. ` +
       `<span class="muted">Not counted above, because the DAM files can't tie them to a plant: ${d3.format(".1f")(hub)} GW of energy-only sales at hubs and load zones, mostly virtual supply from traders and banks with no plants, plus hedges by large generation-and-retail portfolios (mainly fossil; renewable-only QSEs sell almost none there); and ${d3.format(".1f")(oth)} GW sold at these plants' own nodes by other QSEs, usually traders or a PPA offtaker selling the plant's output. Some of this may hedge the output shown here, so "real-time only" is an upper bound on what is truly unhedged.</span>`
     : `No ${BAND[S.band]} in this period.`;
-  $("ds-legend").innerHTML = WAYS.map((p) => `<span><span class="sw" style="background:${col(p)}"></span>${esc(p.label)}</span>`).join("");
+  $("ds-legend").innerHTML = WAYS.filter((p) => !chg || p.id !== "eo").map((p) => `<span><span class="sw" style="background:${col(p)}"></span>${esc(wayLabel(p, chg))}</span>`).join("") +
+    (chg ? "" : `<span class="muted">Batteries' charging ("Batt. in") is what they bought: own DAM charging award or real time.</span>`);
   const cols = ["key", ...WAYS.map((p) => `${p.id}_gw`), "over_gw", "hours"];
   const csv = (a) => a.map((d) => [d.key, ...WAYS.map((p) => +d[p.id].toFixed(3)), +d.over.toFixed(3), d.h]);
   setCSV($("ds-tech"), cols, csv(tt), `Output sold day-ahead by technology, ${S.band}`);
@@ -115,6 +126,7 @@ function drawAll() {
     "Each hour, every unit's real-time output (telemetered, from the 60-day SCED data) is split in order: first what its own three-part DAM energy award covered, then what energy-only offer awards at its settlement point by a QSE that represents a resource there covered (the owner's own day-ahead sale; shared over the units at that point by the output each has left, and capped at it), and the rest. " +
     "The energy-only file names the QSE and settlement point but not the plant, so other QSEs' sales at a plant's node (traders, offtakers) are not counted as the plant's, and neither are sales at hubs or load zones or hedges outside the DAM (bilateral, PPAs, forwards). \"Real-time only\" therefore means no day-ahead sale visible at the plant, not unhedged. " +
     "Day-ahead sales beyond a unit's output (bought back at the real-time price) are shown in the tooltip, not stacked. A financial DAM sale does not change the real-time offer at the margin: each extra MW still earns the real-time price. " +
+    "\n\nBatteries are shown twice: discharging, split like any generator, and charging (\"Batt. in\"), split into what the battery's own DAM charging award covered and what it bought at the real-time price. Energy bids at its node are not in the DAM files read here, so charging has no energy-only share. " +
     "\n\nHours under $10 and under $0 are on the day-ahead system lambda, the site's cheap-hour price. From the 60-day files, so the latest 60 days are not in yet.");
   $("ds-sel").innerHTML = Object.entries(SEL).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   $("ds-sel").value = S.tech;

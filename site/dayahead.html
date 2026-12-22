@@ -191,6 +191,26 @@
     <p class="note">Day-ahead sales through energy-only offers at the plant's node are not included, so this undercounts the plant's day-ahead exposure. Fleet-wide, awards on these curves cover about 5% of available energy; adding energy-only sales raises that to about 14% (9-day sample).</p>
   </section>
 
+  <section class="panel panel-wide" id="batt-da-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Battery day-ahead offers <span class="h-note" id="bda-status"></span></h2>
+        <p class="note" id="bda-note"></p>
+      </div>
+      <div class="panel-tools">
+        <div class="seg seg-sm" id="bda-win" role="radiogroup" aria-label="Period">
+          <button type="button" data-v="30" role="radio">30 days</button>
+          <button type="button" data-v="90" role="radio">90 days</button>
+          <button type="button" data-v="all" role="radio">Since Dec 6</button>
+        </div>
+      </div>
+    </div>
+    <!-- default text for crawlers that do not run scripts; dayahead-batt.js replaces it with the live answer. Hand-written, no live numbers: update it if the finding changes. -->
+    <p class="intro" id="bda-answer">About half of battery capacity files no day-ahead energy curve, and most batteries that do bid to charge day-ahead only at the price floor: in cheap hours they buy in real time.</p>
+    <div class="units-wrap scroll-x" id="bda-table" data-csv></div>
+    <p class="note">Shares count only the battery's own DAM energy award; energy-only sales and energy bids at its node are not included, so they undercount its day-ahead position.</p>
+  </section>
+
   <section class="panel panel-wide" id="cm-panel">
     <div class="panel-head">
       <div>
@@ -267,5 +287,6 @@
 <script src="dayahead.js"></script>
 <script src="dayahead-mix.js"></script>
 <script src="dayahead-sold.js"></script>
+<script src="dayahead-batt.js"></script>
 </body>
 </html>

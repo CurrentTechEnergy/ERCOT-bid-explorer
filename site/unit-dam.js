@@ -2,8 +2,11 @@
    day's minimum-energy offer against its fuel-cost line, with the cheap days it was kept on through
    the cheap stretch, each configuration's size and hot start, and its offer changes; for a wind or
    solar unit with a DAM curve, its day-ahead floor against its real-time floor and the share of its
-   available energy awarded day-ahead.  Reads data/dam_offers.json.gz and data/dam_offers/sig-YYYY.json.gz
-   (pipeline/dam_offers.py). */
+   available energy awarded day-ahead; for a battery, its day-ahead discharge offer in its peak hours
+   and charging bid in its cheapest hours against the same from its real-time curves, and the share
+   of what it discharged and charged that its own DAM award covered.  Reads data/dam_offers.json.gz and
+   data/dam_offers/sig-YYYY.json.gz (pipeline/dam_offers.py); batteries read data/storage/units.json.gz
+   (pipeline/storage.py). */
 (() => {
 "use strict";
 
@@ -209,11 +212,147 @@ function drawRenew(U, r) {
   $("dam-foot").textContent = "Day-ahead sales through energy-only offers at the plant's node are not included, so this undercounts the plant's day-ahead exposure.";
 }
 
+// ---- batteries --------------------------------------------------------------------------------
+// The wind and solar panel's layout for a battery: day-ahead dots against a real-time line, once for
+// discharge (lowest price it offers any, in the day's PEAK_HOURS highest DAM hours at its node) and
+// once for charging (highest price it still bids to charge, in the day's cheapest DAM hours), then
+// the share of its output its own DAM award covered.  Offers at the cap and bids at the floor are
+// placeholders: drawn hollow at the chart's edge instead of stretching the scale.
+const BATT_FILE_SHARE = 0.7, BATT_OFF = 14, BATT_LOOK = 30;
+let battLoaded = null;
+function battFiling(dates, r) {
+  // started / stopped filing a day-ahead energy curve, the wind and solar rule: filed on 70% of the
+  // prior 30 days present, then none for 14 (stopped), or none in the prior 30 and 70% of the next 14 (started)
+  const n = dates.length, f = d3.range(n).map((i) => (r.da_h[i] == null ? null : r.da_h[i] > 0)), evs = [];
+  const share = (a, b) => { const v = f.slice(Math.max(0, a), Math.min(n, b)).filter((x) => x != null); return v.length ? d3.mean(v, (x) => +x) : null; };
+  for (let k = BATT_LOOK; k <= n - BATT_OFF; k++) {
+    if (f[k] == null || f[k - 1] == null) continue;
+    const before = share(k - BATT_LOOK, k), after = share(k, k + BATT_OFF);
+    if (f[k - 1] && !f[k] && before >= BATT_FILE_SHARE && after === 0) evs.push({ i: k, kind: "Stopped day-ahead offers" });
+    if (!f[k - 1] && f[k] && before === 0 && after >= BATT_FILE_SHARE) evs.push({ i: k, kind: "Started day-ahead offers" });
+  }
+  return evs;
+}
+function battPriceChart(el, X, dates, da, rt, o) {
+  const w = Math.max(280, el.clientWidth || 600), H = 220, m = { t: 18, r: 14, b: 28, l: 56 };
+  const real = [...da, ...rt].filter((v) => v != null && v > o.lo0 && v < o.hi0).sort(d3.ascending);
+  const lo = Math.min(o.minLo, real.length ? d3.quantile(real, 0.02) : 0), hi = Math.max(o.minHi, real.length ? d3.quantile(real, 0.98) : 0);
+  const y = d3.scaleLinear().domain([lo, hi]).nice().range([H - m.b, m.t]);
+  const [ylo, yhi] = y.domain(), out = (v) => v < ylo || v > yhi, yc = (v) => y(Math.max(ylo, Math.min(yhi, v)));
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${H}`);
+  const x = X.copy().range([m.l, w - m.r]);
+  svg.append("g").attr("class", "gridline").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(""));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(axisFmt(d3.axisLeft(y), 5, "$").tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(w < 560 ? 4 : 9).tickSizeOuter(0));
+  svg.append("text").attr("class", "axis-title").attr("x", m.l).attr("y", 10).text(o.title);
+  if (ylo < 0) svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0));
+  o.evs.forEach((e) => svg.append("line").attr("x1", x(dates[e.i])).attr("x2", x(dates[e.i])).attr("y1", m.t).attr("y2", H - m.b)
+    .attr("stroke", css("--c8")).attr("stroke-dasharray", "3 3").attr("opacity", 0.75));
+  svg.append("path").attr("d", d3.line().defined((v) => v != null).curve(d3.curveStepAfter).x((_, i) => x(dates[i])).y((v) => yc(v))(rt))
+    .attr("fill", "none").attr("stroke", css("--c2")).attr("stroke-width", 1.6);
+  const pts = d3.range(dates.length).filter((i) => da[i] != null);
+  svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", (i) => x(dates[i])).attr("cy", (i) => yc(da[i])).attr("r", 2.4)
+    .attr("fill", (i) => (out(da[i]) ? "none" : css("--c1"))).attr("stroke", css("--c1")).attr("stroke-width", (i) => (out(da[i]) ? 1.2 : 0));
+  const cross = svg.append("line").attr("class", "crosshair").attr("y1", m.t).attr("y2", H - m.b).style("display", "none");
+  const tipAt = (ev) => {
+    const t = x.invert(d3.pointer(ev)[0]), i = d3.minIndex(dates, (d) => Math.abs(d - t));
+    cross.style("display", null).attr("x1", x(dates[i])).attr("x2", x(dates[i]));
+    const e = o.evs.find((q) => q.i === i);
+    showTip(ev, `<h4>${fmtDate(dates[i])}</h4><table><tr><td>Day-ahead</td><td class="n">${da[i] != null ? fmt$(da[i]) : o.filed[i] ? o.none : "no curve filed"}</td></tr><tr><td>Real time</td><td class="n">${fmt$(rt[i])}</td></tr></table>` +
+      (e ? `<p class="tip-body"><b>${esc(e.kind)}</b></p>` : ""));
+  };
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+    .on("pointermove", tipAt).on("pointerleave", () => { cross.style("display", "none"); hideTip(); });
+  el.replaceChildren(svg.node());
+}
+function battShareChart(el, X, dates, rows) {
+  const w = Math.max(280, el.clientWidth || 600), H2 = 150, m = { t: 18, r: 14, b: 24, l: 56 };
+  const x = X.copy().range([m.l, w - m.r]);
+  const y = d3.scaleLinear().domain([0, Math.max(0.2, d3.max(rows, (r) => Math.max(r.dis ?? 0, r.chg ?? 0)) || 0)]).nice().range([H2 - m.b, m.t]);
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${H2}`);
+  svg.append("g").attr("class", "gridline").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(2).tickSize(-(w - m.l - m.r)).tickFormat(""));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(2).tickFormat(fmtPct).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H2 - m.b})`).call(d3.axisBottom(x).ticks(w < 560 ? 4 : 9).tickSizeOuter(0));
+  svg.append("text").attr("class", "axis-title").attr("x", m.l).attr("y", 10).text("Share settled by its own day-ahead award");
+  const bw = Math.max(1, (w - m.l - m.r) / dates.length * 0.42);
+  [["dis", "--c7", -1], ["chg", "--c1", 1]].forEach(([k, c, s]) => svg.append("g").selectAll("rect").data(rows.filter((r) => r[k] != null)).join("rect")
+    .attr("x", (r) => x(r.d) + (s < 0 ? -bw : 0)).attr("width", bw).attr("y", (r) => y(r[k])).attr("height", (r) => y(0) - y(r[k])).attr("fill", css(c)));
+  svg.append("g").selectAll("rect").data(rows.filter((r) => r.asOnly)).join("rect").attr("x", (r) => x(r.d) - 1).attr("width", 2)
+    .attr("y", H2 - m.b - 5).attr("height", 5).attr("fill", css("--muted"));
+  const cross = svg.append("line").attr("class", "crosshair").attr("y1", m.t).attr("y2", H2 - m.b).style("display", "none");
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", H2 - m.t - m.b).attr("fill", "transparent")
+    .on("pointermove", (ev) => {
+      const t = x.invert(d3.pointer(ev)[0]), r = rows[d3.minIndex(rows, (q) => Math.abs(q.d - t))];
+      cross.style("display", null).attr("x1", x(r.d)).attr("x2", x(r.d));
+      showTip(ev, `<h4>${fmtDate(r.d)}</h4><table><tr><td>Discharge sold day-ahead</td><td class="n">${r.dis == null ? "–" : fmtPct(r.dis)}</td></tr>` +
+        `<tr><td>Charging bought day-ahead</td><td class="n">${r.chg == null ? "–" : fmtPct(r.chg)}</td></tr></table>` +
+        (r.asOnly ? `<p class="tip-body">Ancillary services only day-ahead: no energy curve filed</p>` : ""));
+    })
+    .on("pointerleave", () => { cross.style("display", "none"); hideTip(); });
+  el.replaceChildren(svg.node());
+}
+function drawBattery(U, SU) {
+  const r = SU.units[U.name], n = SU.dates.length, dates = SU.dates.map(parseDate);
+  const present = d3.range(n).filter((i) => r.da_h[i] != null || r.out_dis[i] != null);
+  if (!present.length) return false;
+  const a = present[0], b = present.at(-1) + 1, D = dates.slice(a, b), sl = (k) => (r[k] || []).slice(a, b);
+  const R = Object.fromEntries(["da_h", "dam_as", "da_dis_pk", "rt_dis_pk", "da_chg_lo", "rt_chg_lo", "out_dis", "out_chg", "da_dis_cov", "da_chg_cov"].map((k) => [k, sl(k)]));
+  const evs = battFiling(D, R);
+  const filed = d3.range(D.length).filter((i) => R.da_h[i] > 0), days = d3.range(D.length).filter((i) => R.da_h[i] != null || R.out_dis[i] != null);
+  const sum = (k) => d3.sum(R[k], (v) => v || 0), ratio = (c, o) => (sum(o) ? sum(c) / sum(o) : null);
+  const mDa = med(filed.map((i) => R.da_dis_pk[i])), mRt = med(days.map((i) => R.rt_dis_pk[i]));
+  const cDa = med(filed.map((i) => R.da_chg_lo[i])), cRt = med(days.map((i) => R.rt_chg_lo[i]));
+  const sDis = ratio("da_dis_cov", "out_dis"), sChg = ratio("da_chg_cov", "out_chg");
+  const asOnly = days.filter((i) => R.da_h[i] === 0 && (R.dam_as[i] || 0) > 0).length;
+  $("dam-title-note").textContent = `${SU.dates[a]} to ${SU.dates[b - 1]}`;
+  const p = (v) => (v == null ? "–" : `${fmt$(v)}/MWh`);
+  $("dam-note").innerHTML = `A battery files one day-ahead curve per hour that runs from charging to discharging, the same shape as its real-time curve. ` +
+    `Dots are its day-ahead price, the line the same from its real-time curves: for discharge the lowest price at which it offers any, in the day's ${PEAK} highest-priced day-ahead hours at its node; for charging the highest price at which it still bids to charge, in the ${PEAK} cheapest. ` +
+    `Day-ahead energy curve filed on ${filed.length} of ${days.length} days${asOnly ? ` (ancillary services only on ${asOnly} more)` : ""}. ` +
+    (filed.length ? `Median discharge offer ${p(mDa)} day-ahead against ${p(mRt)} in real time; median charging bid ${p(cDa)} day-ahead against ${p(cRt)} in real time. ` : "") +
+    `Its own DAM award covered ${sDis == null ? "–" : fmtPct(sDis)} of what it discharged and ${sChg == null ? "–" : fmtPct(sChg)} of what it charged. ` +
+    `<a href="dayahead.html#p=batt-da-panel">Compare it with other batteries on Day-ahead offers</a>.`;
+  $("dam-legend").innerHTML = `<span><span class="sw" style="background:var(--c1);border-radius:50%"></span>Day-ahead</span>` +
+    `<span><span class="sw" style="border:1.2px solid var(--c1);border-radius:50%;background:none"></span>Day-ahead, beyond the scale (offer at the cap, bid at the floor)</span>` +
+    `<span><span class="sw-line" style="border-top:2px solid var(--c2)"></span>Real time</span>` +
+    `<span><span class="sw" style="background:var(--c7)"></span>Discharge sold day-ahead</span>` +
+    `<span><span class="sw" style="background:var(--c1)"></span>Charging bought day-ahead</span>` +
+    (asOnly ? `<span><span class="sw" style="background:var(--muted);width:3px"></span>Ancillary services only</span>` : "") +
+    (evs.length ? `<span><span class="mk" style="border-color:var(--c8)"></span>Started or stopped day-ahead offers</span>` : "");
+  const el = $("dam-chart");
+  el.innerHTML = `<div class="chart" id="dam-batt-dis"></div><div class="chart" id="dam-batt-chg"></div>`;
+  const X = d3.scaleTime().domain(d3.extent(D));
+  battPriceChart($("dam-batt-dis"), X, D, R.da_dis_pk, R.rt_dis_pk, { title: `Discharge offer, its ${PEAK} peak hours ($/MWh)`, lo0: -300, hi0: 500, minLo: 0, minHi: 100, evs, filed: R.da_h.map((h) => h > 0), none: "no discharge offered" });
+  battPriceChart($("dam-batt-chg"), X, D, R.da_chg_lo, R.rt_chg_lo, { title: `Charging bid, its ${PEAK} cheapest hours ($/MWh)`, lo0: -200, hi0: 500, minLo: -20, minHi: 30, evs, filed: R.da_h.map((h) => h > 0), none: "no charging bid" });
+  const el2 = $("dam-share");
+  el2.hidden = false;
+  const rows = D.map((d, i) => ({ d, dis: R.out_dis[i] > 0.5 ? (R.da_dis_cov[i] || 0) / R.out_dis[i] : null, chg: R.out_chg[i] > 0.5 ? (R.da_chg_cov[i] || 0) / R.out_chg[i] : null, asOnly: R.da_h[i] === 0 && (R.dam_as[i] || 0) > 0 }));
+  battShareChart(el2, X, D, rows);
+  setCSV(el, ["date", "da_curve_hours", "da_discharge_peak", "rt_discharge_peak", "da_charge_cheap", "rt_charge_cheap", "discharged_mwh", "discharge_covered_da_mwh", "charged_mwh", "charge_covered_da_mwh", "dam_as_mw"],
+    D.map((d, i) => [SU.dates[a + i], R.da_h[i], R.da_dis_pk[i], R.rt_dis_pk[i], R.da_chg_lo[i], R.rt_chg_lo[i], R.out_dis[i], R.da_dis_cov[i], R.out_chg[i], R.da_chg_cov[i], R.dam_as[i]]), `${U.name} day-ahead offer`);
+  const tb = $("dam-changes");
+  tb.innerHTML = evs.length ? `<table class="data"><thead><tr><th class="t">Date</th><th class="t">Change</th></tr></thead><tbody>` +
+    evs.slice().reverse().map((e) => `<tr><td class="t">${SU.dates[a + e.i]}</td><td class="t">${esc(e.kind)}</td></tr>`).join("") + "</tbody></table>"
+    : `<p class="note">It did not start or stop filing day-ahead energy curves from ${SU.dates[a]} to ${SU.dates[b - 1]}.</p>`;
+  $("dam-foot").textContent = "Day-ahead sales through energy-only offers at its node and purchases through energy bids are not counted, so the shares undercount its day-ahead position. Changes in its offer prices are not listed: battery bidding-change events are on hold.";
+  return true;
+}
+const PEAK = 4;     // storage.PEAK_HOURS
+
 let loaded = null;
 async function draw() {
   const U = window.UNIT;
   if (!U) return;
   const box = $("dam-panel");
+  if (U.tech === "storage") {
+    if (!battLoaded) battLoaded = tryJSON("data/storage/units.json.gz");
+    const SU = await battLoaded;
+    if (window.UNIT !== U) return;
+    const ok = SU && (SU.fields || []).includes("da_h") && SU.units[U.name];
+    box.hidden = !ok;
+    if (ok) { box.hidden = false; if (!drawBattery(U, SU)) box.hidden = true; }
+    return;
+  }
   if (!loaded) loaded = load();
   await loaded;
   if (window.UNIT !== U) return;
