@@ -3,13 +3,27 @@
   <title>RAB_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1</id>
-  <updated>2026-12-18T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <entry>
+    <title>RAB_UNIT1: Outage ended (2026-10-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1#RAB_UNIT1/2026-10-24/outage_end</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Back from a 12-day outage</summary>
+  </entry>
   <entry>
     <title>RAB_UNIT1: Outage started (2026-10-12)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1#RAB_UNIT1/2026-10-12/outage_start</id>
     <updated>2026-12-18T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (12 days so far)</summary>
+    <summary>Outage began, lasting 12 days</summary>
+  </entry>
+  <entry>
+    <title>RAB_UNIT1: How often it turns off changed (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=RAB_UNIT1#RAB_UNIT1/2026-10-01/group</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Off for days at a time (September 2026) to Always on when available (October 2026)</summary>
   </entry>
   <entry>
     <title>RAB_UNIT1: How often it turns off changed (2026-08-01)</title>

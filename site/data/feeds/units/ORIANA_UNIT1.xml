@@ -3,7 +3,14 @@
   <title>ORIANA_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=ORIANA_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ORIANA_UNIT1</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <entry>
+    <title>ORIANA (ORIANA_UNIT1): Wind/solar: offer stopped moving within the day (2026-10-19)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ORIANA_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=ORIANA#ORIANA/2026-10-19/renew_moving_off</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Stopped moving within the day: now a floor of −$6/MWh</summary>
+  </entry>
   <entry>
     <title>ORIANA (ORIANA_UNIT1): Wind/solar: offer started moving within the day (2026-09-25)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=ORIANA_UNIT1"/>

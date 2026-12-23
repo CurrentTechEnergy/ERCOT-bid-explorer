@@ -3,7 +3,14 @@
   <title>RADN_SLR_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=RADN_SLR_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=RADN_SLR_UNIT1</id>
-  <updated>2026-10-24T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <entry>
+    <title>RADN_SLR (RADN_SLR_UNIT1, RADN_SLR_UNIT2): Day-ahead: wind/solar floor changed (2026-10-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=RADN_SLR_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=RADN_SLR#RADN_SLR/2026-10-18/dam_renew_floor</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Day-ahead floor changed: $22 to $12/MWh</summary>
+  </entry>
   <entry>
     <title>RADN_SLR (RADN_SLR_UNIT1, RADN_SLR_UNIT2): Day-ahead: wind/solar floor changed (2026-05-12)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=RADN_SLR_UNIT1"/>

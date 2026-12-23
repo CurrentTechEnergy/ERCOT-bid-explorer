@@ -3,7 +3,14 @@
   <title>ANDMDSLR: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANDMDSLR"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=ANDMDSLR</id>
-  <updated>2026-10-24T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <entry>
+    <title>ANDMDSLR (ANDMDSLR_UNIT1, ANDMDSLR_UNIT2): Day-ahead: wind/solar floor changed (2026-10-18)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANDMDSLR_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=ANDMDSLR#ANDMDSLR/2026-10-18/dam_renew_floor</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Day-ahead floor changed: $21 to $8/MWh</summary>
+  </entry>
   <entry>
     <title>ANDMDSLR (ANDMDSLR_UNIT1, ANDMDSLR_UNIT2): Day-ahead: wind/solar floor changed (2026-05-12)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=ANDMDSLR_UNIT1"/>
