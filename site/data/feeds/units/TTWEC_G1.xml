@@ -3,7 +3,14 @@
   <title>TTWEC_G1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=TTWEC_G1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=TTWEC_G1</id>
-  <updated>2026-12-18T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <entry>
+    <title>TTWEC (TTWEC_G1): Wind/solar: back to an earlier floor (2026-10-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TTWEC_G1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=TTWEC#TTWEC/2026-10-20/renew_floor_back</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Back to an earlier floor: $2/MWh to $0/MWh</summary>
+  </entry>
   <entry>
     <title>TTWEC (TTWEC_G1): Wind/solar: offer floor changed (2026-10-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=TTWEC_G1"/>

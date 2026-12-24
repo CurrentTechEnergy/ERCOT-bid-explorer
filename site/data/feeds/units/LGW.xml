@@ -3,7 +3,14 @@
   <title>LGW: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=LGW"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LGW</id>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <entry>
+    <title>LGW (LGW_UNIT2): Wind/solar: short episode at a different floor (2026-10-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LGW_UNIT2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LGW#LGW/2026-10-24/renew_episode</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Short episode: floor −$13/MWh, briefly −$8/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>LGW (LGW_UNIT2): Wind/solar: short episode at a different floor (2026-10-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LGW_UNIT2"/>
@@ -206,12 +213,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LGW#LGW/2026-03-24/renew_episode</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Short episode: floor −$3/MWh, briefly −$13/MWh, for 1 day</summary>
-  </entry>
-  <entry>
-    <title>LGW (LGW_UNIT2): Wind/solar: short episode at a different floor (2026-03-07)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LGW_UNIT2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=LGW#LGW/2026-03-07/renew_episode</id>
-    <updated>2026-10-24T00:00:00Z</updated>
-    <summary>Short episode: floor −$3/MWh, briefly −$13/MWh, for 2 days</summary>
   </entry>
 </feed>

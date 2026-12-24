@@ -3,7 +3,14 @@
   <title>ERCOT bid explorer: unit changes</title>
   <link href="https://ercotbids.currenttech.energy/"/>
   <id>https://ercotbids.currenttech.energy/</id>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <entry>
+    <title>FREC_CC2: Shut down after a long run (2026-10-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-10-25/shutdown_new</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Shut down for 6 h after 126 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>TDWLPR_1_ESR3: New battery (2026-10-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=TDWLPR_1_ESR3"/>
@@ -30,14 +37,14 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D#REDGATE_AGR_D/2026-10-22/shutdown_award</id>
     <updated>2026-12-21T00:00:00Z</updated>
-    <summary>Shut down for 49 h although a day-ahead award covered 100% of the stretch</summary>
+    <summary>Shut down for 68 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
     <title>REDGATE_AGR_C: Shut down despite a day-ahead award (2026-10-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_C"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_C#REDGATE_AGR_C/2026-10-22/shutdown_award</id>
     <updated>2026-12-21T00:00:00Z</updated>
-    <summary>Shut down for 50 h although a day-ahead award covered 100% of the stretch</summary>
+    <summary>Shut down for 70 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
     <title>PEARSAL2_AGR_B: Shut down despite a day-ahead award (2026-10-22)</title>
@@ -856,14 +863,14 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG2#NCARBIDE_NCARBIG2/2026-10-01/rt_price</id>
     <updated>2026-12-19T00:00:00Z</updated>
-    <summary>Online 66% of its available hours at $0–$15/MWh real-time at its node in October, up from 0%</summary>
+    <summary>Online 57% of its available hours at $0–$15/MWh real-time at its node in October, up from 0%</summary>
   </entry>
   <entry>
     <title>NCARBIDE_NCARBIG1: Peaker: running at a new real-time price (2026-10-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=NCARBIDE_NCARBIG1#NCARBIDE_NCARBIG1/2026-10-01/rt_price</id>
     <updated>2026-12-19T00:00:00Z</updated>
-    <summary>Online 55% of its available hours at $15–$25/MWh real-time at its node in October, up from 16%</summary>
+    <summary>Online 90% of its available hours at $25–$35/MWh real-time at its node in October, up from 6%</summary>
   </entry>
   <entry>
     <title>MGSES_CT3: How often it turns off changed (2026-10-01)</title>
@@ -964,6 +971,13 @@
     <summary>Cycles daily, 1 to 2 times a week (September 2026) to Always on when available (October 2026)</summary>
   </entry>
   <entry>
+    <title>GRSES_UNIT1: Turn-off point moved (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT1#GRSES_UNIT1/2026-10-01/turnoff/0</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Turn-off point (no award) in October: $263 to $98 per MW of minimum output</summary>
+  </entry>
+  <entry>
     <title>GRSES_UNIT1: How often it turns off changed (2026-10-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT1#GRSES_UNIT1/2026-10-01/group</id>
@@ -1003,7 +1017,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC1#FRNYPP_CC1/2026-10-01/turnoff/1</id>
     <updated>2026-12-15T00:00:00Z</updated>
-    <summary>Turn-off point (award some hours) in October: $3,654 to −$137 per MW of minimum output</summary>
+    <summary>Turn-off point (award some hours) in October: $3,654 to −$142 per MW of minimum output</summary>
   </entry>
   <entry>
     <title>FEGC_CTG4: How often it turns off changed (2026-10-01)</title>
@@ -1052,7 +1066,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT7"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT7#BCH_UNIT7/2026-10-01/rt_price</id>
     <updated>2026-12-19T00:00:00Z</updated>
-    <summary>Online 56% of its available hours at $35–$50/MWh real-time at its node in October, up from 17%</summary>
+    <summary>Online 55% of its available hours at $35–$50/MWh real-time at its node in October, up from 17%</summary>
   </entry>
   <entry>
     <title>ATKINS_ATKINSG7: How often it turns off changed (2026-10-01)</title>
@@ -1360,14 +1374,14 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=EXN_EXN_G3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=EXN_EXN_G3#EXN_EXN_G3/2026-09-23/outage_start</id>
     <updated>2026-11-29T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (32 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (33 days so far)</summary>
   </entry>
   <entry>
     <title>BCH_UNIT3: Outage started (2026-09-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT3"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT3#BCH_UNIT3/2026-09-23/outage_start</id>
     <updated>2026-11-29T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (32 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (33 days so far)</summary>
   </entry>
   <entry>
     <title>SKY1_SKY1B: Shut down despite a day-ahead award (2026-09-22)</title>
@@ -1389,19 +1403,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_D#PEARSAL2_AGR_D/2026-09-22/shutdown_award</id>
     <updated>2026-11-21T00:00:00Z</updated>
     <summary>Shut down for 6 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>PEARSAL2_AGR_A: Shut down despite a day-ahead award (2026-09-22)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_A"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=PEARSAL2_AGR_A#PEARSAL2_AGR_A/2026-09-22/shutdown_award</id>
-    <updated>2026-11-21T00:00:00Z</updated>
-    <summary>Shut down for 5 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>BCH_UNIT4: Outage started (2026-09-22)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT4"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=BCH_UNIT4#BCH_UNIT4/2026-09-22/outage_start</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (32 days so far)</summary>
   </entry>
 </feed>

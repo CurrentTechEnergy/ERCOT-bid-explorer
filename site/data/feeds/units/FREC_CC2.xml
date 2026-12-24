@@ -3,7 +3,14 @@
   <title>FREC_CC2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2</id>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <entry>
+    <title>FREC_CC2: Shut down after a long run (2026-10-25)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2#FREC_CC2/2026-10-25/shutdown_new</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Shut down for 6 h after 126 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>FREC_CC2: Outage ended (2026-10-24)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FREC_CC2"/>
