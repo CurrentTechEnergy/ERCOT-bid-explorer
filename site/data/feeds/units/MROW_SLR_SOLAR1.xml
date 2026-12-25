@@ -3,7 +3,21 @@
   <title>MROW_SLR_SOLAR1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR_SOLAR1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR_SOLAR1</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
+  <entry>
+    <title>MROW_SLR_SOLAR1: Day-ahead: wind/solar floor changed (2026-10-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR_SOLAR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR_SOLAR1#MROW_SLR_SOLAR1/2026-10-20/dam_renew_floor</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Day-ahead floor changed: $75 to $0/MWh</summary>
+  </entry>
+  <entry>
+    <title>MROW_SLR_SOLAR1: Day-ahead: wind/solar floor changed (2026-10-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR_SOLAR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR_SOLAR1#MROW_SLR_SOLAR1/2026-10-20/dam_renew_floor</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Day-ahead floor changed: $75 to $0/MWh</summary>
+  </entry>
   <entry>
     <title>MROW_SLR (MROW_SLR_SOLAR1): Wind/solar: short episode at a different floor (2026-09-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MROW_SLR_SOLAR1"/>

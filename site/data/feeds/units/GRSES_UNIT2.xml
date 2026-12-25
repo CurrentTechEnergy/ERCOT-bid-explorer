@@ -3,7 +3,7 @@
   <title>GRSES_UNIT2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2</id>
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <entry>
     <title>GRSES_UNIT2: Outage ended (2026-10-25)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2"/>
@@ -19,11 +19,11 @@
     <summary>Outage began, lasting 16 days</summary>
   </entry>
   <entry>
-    <title>GRSES_UNIT2: Bidding approach shifted (2026-10-04)</title>
+    <title>GRSES_UNIT2: Bidding approach shifted (2026-10-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2#GRSES_UNIT2/2026-10-04/bidding</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>Offer price vs peer median: −$5 to $9/MWh</summary>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=GRSES_UNIT2#GRSES_UNIT2/2026-10-05/bidding</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Offer price vs peer median: −$5 to $12/MWh</summary>
   </entry>
   <entry>
     <title>GRSES_UNIT2: How often it turns off changed (2026-10-01)</title>
