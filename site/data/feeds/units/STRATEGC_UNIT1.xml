@@ -3,7 +3,14 @@
   <title>STRATEGC_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=STRATEGC_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=STRATEGC_UNIT1</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
+  <entry>
+    <title>STRATEGC_UNIT1: Outage started (2026-10-20)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=STRATEGC_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=STRATEGC_UNIT1#STRATEGC_UNIT1/2026-10-20/outage_start</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (7 days so far)</summary>
+  </entry>
   <entry>
     <title>STRATEGC (STRATEGC_UNIT1): Wind/solar: offer floor changed (2026-04-14)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=STRATEGC_UNIT1"/>

@@ -3,7 +3,14 @@
   <title>JAD_UNIT4: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT4"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT4</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
+  <entry>
+    <title>JAD (JAD_UNIT1, JAD_UNIT2, JAD_UNIT3, JAD_UNIT4 and 4 more): Decision maker or QSE changed (2026-10-27)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=JAD#JAD/2026-10-27/control</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Scheduled by CPS ENERGY, was EDF NORTH AMERICA (SQ21)</summary>
+  </entry>
   <entry>
     <title>JAD_UNIT4: Outage ended (2026-10-21)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=JAD_UNIT4"/>
