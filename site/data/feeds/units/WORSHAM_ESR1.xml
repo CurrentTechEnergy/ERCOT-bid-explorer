@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>WORSHAM_ESR1: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=WORSHAM_ESR1"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=WORSHAM_ESR1</id>
+  <updated>2026-12-27T00:00:00Z</updated>
+  <entry>
+    <title>WORSHAM_ESR1: Battery size changed (2026-09-22)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WORSHAM_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=WORSHAM_ESR1#WORSHAM_ESR1/2026-09-22/battery_size</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Maximum output 2 to 9 MW</summary>
+  </entry>
+</feed>
