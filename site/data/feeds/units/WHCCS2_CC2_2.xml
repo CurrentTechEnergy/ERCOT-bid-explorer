@@ -3,7 +3,14 @@
   <title>WHCCS2_CC2_2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2_2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2_2</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
+  <entry>
+    <title>WHCCS2_CC2 (WHCCS2_CC2_2): Day-ahead: minimum-energy offer stepped (2026-10-23)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2#WHCCS2_CC2/2026-10-23/dam_mingen_step</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $24 to $11/MWh (offer minus fuel cost: $3 to −$7/MWh)</summary>
+  </entry>
   <entry>
     <title>WHCCS2_CC2 (WHCCS2_CC2_2): Day-ahead: minimum-energy offer stepped (2026-08-02)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WHCCS2_CC2"/>

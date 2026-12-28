@@ -3,13 +3,20 @@
   <title>WAKEWE_G1_J02: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=WAKEWE_G1_J02"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=WAKEWE_G1_J02</id>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
+  <entry>
+    <title>WAKEWE_G1_J02: Outage ended (2026-10-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WAKEWE_G1_J02"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=WAKEWE_G1_J02#WAKEWE_G1_J02/2026-10-29/outage_end</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Back from a 7-day outage</summary>
+  </entry>
   <entry>
     <title>WAKEWE_G1_J02: Outage started (2026-10-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WAKEWE_G1_J02"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WAKEWE_G1_J02#WAKEWE_G1_J02/2026-10-22/outage_start</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (7 days so far)</summary>
+    <summary>Outage began, lasting 7 days</summary>
   </entry>
   <entry>
     <title>WAKEWE_G1_J (WAKEWE_G1_J01, WAKEWE_G1_J02): Wind/solar: offer floor changed (2026-07-16)</title>
