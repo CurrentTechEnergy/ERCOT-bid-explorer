@@ -3,13 +3,27 @@
   <title>LARDVFTN_G4: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4</id>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <entry>
+    <title>LARDVFTN_G4: Outage ended (2026-10-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-10-30/outage_end</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Back from a 25-day outage</summary>
+  </entry>
   <entry>
     <title>LARDVFTN_G4: Outage started (2026-10-06)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-10-06/outage_start</id>
     <updated>2026-12-11T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (24 days so far)</summary>
+    <summary>Outage began, lasting 25 days</summary>
+  </entry>
+  <entry>
+    <title>LARDVFTN_G4: Peaker: running at a new real-time price (2026-10-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-10-01/rt_price</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Online 51% of its available hours at $35–$50/MWh real-time at its node in October, up from 13%</summary>
   </entry>
   <entry>
     <title>LARDVFTN_G4: How often it turns off changed (2026-10-01)</title>
@@ -199,19 +213,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-01-30/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $98/MWh against a usual $57/MWh, for 1 day</summary>
-  </entry>
-  <entry>
-    <title>LARDVFTN_G4: How often it turns off changed (2026-01-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-01-01/group</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Off for days at a time (December 2025) to Cycles daily, over twice a week (January 2026)</summary>
-  </entry>
-  <entry>
-    <title>LARDVFTN (LARDVFTN_G4, LARDVFTN_G5): Decision maker or QSE changed (2024-12-03)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN#LARDVFTN/2024-12-03/control</id>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Scheduled by CPS ENERGY, was EDF NORTH AMERICA (SQ20)</summary>
   </entry>
 </feed>

@@ -3,13 +3,20 @@
   <title>LEON_CRK_LCPCT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <entry>
+    <title>LEON_CRK_LCPCT1: Outage ended (2026-10-30)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1#LEON_CRK_LCPCT1/2026-10-30/outage_end</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Back from an 8-day outage</summary>
+  </entry>
   <entry>
     <title>LEON_CRK_LCPCT1: Outage started (2026-10-22)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LEON_CRK_LCPCT1#LEON_CRK_LCPCT1/2026-10-22/outage_start</id>
     <updated>2026-12-28T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (7 days so far)</summary>
+    <summary>Outage began, lasting 8 days</summary>
   </entry>
   <entry>
     <title>LEON_CRK_LCP (LEON_CRK_LCPCT1, LEON_CRK_LCPCT2, LEON_CRK_LCPCT3, LEON_CRK_LCPCT4): Day-ahead: minimum-energy offer stepped (2026-09-17)</title>

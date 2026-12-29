@@ -3,7 +3,21 @@
   <title>SPNCER_SPNCE_5: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_5"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_5</id>
-  <updated>2026-11-15T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <entry>
+    <title>SPNCER_SPNCE_5: Day-ahead: minimum-energy offer stepped (2026-10-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_5"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_5#SPNCER_SPNCE_5/2026-10-24/dam_mingen_step</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $79 to $74/MWh (offer minus fuel cost: $44 to $44/MWh)</summary>
+  </entry>
+  <entry>
+    <title>SPNCER_SPNCE_5: Day-ahead: minimum-energy offer stepped (2026-10-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_5"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_5#SPNCER_SPNCE_5/2026-10-24/dam_mingen_step</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $79 to $74/MWh (offer minus fuel cost: $44 to $44/MWh)</summary>
+  </entry>
   <entry>
     <title>SPNCER_SPNCE_5: Outage ended (2026-09-16)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_5"/>

@@ -3,7 +3,21 @@
   <title>HRZN_SLR_UNIT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <entry>
+    <title>HRZN_SLR_UNIT1: Day-ahead: wind/solar floor changed (2026-10-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1#HRZN_SLR_UNIT1/2026-10-24/dam_renew_floor</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Day-ahead floor changed: $38 to $0/MWh</summary>
+  </entry>
+  <entry>
+    <title>HRZN_SLR_UNIT1: Day-ahead: wind/solar floor changed (2026-10-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1#HRZN_SLR_UNIT1/2026-10-24/dam_renew_floor</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Day-ahead floor changed: $38 to $0/MWh</summary>
+  </entry>
   <entry>
     <title>HRZN_SLR (HRZN_SLR_UNIT1): Wind/solar: short episode at a different floor (2026-09-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=HRZN_SLR_UNIT1"/>
