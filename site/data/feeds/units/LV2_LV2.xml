@@ -3,13 +3,20 @@
   <title>LV2_LV2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=LV2_LV2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=LV2_LV2</id>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-30T00:00:00Z</updated>
+  <entry>
+    <title>LV2_LV2: Outage ended (2026-10-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LV2_LV2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LV2_LV2#LV2_LV2/2026-10-31/outage_end</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Back from a 14-day outage</summary>
+  </entry>
   <entry>
     <title>LV2_LV2: Outage started (2026-10-17)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LV2_LV2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LV2_LV2#LV2_LV2/2026-10-17/outage_start</id>
     <updated>2026-12-23T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (13 days so far)</summary>
+    <summary>Outage began, lasting 14 days</summary>
   </entry>
   <entry>
     <title>LV2_LV (LV2_LV2): Wind/solar: short episode at a different floor (2024-10-14)</title>

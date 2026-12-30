@@ -19,13 +19,6 @@
     <summary>Outage began, lasting 25 days</summary>
   </entry>
   <entry>
-    <title>LARDVFTN_G4: Peaker: running at a new real-time price (2026-10-01)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-10-01/rt_price</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <summary>Online 51% of its available hours at $35–$50/MWh real-time at its node in October, up from 13%</summary>
-  </entry>
-  <entry>
     <title>LARDVFTN_G4: How often it turns off changed (2026-10-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-10-01/group</id>
@@ -213,5 +206,12 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-01-30/dam_priced_out</id>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>Priced out of the day-ahead: minimum energy at $98/MWh against a usual $57/MWh, for 1 day</summary>
+  </entry>
+  <entry>
+    <title>LARDVFTN_G4: How often it turns off changed (2026-01-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=LARDVFTN_G4#LARDVFTN_G4/2026-01-01/group</id>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <summary>Off for days at a time (December 2025) to Cycles daily, over twice a week (January 2026)</summary>
   </entry>
 </feed>

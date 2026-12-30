@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>PSA_CC1: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=PSA_CC1"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=PSA_CC1</id>
+  <updated>2026-12-30T00:00:00Z</updated>
+  <entry>
+    <title>PSA_CC1: Decision maker or QSE changed (2026-10-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PSA_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=PSA_CC1#PSA_CC1/2026-10-31/control</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Offers now decided by ERCOT code YVISTR, was ERCOT code YOPTIM</summary>
+  </entry>
+  <entry>
+    <title>PSA_CC1: Decision maker or QSE changed (2026-10-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=PSA_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=PSA_CC1#PSA_CC1/2026-10-31/control</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Offers now decided by ERCOT code YVISTR, was ERCOT code YOPTIM</summary>
+  </entry>
+</feed>
