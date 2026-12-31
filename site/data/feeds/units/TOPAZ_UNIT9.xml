@@ -3,7 +3,14 @@
   <title>TOPAZ_UNIT9: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT9"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT9</id>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
+  <entry>
+    <title>TOPAZ_UNIT9: Shut down after a long run (2026-11-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT9"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT9#TOPAZ_UNIT9/2026-11-01/shutdown_new</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Shut down for 9 h after 222 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>TOPAZ_UNIT9: Outage ended (2026-10-31)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=TOPAZ_UNIT9"/>

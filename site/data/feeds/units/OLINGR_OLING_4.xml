@@ -3,7 +3,14 @@
   <title>OLINGR_OLING_4: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_4"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_4</id>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
+  <entry>
+    <title>OLINGR_OLIN (OLINGR_OLING_2, OLINGR_OLING_4): Day-ahead: minimum-energy offer stepped (2026-10-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLIN#OLINGR_OLIN/2026-10-24/dam_mingen_step</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $81 to $74/MWh (offer minus fuel cost: $46 to $45/MWh)</summary>
+  </entry>
   <entry>
     <title>OLINGR_OLING_4: How often it turns off changed (2026-10-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=OLINGR_OLING_4"/>

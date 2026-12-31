@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>GODY_SLR_SOLAR1: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=GODY_SLR_SOLAR1"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=GODY_SLR_SOLAR1</id>
+  <updated>2026-12-31T00:00:00Z</updated>
+  <entry>
+    <title>GODY_SLR (GODY_SLR_SOLAR1, GODY_SLR_SOLAR2): Wind/solar: offer floor changed (2026-10-27)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GODY_SLR_SOLAR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=GODY_SLR#GODY_SLR/2026-10-27/renew_floor_new</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Floor moved: −$2/MWh to −$5/MWh</summary>
+  </entry>
+</feed>
