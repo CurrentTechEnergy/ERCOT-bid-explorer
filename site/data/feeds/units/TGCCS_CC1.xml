@@ -3,7 +3,14 @@
   <title>TGCCS_CC1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1</id>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
+  <entry>
+    <title>TGCCS_CC1: Shut down after a long run (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1#TGCCS_CC1/2026-11-02/shutdown_new</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Shut down for 18 h after 148 days without a shutdown</summary>
+  </entry>
   <entry>
     <title>TGCCS_CC1: Outage ended (2026-10-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1"/>

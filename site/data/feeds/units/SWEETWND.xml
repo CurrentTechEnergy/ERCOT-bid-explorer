@@ -3,7 +3,14 @@
   <title>SWEETWND: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWND"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=SWEETWND</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
+  <entry>
+    <title>SWEETWND (SWEETWND_WND1): Wind/solar: short episode at a different floor (2026-11-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWND_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SWEETWND#SWEETWND/2026-11-01/renew_episode</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Short episode: floor −$37/MWh, briefly $148/MWh, for 1 day</summary>
+  </entry>
   <entry>
     <title>SWEETWND (SWEETWND_WND1): Wind/solar: short episode at a different floor (2026-09-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=SWEETWND_WND1"/>

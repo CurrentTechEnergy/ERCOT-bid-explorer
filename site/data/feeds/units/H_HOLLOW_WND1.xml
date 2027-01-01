@@ -3,7 +3,70 @@
   <title>H_HOLLOW_WND1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage ended (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-11-02/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 62-day outage</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage started (2026-09-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-09-01/outage_start</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Outage began, lasting 62 days</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage ended (2026-08-31)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-08-31/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 76-day outage</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage started (2026-06-16)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-06-16/outage_start</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Outage began, lasting 76 days</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage ended (2026-06-09)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-06-09/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 36-day outage</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage started (2026-05-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-05-04/outage_start</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Outage began, lasting 36 days</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage ended (2026-04-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-04-29/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 53-day outage</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage started (2026-03-08)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-03-08/outage_start</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Outage began, lasting 53 days</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage ended (2026-03-08)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-03-08/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 98-day outage</summary>
+  </entry>
   <entry>
     <title>H_HOLLOW (H_HOLLOW_WND1): Wind/solar: offer floor changed (2023-10-23)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>

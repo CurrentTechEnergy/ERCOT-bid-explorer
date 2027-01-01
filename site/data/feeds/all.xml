@@ -3,13 +3,62 @@
   <title>ERCOT bid explorer: unit changes</title>
   <link href="https://ercotbids.currenttech.energy/"/>
   <id>https://ercotbids.currenttech.energy/</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
+  <entry>
+    <title>TGCCS_CC1: Shut down after a long run (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=TGCCS_CC1#TGCCS_CC1/2026-11-02/shutdown_new</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Shut down for 18 h after 148 days without a shutdown</summary>
+  </entry>
+  <entry>
+    <title>H_HOLLOW_WND1: Outage ended (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=H_HOLLOW_WND1#H_HOLLOW_WND1/2026-11-02/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 62-day outage</summary>
+  </entry>
+  <entry>
+    <title>HHOLLOW4_WND1: Outage ended (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1#HHOLLOW4_WND1/2026-11-02/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 62-day outage</summary>
+  </entry>
+  <entry>
+    <title>HHOLLOW3_WND_1: Outage ended (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW3_WND_1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW3_WND_1#HHOLLOW3_WND_1/2026-11-02/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 117-day outage</summary>
+  </entry>
+  <entry>
+    <title>HHOLLOW2_WIND1: Outage ended (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW2_WIND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW2_WIND1#HHOLLOW2_WIND1/2026-11-02/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 130-day outage</summary>
+  </entry>
+  <entry>
+    <title>GIDEON_GIDEONG1: Shut down after a long run (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=GIDEON_GIDEONG1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=GIDEON_GIDEONG1#GIDEON_GIDEONG1/2026-11-02/shutdown_new</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Shut down for 13 h after 34 days without a shutdown</summary>
+  </entry>
+  <entry>
+    <title>CALLAHAN_WND1: Outage ended (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=CALLAHAN_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=CALLAHAN_WND1#CALLAHAN_WND1/2026-11-02/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 62-day outage</summary>
+  </entry>
   <entry>
     <title>VICTPORT_CTG01: Shut down despite a day-ahead award (2026-11-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG01"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPORT_CTG01#VICTPORT_CTG01/2026-11-01/shutdown_award</id>
     <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Shut down for 3 h although a day-ahead award covered 100% of the stretch</summary>
+    <summary>Shut down for 19 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
     <title>TOPAZ_UNIT9: Shut down after a long run (2026-11-01)</title>
@@ -23,14 +72,14 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=PPEC_GT8"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PPEC_GT8#PPEC_GT8/2026-11-01/shutdown_award</id>
     <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Shut down for 2 h although a day-ahead award covered 100% of the stretch</summary>
+    <summary>Shut down for 18 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
     <title>PPEC_GT7: Shut down despite a day-ahead award (2026-11-01)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=PPEC_GT7"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=PPEC_GT7#PPEC_GT7/2026-11-01/shutdown_award</id>
     <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Shut down for 2 h although a day-ahead award covered 100% of the stretch</summary>
+    <summary>Shut down for 17 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
     <title>HAYSEN_HAYSENG4: Shut down after a long run (2026-11-01)</title>
@@ -178,6 +227,13 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1A#SKY1_SKY1A/2026-10-21/shutdown_award</id>
     <updated>2026-12-20T00:00:00Z</updated>
     <summary>Shut down for 2 h although a day-ahead award covered 100% of the stretch</summary>
+  </entry>
+  <entry>
+    <title>SJS_SJS_G2: Bidding approach shifted (2026-10-21)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=SJS_SJS_G2#SJS_SJS_G2/2026-10-21/bidding</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Running without an offer curve: 0% to 100% of the day</summary>
   </entry>
   <entry>
     <title>RVN_ESR1: New battery (2026-10-21)</title>
@@ -677,6 +733,41 @@
     <summary>Shut down for 6 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
   <entry>
+    <title>AEEC_ELK_3: Outage started (2026-10-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ELK_3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ELK_3#AEEC_ELK_3/2026-10-04/outage_start</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (30 days so far)</summary>
+  </entry>
+  <entry>
+    <title>AEEC_ELK_2: Outage started (2026-10-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ELK_2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ELK_2#AEEC_ELK_2/2026-10-04/outage_start</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (30 days so far)</summary>
+  </entry>
+  <entry>
+    <title>AEEC_ELK_1: Outage started (2026-10-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ELK_1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ELK_1#AEEC_ELK_1/2026-10-04/outage_start</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (30 days so far)</summary>
+  </entry>
+  <entry>
+    <title>AEEC_ANTLP_3: Outage started (2026-10-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_3#AEEC_ANTLP_3/2026-10-04/outage_start</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (30 days so far)</summary>
+  </entry>
+  <entry>
+    <title>AEEC_ANTLP_2: Outage started (2026-10-04)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_2"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_2#AEEC_ANTLP_2/2026-10-04/outage_start</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (30 days so far)</summary>
+  </entry>
+  <entry>
     <title>REDGATE_AGR_D: Shut down despite a day-ahead award (2026-10-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_D#REDGATE_AGR_D/2026-10-03/shutdown_award</id>
@@ -705,11 +796,18 @@
     <summary>Offer price vs peer median: $16 to −$5/MWh</summary>
   </entry>
   <entry>
+    <title>FERGCC_CC1: Outage started (2026-10-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=FERGCC_CC1#FERGCC_CC1/2026-10-03/outage_start</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Outage began, still on at the end of the data (31 days so far)</summary>
+  </entry>
+  <entry>
     <title>WAP_WAP_G1: Outage started (2026-10-02)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=WAP_WAP_G1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=WAP_WAP_G1#WAP_WAP_G1/2026-10-02/outage_start</id>
     <updated>2026-12-08T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (30 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (31 days so far)</summary>
   </entry>
   <entry>
     <title>ULYS_SLR_PV1: Outage ended (2026-10-02)</title>
@@ -1080,7 +1178,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LHSES_UNIT1#LHSES_UNIT1/2026-10-01/outage_start</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (31 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (32 days so far)</summary>
   </entry>
   <entry>
     <title>LHSES_UNIT1: How often it turns off changed (2026-10-01)</title>
@@ -1178,7 +1276,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=DOWGEN_DOW_G63"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=DOWGEN_DOW_G63#DOWGEN_DOW_G63/2026-10-01/outage_start</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (32 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (33 days so far)</summary>
   </entry>
   <entry>
     <title>DCSES_CT10: How often it turns off changed (2026-10-01)</title>
@@ -1248,7 +1346,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=AEEC_ANTLP_1#AEEC_ANTLP_1/2026-10-01/outage_start</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (32 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (33 days so far)</summary>
   </entry>
   <entry>
     <title>AEEC_ANTLP_1: How often it turns off changed (2026-10-01)</title>
@@ -1269,14 +1367,14 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=COLETO_COLETOG1"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=COLETO_COLETOG1#COLETO_COLETOG1/2026-09-30/outage_start</id>
     <updated>2026-12-06T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (32 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (34 days so far)</summary>
   </entry>
   <entry>
     <title>CBY_CBY_G2: Outage started (2026-09-30)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=CBY_CBY_G2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=CBY_CBY_G2#CBY_CBY_G2/2026-09-30/outage_start</id>
     <updated>2026-12-06T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (33 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (34 days so far)</summary>
   </entry>
   <entry>
     <title>SCSES_UNIT1A: Shut down despite a day-ahead award (2026-09-29)</title>
@@ -1297,7 +1395,7 @@
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=LIG_UNIT2"/>
     <id>https://ercotbids.currenttech.energy/unit.html?unit=LIG_UNIT2#LIG_UNIT2/2026-09-29/outage_start</id>
     <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (33 days so far)</summary>
+    <summary>Outage began, still on at the end of the data (34 days so far)</summary>
   </entry>
   <entry>
     <title>FRNYPP_CC2: Shut down after a long run (2026-09-29)</title>
@@ -1305,103 +1403,5 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=FRNYPP_CC2#FRNYPP_CC2/2026-09-29/shutdown_new</id>
     <updated>2026-11-28T00:00:00Z</updated>
     <summary>Shut down for 4 h after 46 days without a shutdown</summary>
-  </entry>
-  <entry>
-    <title>SPNCER_SPNCE_4: Outage started (2026-09-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_4"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SPNCER_SPNCE_4#SPNCER_SPNCE_4/2026-09-28/outage_start</id>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (35 days so far)</summary>
-  </entry>
-  <entry>
-    <title>SKY1_SKY1B: Shut down despite a day-ahead award (2026-09-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1B"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1B#SKY1_SKY1B/2026-09-28/shutdown_award</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Shut down for 17 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>SKY1_SKY1A: Shut down despite a day-ahead award (2026-09-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1A"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SKY1_SKY1A#SKY1_SKY1A/2026-09-28/shutdown_award</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Shut down for 17 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>REDGATE_AGR_A: Shut down despite a day-ahead award (2026-09-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_A"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_A#REDGATE_AGR_A/2026-09-28/shutdown_award</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Shut down for 8 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>HARLIN_1_ESR1: New battery (2026-09-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HARLIN_1_ESR1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=HARLIN_1_ESR1#HARLIN_1_ESR1/2026-09-28/battery_new</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>First day charging or discharging: 10 MW, 50 MWh</summary>
-  </entry>
-  <entry>
-    <title>FRONT_EC_CC1: Outage started (2026-09-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=FRONT_EC_CC1#FRONT_EC_CC1/2026-09-28/outage_start</id>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (35 days so far)</summary>
-  </entry>
-  <entry>
-    <title>ECEC_G2: Shut down despite a day-ahead award (2026-09-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G2#ECEC_G2/2026-09-28/shutdown_award</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Shut down for 8 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>ECEC_G1: Shut down despite a day-ahead award (2026-09-28)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=ECEC_G1#ECEC_G1/2026-09-28/shutdown_award</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Shut down for 7 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>SCLPCOGN_SCLPC_3: Outage started (2026-09-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=SCLPCOGN_SCLPC_3"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=SCLPCOGN_SCLPC_3#SCLPCOGN_SCLPC_3/2026-09-27/outage_start</id>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (36 days so far)</summary>
-  </entry>
-  <entry>
-    <title>REDGATE_AGR_C: Shut down despite a day-ahead award (2026-09-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_C"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_C#REDGATE_AGR_C/2026-09-27/shutdown_award</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Shut down for 10 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>REDGATE_AGR_A: Shut down despite a day-ahead award (2026-09-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_A"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_A#REDGATE_AGR_A/2026-09-27/shutdown_award</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Shut down for 11 h although a day-ahead award covered 100% of the stretch</summary>
-  </entry>
-  <entry>
-    <title>FPPYD2_FPP_G3: Outage started (2026-09-27)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FPPYD2_FPP_G3"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=FPPYD2_FPP_G3#FPPYD2_FPP_G3/2026-09-27/outage_start</id>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <summary>Outage began, still on at the end of the data (36 days so far)</summary>
-  </entry>
-  <entry>
-    <title>WORSHAM_ESR1: Battery size changed (2026-09-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=WORSHAM_ESR1"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=WORSHAM_ESR1#WORSHAM_ESR1/2026-09-26/battery_size</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Maximum output 2 to 9 MW</summary>
-  </entry>
-  <entry>
-    <title>REDGATE_AGR_C: Shut down despite a day-ahead award (2026-09-26)</title>
-    <link href="https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_C"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=REDGATE_AGR_C#REDGATE_AGR_C/2026-09-26/shutdown_award</id>
-    <updated>2026-11-25T00:00:00Z</updated>
-    <summary>Shut down for 10 h although a day-ahead award covered 100% of the stretch</summary>
   </entry>
 </feed>

@@ -3,7 +3,14 @@
   <title>VICTPRT2_UNIT2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPRT2_UNIT2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPRT2_UNIT2</id>
-  <updated>2026-11-10T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
+  <entry>
+    <title>VICTPRT2 (VICTPRT2_UNIT1, VICTPRT2_UNIT2): Day-ahead: minimum-energy offer stepped (2026-10-27)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPRT2_UNIT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=VICTPRT2#VICTPRT2/2026-10-27/dam_mingen_step</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $42 to $36/MWh (offer minus fuel cost: $17 to $14/MWh)</summary>
+  </entry>
   <entry>
     <title>VICTPRT2 (VICTPRT2_UNIT1, VICTPRT2_UNIT2): Day-ahead: minimum-energy offer stepped (2026-09-05)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=VICTPRT2_UNIT1"/>

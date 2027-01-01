@@ -3,7 +3,42 @@
   <title>HHOLLOW4_WND1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
+  <entry>
+    <title>HHOLLOW4_WND1: Outage ended (2026-11-02)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1#HHOLLOW4_WND1/2026-11-02/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 62-day outage</summary>
+  </entry>
+  <entry>
+    <title>HHOLLOW4_WND1: Outage started (2026-09-01)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1#HHOLLOW4_WND1/2026-09-01/outage_start</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Outage began, lasting 62 days</summary>
+  </entry>
+  <entry>
+    <title>HHOLLOW4_WND1: Outage ended (2026-08-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1#HHOLLOW4_WND1/2026-08-29/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 175-day outage</summary>
+  </entry>
+  <entry>
+    <title>HHOLLOW4_WND1: Outage started (2026-03-08)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1#HHOLLOW4_WND1/2026-03-08/outage_start</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Outage began, lasting 175 days</summary>
+  </entry>
+  <entry>
+    <title>HHOLLOW4_WND1: Outage ended (2026-03-08)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1#HHOLLOW4_WND1/2026-03-08/outage_end</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Back from a 98-day outage</summary>
+  </entry>
   <entry>
     <title>HHOLLOW4 (HHOLLOW4_WND1): Wind/solar: offer floor changed (2024-03-25)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=HHOLLOW4_WND1"/>

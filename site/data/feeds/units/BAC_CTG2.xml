@@ -3,7 +3,7 @@
   <title>BAC_CTG2: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG2"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG2</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <entry>
     <title>BAC_CT (BAC_CTG1, BAC_CTG2): Day-ahead: minimum-energy offer stepped (2026-10-24)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG1"/>
@@ -12,11 +12,11 @@
     <summary>Minimum-energy offer stepped: $67 to $58/MWh (offer minus fuel cost: $36 to $31/MWh)</summary>
   </entry>
   <entry>
-    <title>BAC_CTG2: Bidding approach shifted (2026-10-14)</title>
+    <title>BAC_CTG2: Bidding approach shifted (2026-10-15)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG2"/>
-    <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG2#BAC_CTG2/2026-10-14/bidding</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Offer price vs peer median: $32 to $44/MWh</summary>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=BAC_CTG2#BAC_CTG2/2026-10-15/bidding</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Offer price vs peer median: $32 to $45/MWh</summary>
   </entry>
   <entry>
     <title>BAC_CTG2: Bidding approach shifted (2026-10-03)</title>
