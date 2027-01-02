@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>OR_ESR1: bidding and operating changes</title>
+  <link href="https://ercotbids.currenttech.energy/unit.html?unit=OR_ESR1"/>
+  <id>https://ercotbids.currenttech.energy/unit.html?unit=OR_ESR1</id>
+  <updated>2027-01-02T00:00:00Z</updated>
+  <entry>
+    <title>OR_ESR1: Decision maker or QSE changed (2026-11-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OR_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=OR_ESR1#OR_ESR1/2026-11-03/control</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Scheduled by PRIORITY POWER MANAGEMENT LLC (SQ1), was CWP ENERGY INC (SQ3)</summary>
+  </entry>
+  <entry>
+    <title>OR_ESR1: Decision maker or QSE changed (2026-11-03)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=OR_ESR1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=OR_ESR1#OR_ESR1/2026-11-03/control</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Scheduled by PRIORITY POWER MANAGEMENT LLC (SQ1), was CWP ENERGY INC (SQ3)</summary>
+  </entry>
+</feed>

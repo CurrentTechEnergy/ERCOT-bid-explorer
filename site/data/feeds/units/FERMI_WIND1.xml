@@ -3,7 +3,14 @@
   <title>FERMI_WIND1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERMI_WIND1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=FERMI_WIND1</id>
-  <updated>2026-10-18T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
+  <entry>
+    <title>FERMI (FERMI_WIND1, FERMI_WIND2): Wind/solar: offer floor changed (2026-10-29)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERMI_WIND1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=FERMI#FERMI/2026-10-29/renew_floor_new</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Floor moved: −$25/MWh to $0/MWh</summary>
+  </entry>
   <entry>
     <title>FERMI (FERMI_WIND1, FERMI_WIND2): Wind/solar: back to an earlier floor (2026-01-03)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=FERMI_WIND1"/>

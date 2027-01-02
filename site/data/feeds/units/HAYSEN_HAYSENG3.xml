@@ -3,7 +3,21 @@
   <title>HAYSEN_HAYSENG3: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3</id>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
+  <entry>
+    <title>HAYSEN_HAYSENG3: Day-ahead: minimum-energy offer stepped (2026-10-28)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3#HAYSEN_HAYSENG3/2026-10-28/dam_mingen_step</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $20 to $15/MWh (offer minus fuel cost: $1 to −$0/MWh)</summary>
+  </entry>
+  <entry>
+    <title>HAYSEN_HAYSENG3: Day-ahead: minimum-energy offer stepped (2026-10-28)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3#HAYSEN_HAYSENG3/2026-10-28/dam_mingen_step</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Minimum-energy offer stepped: $20 to $15/MWh (offer minus fuel cost: $1 to −$0/MWh)</summary>
+  </entry>
   <entry>
     <title>HAYSEN_HAYSENG3: Shut down despite a day-ahead award (2026-10-18)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=HAYSEN_HAYSENG3"/>

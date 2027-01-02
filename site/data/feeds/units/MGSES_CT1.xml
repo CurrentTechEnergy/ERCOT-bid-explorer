@@ -3,7 +3,7 @@
   <title>MGSES_CT1: bidding and operating changes</title>
   <link href="https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT1"/>
   <id>https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT1</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <entry>
     <title>MGSES_CT1: Outage ended (2026-10-02)</title>
     <link href="https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT1"/>
@@ -17,6 +17,13 @@
     <id>https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT1#MGSES_CT1/2026-09-16/outage_start</id>
     <updated>2026-11-22T00:00:00Z</updated>
     <summary>Outage began, lasting 16 days</summary>
+  </entry>
+  <entry>
+    <title>MGSES_CT1: Bidding approach shifted (2026-04-24)</title>
+    <link href="https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT1"/>
+    <id>https://ercotbids.currenttech.energy/unit.html?unit=MGSES_CT1#MGSES_CT1/2026-04-24/bidding</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Offer price vs peer median: $137 to $285/MWh</summary>
   </entry>
   <entry>
     <title>MGSES_CT1: How often it turns off changed (2026-04-01)</title>
